@@ -663,6 +663,23 @@ document.getElementById("coverage").textContent = `Covers ${nSp} species and ${n
 
 buildInputs();
 render();
+{ // links from ColonyCatcher: #t=<taxon id> opens that entry, #a=<answers as JSON> fills in the questions
+  const fromLink = () => {
+    const h = new URLSearchParams(location.hash.slice(1)), t = h.get("t"), a = h.get("a");
+    if (!t && !a) return;
+    if (a){ try { const v = JSON.parse(a); for (const k in state) delete state[k]; for (const [k, x] of Object.entries(v)) if (FEAT[k]) state[k] = x; } catch (e) { /* ignore a broken link */ } }
+    const tx = t && D.taxa.find(x => x.id === t);
+    if (tx) openId = tx.id;
+    render();
+    if (tx && !document.querySelector(`li.hit[data-id="${tx.id}"]`)){ // filtered out by the answers: find it by name instead
+      const q = document.getElementById("q"); q.value = taxonPlain(tx); q.parentElement.classList.add("has"); render();
+    }
+    const li = tx && document.querySelector(`li.hit[data-id="${tx.id}"]`);
+    if (li) li.scrollIntoView({ block: "start" });
+  };
+  window.addEventListener("hashchange", fromLink);
+  fromLink();
+}
 </script>
 </body>
 </html>

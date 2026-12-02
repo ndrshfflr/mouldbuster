@@ -41,19 +41,20 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);-webkit-fo
 a{color:var(--acc2)}
 button,select,input{font:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
-.wrap{max-width:1280px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
-header{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-h1{font-family:var(--font-display);font-size:1.9rem;margin:0;letter-spacing:-.01em;font-weight:600;color:var(--head)}
+.wrap{max-width:1480px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin-bottom:4px}
+h1{font-family:var(--font-display);font-size:1.9rem;line-height:1.5;margin:0;letter-spacing:-.01em;font-weight:600;color:var(--head)}
 h1 .ver{font-family:var(--font);font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--acc);border:1px solid currentColor;border-radius:999px;padding:1px 8px;vertical-align:middle;position:relative;top:-2px}
 h1 .x{color:var(--acc)}
-.sub{color:var(--dim);font-size:.9rem;margin:0}
+
 .toprow{display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:nowrap}
-.search{display:flex;align-items:center;gap:9px;flex:none;width:134px;height:41px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--dim2);overflow:hidden;cursor:text;transition:width .3s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.search{display:flex;align-items:center;gap:10px;flex:none;width:146px;height:54px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--dim2);overflow:hidden;cursor:text;transition:width .3s cubic-bezier(.2,.7,.2,1),border-color .2s}
 .search:hover,.search:focus-within,.search.has{width:min(408px,calc(100vw - 32px))}
 .search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
-.search svg{width:19px;height:19px;flex:none}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;height:100%}
-.search input::placeholder{color:var(--dim)}
+.search .ico{width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--acc) 18%,var(--panel));color:var(--acc);display:grid;place-items:center;flex:none}
+.search svg{width:16px;height:16px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-weight:500;height:100%}
+.search input::placeholder{color:var(--ink);opacity:1}
 @media (prefers-reduced-motion:reduce){.search{transition:none}}
 .layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -185,11 +186,10 @@ footer summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;bor
 <div class="wrap">
   <header>
     <h1>Spore<span class="x">×</span>plore: mouldbuster <span class="ver" title="Version">v0.1</span></h1>
-    <p class="sub">Microscopy-assisted identification of indoor moulds</p>
   </header>
 
   <div class="toprow">
-    <label class="search" title="Search names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="q" placeholder="Search" aria-label="Search taxa by name" autocomplete="off" spellcheck="false"></label>
+    <label class="search" title="Search names"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><input type="search" id="q" placeholder="Search" aria-label="Search taxa by name" autocomplete="off" spellcheck="false"></label>
   </div>
 
   <div class="layout">

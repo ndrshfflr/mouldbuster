@@ -46,8 +46,14 @@ header{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:
 h1{font-family:var(--font-display);font-size:1.9rem;margin:0;letter-spacing:-.01em;font-weight:600;color:var(--head)}
 h1 .x{color:var(--acc)}
 .sub{color:var(--dim);font-size:.9rem;margin:0}
-.warnbar{padding:10px 13px;border-radius:var(--r);background:var(--warn-bg);color:var(--ink);font-size:.85rem;line-height:1.5}
-.warnbar b{color:var(--warn)}
+.toprow{display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:nowrap}
+.search{display:flex;align-items:center;gap:9px;flex:none;width:134px;height:41px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--dim2);overflow:hidden;cursor:text;transition:width .3s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.search:hover,.search:focus-within,.search.has{width:min(408px,calc(100vw - 32px))}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.search svg{width:19px;height:19px;flex:none}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;height:100%}
+.search input::placeholder{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.search{transition:none}}
 .layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -97,6 +103,8 @@ select.set,input.set{border-color:var(--acc)}
 .nm i{font-weight:500}
 .nm .old{font-family:var(--font);font-size:.74rem;color:var(--dim2);font-weight:400;margin-left:7px}
 .nm .old i{font-style:italic}
+.nm .incl{font-family:var(--font);font-size:.74rem;color:var(--dim2);font-weight:400;margin-left:7px}
+.nm .incl::before{content:"("}.nm .incl::after{content:")"}
 .nm .rank{font-family:var(--font);font-size:.75rem;color:var(--dim2);font-weight:400;margin-left:6px}
 .pct{font-family:var(--mono);font-size:.95rem;color:var(--acc2);font-variant-numeric:tabular-nums}
 .pct.na{color:var(--dim2)}
@@ -112,10 +120,36 @@ select.set,input.set{border-color:var(--acc)}
 .syn{font-size:.82rem;color:var(--dim)}
 .sev{display:inline-block;font-size:.75rem;border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-right:6px}
 .sev.edible{color:var(--sev-low)} .sev.caution{color:var(--sev-mid)} .sev.toxic{color:var(--sev-tox)} .sev.deadly{color:var(--sev-clin)}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.ph{display:block;text-decoration:none;color:var(--dim);font-size:.72rem;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
-.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-width:100%}
-.ph span{display:block;padding:4px 6px}
+/* photo slideshow */
+.gal{max-width:560px}
+.g-kind{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 8px;background:var(--panel2)}
+.g-kind button{border:0;background:none;padding:6px 14px;font:inherit;font-size:.85rem;color:var(--dim);cursor:pointer}
+.g-kind button+button{border-left:1px solid var(--line)}
+.g-kind button[aria-selected="true"]{background:var(--acc);color:var(--acc-fg);font-weight:600}
+.g-kind button span,.g-part button span{font-family:var(--mono);font-size:.7rem;opacity:.8;margin-left:3px;font-weight:400}
+.g-part{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.g-part button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font:inherit;font-size:.78rem;color:var(--dim);cursor:pointer}
+.g-part button[aria-selected="true"]{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--panel));font-weight:500}
+.g-part button:disabled{opacity:.45;cursor:default}
+.g-stage{position:relative;border-radius:8px;overflow:hidden;background:#0d1117;aspect-ratio:4/3;touch-action:pan-y;user-select:none}
+.g-track{display:flex;height:100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.g-slide{flex:0 0 100%;height:100%;position:relative;display:grid;place-items:center}
+.g-slide img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.g-slide.todo{background:repeating-linear-gradient(135deg,var(--panel2) 0 12px,var(--bg) 12px 24px);color:var(--dim);text-align:center;font-size:.85rem;padding:20px 52px}
+.g-slide.todo b{display:block;font-family:var(--font-display);font-weight:500;color:var(--ink);font-size:.95rem;margin-bottom:4px}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#171c25;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.g-nav.prev{left:8px}.g-nav.nx{right:8px}
+.g-nav svg{width:16px;height:16px}
+.g-count{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:.72rem;background:rgba(0,0,0,.55);color:#fff;padding:2px 7px;border-radius:999px}
+.g-sp{position:absolute;top:8px;left:8px;font-size:.74rem;font-style:italic;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:999px}
+.g-cap{font-size:.8rem;color:var(--dim);margin:6px 0 0;min-height:2.6em}
+.g-cap b{color:var(--ink);font-weight:500}
+.g-thumbs{display:flex;gap:6px;margin-top:6px;overflow-x:auto}
+.g-thumbs button{flex:1 0 46px;max-width:110px;aspect-ratio:4/3;border:2px solid transparent;border-radius:5px;padding:0;overflow:hidden;cursor:pointer;background:var(--panel2);opacity:.65}
+.g-thumbs button[aria-current="true"]{border-color:var(--acc);opacity:1}
+.g-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.g-thumbs .t-todo{display:block;width:100%;height:100%;background:repeating-linear-gradient(135deg,var(--panel2) 0 5px,var(--bg) 5px 10px)}
+@media (prefers-reduced-motion: reduce){.g-track{transition:none}}
 .vtable{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:.82rem}
 .vtable .none{color:var(--dim2)}
 .srcs{font-size:.78rem;color:var(--dim)}
@@ -144,7 +178,9 @@ footer p{margin:0 0 8px}
     <p class="sub">Microscopy-assisted identification of indoor moulds</p>
   </header>
 
-  <div class="warnbar"><b>Not a diagnostic tool.</b> Reliable identification needs culture on standard media at a controlled temperature and a calibrated microscope. Mouldbuster narrows the candidates from what you can see. It does not replace a mycology lab, and it must never be used to rule out a health-relevant species.</div>
+  <div class="toprow">
+    <label class="search" title="Search names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="q" placeholder="Search" aria-label="Search taxa by name" autocomplete="off" spellcheck="false"></label>
+  </div>
 
   <div class="layout">
     <div class="col">
@@ -195,6 +231,7 @@ footer p{margin:0 0 8px}
 "use strict";
 const D = window.MB_DATA;
 const FEAT = Object.fromEntries(D.features.map(f => [f.id, f]));
+const TAXON = Object.fromEntries(D.taxa.map(t => [t.id, t]));
 const TABNAME = Object.fromEntries(D.tabs);
 const state = {};          // feature id -> answer (string, array of strings, or [lo, hi])
 let activeTab = "colony";
@@ -216,9 +253,10 @@ function taxonName(t){
   const g = t.genus.split(" / ").map(x => `<i>${esc(x)}</i>`).join(" / ");
   if (t.rank === "species") return `<i>${esc(t.genus)} ${esc(t.epithet)}</i>`;
   if (t.rank === "section") return `<i>${esc(t.genus)}</i> sect. <i>${esc(t.epithet)}</i>`;
+  if (t.label) return `${esc(t.label).replace(/^(\S+?)-like/, "<i>$1</i>-like")}<span class="incl">${t.genus.split(" / ").map(x => `<i>${esc(x)}</i>`).join(", ")}</span>`;
   return `${g} sp.`;
 }
-function taxonPlain(t){ return t.rank === "species" ? `${t.genus} ${t.epithet}` : t.rank === "section" ? `${t.genus} sect. ${t.epithet}` : `${t.genus} sp.`; }
+function taxonPlain(t){ return t.rank === "species" ? `${t.genus} ${t.epithet}` : t.rank === "section" ? `${t.genus} sect. ${t.epithet}` : t.label ? `${t.label} (${t.genus.split(" / ").join(", ")})` : `${t.genus} sp.`; }
 // a previous name, small and grey after the current one
 const nameHTML = (n) => esc(n).replace(/^(\S+(?: (?![a-z]+\.)\S+)?)/, "<i>$1</i>").replace(/ (subgen|sect)\. (\S+)/, " $1. <i>$2</i>");
 function oldName(t){ return t.old && t.old.length ? `<span class="old">formerly ${nameHTML(t.old[0])}</span>` : ""; }
@@ -351,9 +389,91 @@ function vernHTML(t){
     return `<span>${l}</span><span>${val}</span>`;
   }).join("")}</div>`;
 }
-function photosHTML(list, empty){
-  if (!list || !list.length) return `<p class="syn">${empty}</p>`;
-  return `<div class="photos">${list.map(p => `<a class="ph" href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(p.label)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(p.label)} · ${esc(p.credit)}, ${esc(p.license)}</span></a>`).join("")}</div>`;
+/* ---------- photo slideshow: macroscopic / microscopic, split by kind of photo ---------- */
+const PARTS = {
+  macro: [["all", "All"], ["front", "Front"], ["reverse", "Reverse"], ["media", "Other media"], ["close", "Close-up"]],
+  micro: [["all", "All"], ["conidiophore", "Conidiophores"], ["spores", "Spores"], ["special", "Special structures"]],
+};
+// the five photos each entry should have per side; a slot without a photo shows as "Photo to find"
+const SLOTS = {
+  macro: [["front", "Colony front"], ["reverse", "Colony reverse"], ["media", "On a second medium (e.g. CYA or DG18)"], ["media", "On a third medium"], ["close", "Colony texture, close-up"]],
+  micro: [["conidiophore", "Spore-bearing structure, overview"], ["conidiophore", "Spore-bearing cells, close-up"], ["spores", "Spores, high magnification"], ["spores", "Spores in mass or chains"], ["special", "Special structures, if any (sclerotia, ascomata, sporangia, chlamydospores)"]],
+};
+const partOf = (p, kind) => p.part || (kind === "macro" ? "front" : "conidiophore");
+function photoPool(t, kind){
+  const own = ((t.images && t.images[kind]) || []).map(p => ({ ...p, part: partOf(p, kind) }));
+  if (t.rank !== "genus") return own;
+  // a genus borrows its species' photos, taking one from each species in turn
+  const kids = D.taxa.filter(s => s.rank === "species" && s.genus === t.genus && s.images && (s.images[kind] || []).length)
+    .map(s => s.images[kind].map(p => ({ ...p, part: partOf(p, kind), sp: `${s.genus[0]}. ${s.epithet}` })));
+  const out = own.slice();
+  for (let i = 0; kids.some(l => l[i]); i++) kids.forEach(l => { if (l[i]) out.push(l[i]); });
+  return out;
+}
+const PHOTO_CACHE = new Map();
+function photoList(t, kind){
+  const key = t.id + "|" + kind;
+  if (PHOTO_CACHE.has(key)) return PHOTO_CACHE.get(key);
+  const pool = photoPool(t, kind), used = new Set(), out = [];
+  for (const [part, label] of SLOTS[kind]){
+    const p = pool.find(x => !used.has(x) && x.part === part);
+    if (p){ used.add(p); out.push(p); } else out.push({ todo: true, part, label });
+  }
+  for (const p of pool) if (!used.has(p)){ // extra photos go after the last slot of their kind
+    const k = out.map(o => o.part).lastIndexOf(p.part);
+    out.splice(k < 0 ? out.length : k + 1, 0, p);
+  }
+  PHOTO_CACHE.set(key, out);
+  return out;
+}
+const GAL = new Map(); // taxon id -> {kind, part, i}
+const galState = (id) => GAL.get(id) || GAL.set(id, { kind: "macro", part: "all", i: 0 }).get(id);
+const galList = (t, st) => { const all = photoList(t, st.kind); return st.part === "all" ? all : all.filter(p => p.part === st.part); };
+const haveN = (l) => l.filter(p => !p.todo).length;
+const arrowSVG = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+function photoCaption(p){
+  if (!p) return "";
+  if (p.todo) return `<b>Missing:</b> ${esc(p.label)}. No openly licensed photo found yet.`;
+  return `${p.sp ? `<i>${esc(p.sp)}</i> · ` : ""}<b>${esc(p.label)}</b><br>${esc(p.credit)}, ${esc(p.license)} · <a href="${esc(p.page)}" target="_blank" rel="noopener">source</a>`;
+}
+function galleryHTML(t){
+  const st = galState(t.id), list = galList(t, st);
+  st.i = Math.max(0, Math.min(st.i, list.length - 1));
+  const kinds = ["macro", "micro"].map(k => { const l = photoList(t, k);
+    return `<button type="button" role="tab" data-k="${k}" aria-selected="${st.kind === k}">${k === "macro" ? "Macroscopic" : "Microscopic"} <span>${haveN(l)}/${l.length}</span></button>`; }).join("");
+  const parts = PARTS[st.kind].map(([id, label]) => {
+    const l = id === "all" ? photoList(t, st.kind) : photoList(t, st.kind).filter(p => p.part === id);
+    return `<button type="button" role="tab" data-p="${id}" aria-selected="${st.part === id}"${l.length ? "" : " disabled"}>${label}${id === "all" ? "" : ` <span>${haveN(l)}/${l.length}</span>`}</button>`;
+  }).join("");
+  const slides = list.map(p => p.todo
+    ? `<div class="g-slide todo"><div><b>Photo to find</b>${esc(p.label)}</div></div>`
+    : `<div class="g-slide"><img src="${esc(p.url)}" alt="${esc(p.label)}" loading="lazy" draggable="false" referrerpolicy="no-referrer">${p.sp ? `<span class="g-sp">${esc(p.sp)}</span>` : ""}</div>`).join("");
+  const navs = list.length > 1 ? `<button type="button" class="g-nav prev" aria-label="Previous photo">${arrowSVG("M15 5l-7 7 7 7")}</button><button type="button" class="g-nav nx" aria-label="Next photo">${arrowSVG("M9 5l7 7-7 7")}</button>` : "";
+  const thumbs = list.length > 1 ? `<div class="g-thumbs">${list.map((p, n) => `<button type="button" data-n="${n}" aria-label="Photo ${n + 1}" aria-current="${n === st.i}">${p.todo ? '<span class="t-todo"></span>' : `<img src="${esc(p.url)}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">`}</button>`).join("")}</div>` : "";
+  return `<div class="gal" data-id="${t.id}">
+    <div class="g-kind" role="tablist" aria-label="Photos">${kinds}</div>
+    <div class="g-part" role="tablist" aria-label="Kind of photo">${parts}</div>
+    <div class="g-stage"><div class="g-track" style="transform:translateX(-${st.i * 100}%)">${slides}</div>${navs}<span class="g-count">${st.i + 1} / ${list.length}</span></div>
+    <p class="g-cap">${photoCaption(list[st.i])}</p>${thumbs}</div>`;
+}
+function galGo(g, j){
+  const t = TAXON[g.dataset.id], st = galState(t.id), list = galList(t, st);
+  st.i = (j + list.length) % list.length;
+  g.querySelector(".g-track").style.transform = `translateX(-${st.i * 100}%)`;
+  g.querySelector(".g-count").textContent = `${st.i + 1} / ${list.length}`;
+  g.querySelector(".g-cap").innerHTML = photoCaption(list[st.i]);
+  g.querySelectorAll(".g-thumbs button").forEach((b, n) => b.setAttribute("aria-current", n === st.i));
+}
+function galClick(e, g){
+  const t = TAXON[g.dataset.id], st = galState(t.id);
+  const k = e.target.closest(".g-kind button"), p = e.target.closest(".g-part button");
+  if (k || (p && !p.disabled)){
+    if (k){ st.kind = k.dataset.k; st.part = "all"; } else st.part = p.dataset.p;
+    st.i = 0; g.outerHTML = galleryHTML(t); return;
+  }
+  const nav = e.target.closest(".g-nav"), th = e.target.closest(".g-thumbs button");
+  if (nav) galGo(g, st.i + (nav.classList.contains("nx") ? 1 : -1));
+  else if (th) galGo(g, +th.dataset.n);
 }
 function detailHTML(t){
   const parts = [];
@@ -362,6 +482,7 @@ function detailHTML(t){
     parts.push(`<p class="syn">Previous ${t.old.length > 1 ? "names" : "name"}: ${t.old.map(nameHTML).join(", ")}.${by ? ` Renamed by ${by.doi ? `<a href="https://doi.org/${esc(by.doi)}" target="_blank" rel="noopener">${esc(by.cite.split(",")[0])}</a>` : esc(by.cite.split(",")[0])}.` : ""}</p>`);
   }
   if (t.note) parts.push(`<p style="margin:0">${esc(t.note)}</p>`);
+  parts.push(galleryHTML(t));
   if (t.colony){
     parts.push(`<p style="margin:0"><span class="dk">Colony</span><br>${esc(t.colony.colorText)} Reverse: ${esc(t.colony.reverse)} ${esc(t.colony.diamMm)}.</p>`);
     const micro = [["Branching", t.branch], ["Conidiophore", t.conidiophore], ["Vesicle", t.vesicle], ["Metulae", t.metulae], ["Phialides", t.phialides]].filter(x => x[1]);
@@ -370,14 +491,18 @@ function detailHTML(t){
   parts.push(`<div><span class="dk">Features used for matching</span>${featureSummary(t)}</div>`);
   if (t.health) parts.push(`<p style="margin:0"><span class="sev ${t.sev}">${SEV[t.sev] || ""}</span>${esc(t.health)}</p>`);
   if (t.ecology) parts.push(`<p style="margin:0"><span class="dk">Where it's found</span><br>${esc(t.ecology)}</p>`);
-  if (t.images){
-    parts.push(`<div><span class="dk">Colony photos</span>${photosHTML(t.images.macro, "No openly licensed colony photo found yet.")}</div>`);
-    parts.push(`<div><span class="dk">Micrographs</span>${photosHTML(t.images.micro, "No openly licensed micrograph found yet.")}</div>`);
-  }
   if (t.vern) parts.push(`<div><span class="dk">Vernacular names (GBIF)</span>${vernHTML(t)}</div>`);
   parts.push(`<p class="srcs">Sources: ${t.sources.map(k => { const s = D.sources[k]; return s.doi ? `<a href="https://doi.org/${s.doi}" target="_blank" rel="noopener">${esc(s.cite.split(",")[0])}</a>` : esc(s.cite); }).join("; ")}</p>`);
   return parts.join("");
 }
+
+// name search: current name, previous names, lab spellings and common names, ignoring case and accents
+const fold = (x) => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const HAY = new Map(D.taxa.map(t => {
+  const gv = D.genusVern[t.genus] || {}, vern = [t.vern, t.rank === "genus" ? gv : null].filter(Boolean).flatMap(v => Object.values(v).flatMap(x => Array.isArray(x) ? x : typeof x === "string" ? [x] : []));
+  return [t.id, fold([taxonPlain(t), t.rank === "species" ? `${t.genus[0]}. ${t.epithet}` : "", t.genus, t.epithet || "", t.label || "", ...(t.old || []), ...(t.aliases || []), ...vern].join(" | "))];
+}));
+const matchesQuery = (t, q) => fold(q).split(/\s+/).filter(Boolean).every(w => HAY.get(t.id).includes(w));
 
 function render(){
   const minMatch = +document.getElementById("minMatch").value / 100;
@@ -385,21 +510,28 @@ function render(){
   renderTabs();
   syncInputs();
 
+  const query = document.getElementById("q").value.trim();
   const scored = D.taxa.map(t => ({t, ...score(t)}));
   const anyAnswer = scored.some(r => r.s != null);
   let shown;
-  if (!anyAnswer){
+  if (query){ // a search shows every name that matches, whatever its score
+    shown = scored.filter(r => matchesQuery(r.t, query)).sort((a, b) => (b.s ?? -1) - (a.s ?? -1) || taxonPlain(a.t).localeCompare(taxonPlain(b.t)));
+  } else if (!anyAnswer){
     shown = scored.slice().sort((a, b) => taxonPlain(a.t).localeCompare(taxonPlain(b.t)));
   } else {
     shown = scored.filter(r => r.s >= minMatch).sort((a, b) => b.s - a.s || taxonPlain(a.t).localeCompare(taxonPlain(b.t)));
   }
   const nAns = D.features.filter(f => f.w && answered(f.id) && featureLive(f)).length;
-  document.getElementById("used").innerHTML = anyAnswer
+  document.getElementById("used").innerHTML = query
+    ? `Search <b>${esc(query)}</b>: ${shown.length} of ${D.taxa.length} taxa` + (anyAnswer ? `, ordered by match` : "")
+    : anyAnswer
     ? `Answers used: <b>${nAns}</b> · showing <b>${shown.length}</b> of ${D.taxa.length}`
     : `No answers yet. Start with the sorting questions; all ${D.taxa.length} taxa are listed A to Z.`;
 
   const list = document.getElementById("results");
-  if (!shown.length){
+  if (!shown.length && query){
+    list.innerHTML = `<li class="empty">No taxon is called "${esc(query)}". Try the genus, an old name or the common name.</li>`;
+  } else if (!shown.length){
     list.innerHTML = `<li class="empty">Nothing clears ${Math.round(minMatch * 100)}%. Lower "Show from", or check the answers marked against the top taxa.</li>`;
   } else {
     list.innerHTML = shown.map((r, i) => {
@@ -452,6 +584,8 @@ function render(){
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
+  const gal = e.target.closest(".gal");
+  if (gal){ galClick(e, gal); return; }
   const segBtn = e.target.closest(".seg button");
   if (segBtn){ const id = segBtn.parentElement.dataset.f; state[id] = state[id] === segBtn.dataset.v ? "" : segBtn.dataset.v; render(); return; }
   const chip = e.target.closest("#panels .chip");
@@ -484,6 +618,23 @@ document.getElementById("panels").addEventListener("input", e => {
   }
 });
 document.getElementById("minMatch").addEventListener("input", render);
+{ // swipe between photos
+  let x0 = null;
+  document.addEventListener("pointerdown", e => { x0 = e.target.closest(".g-stage") && !e.target.closest(".g-nav") ? e.clientX : null; });
+  document.addEventListener("pointerup", e => {
+    const g = e.target.closest(".gal");
+    if (x0 != null && g && Math.abs(e.clientX - x0) > 40) galGo(g, galState(g.dataset.id).i + (e.clientX < x0 ? 1 : -1));
+    x0 = null;
+  });
+}
+{ // search: reads "Search" while folded, the full hint once it opens
+  const q = document.getElementById("q"), box = q.parentElement, SHORT = "Search", LONG = "Search names, old names, common names";
+  const hint = () => { q.placeholder = box.matches(":hover") || document.activeElement === q || q.value ? LONG : SHORT; };
+  q.placeholder = SHORT;
+  q.addEventListener("input", () => { box.classList.toggle("has", !!q.value); render(); });
+  ["mouseenter", "mouseleave"].forEach(ev => box.addEventListener(ev, () => setTimeout(hint, 0)));
+  q.addEventListener("focus", hint); q.addEventListener("blur", hint);
+}
 document.getElementById("resetBtn").addEventListener("click", () => { for (const k in state) delete state[k]; openId = null; activeTab = "colony"; render(); });
 
 /* ---------- static text ---------- */

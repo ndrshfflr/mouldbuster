@@ -831,7 +831,8 @@ window.MB_DATA = {
       "label": "Colony (medium unspecified)",
       "license": "CC BY-NC 4.0",
       "credit": "pipsissewa, Mushroom Observer",
-      "page": "https://mushroomobserver.org/obs/609282"
+      "page": "https://mushroomobserver.org/obs/609282",
+      "part": "front"
      }
     ],
     "micro": []
@@ -929,7 +930,8 @@ window.MB_DATA = {
       "label": "Field/substrate colony (medium unspecified — not a lab agar plate)",
       "license": "CC BY-NC 4.0",
       "credit": "Josh McGinnis, iNaturalist",
-      "page": "https://www.inaturalist.org/observations/131474030"
+      "page": "https://www.inaturalist.org/observations/131474030",
+      "part": "front"
      }
     ],
     "micro": [
@@ -938,14 +940,16 @@ window.MB_DATA = {
       "label": "Penicillus — conidiophore with metulae & phialides",
       "license": "CC BY 4.0",
       "credit": "Bohan Jia, iNaturalist",
-      "page": "https://api.gbif.org/v1/occurrence/5176978455"
+      "page": "https://api.gbif.org/v1/occurrence/5176978455",
+      "part": "conidiophore"
      },
      {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/459982109/original.jpeg",
       "label": "Same series, second angle",
       "license": "CC BY 4.0",
       "credit": "Bohan Jia, iNaturalist",
-      "page": "https://api.gbif.org/v1/occurrence/5176978455"
+      "page": "https://api.gbif.org/v1/occurrence/5176978455",
+      "part": "conidiophore"
      }
     ]
    },
@@ -1042,7 +1046,8 @@ window.MB_DATA = {
       "label": "Colony (medium unspecified)",
       "license": "CC BY-NC 4.0",
       "credit": "bobasil, iNaturalist",
-      "page": "https://www.inaturalist.org/observations/143853527"
+      "page": "https://www.inaturalist.org/observations/143853527",
+      "part": "front"
      }
     ],
     "micro": []
@@ -1263,7 +1268,8 @@ window.MB_DATA = {
       "label": "Growing on stone fruit (natural substrate, not an agar plate)",
       "license": "CC BY 4.0",
       "credit": "Jared Shorma, iNaturalist",
-      "page": "https://api.gbif.org/v1/occurrence/4875148875"
+      "page": "https://api.gbif.org/v1/occurrence/4875148875",
+      "part": "front"
      }
     ],
     "micro": [
@@ -1272,7 +1278,8 @@ window.MB_DATA = {
       "label": "Conidiophore, metulae & phialides (observer field notes)",
       "license": "CC BY-NC 4.0",
       "credit": "Tyson Ehlers, iNaturalist",
-      "page": "https://api.gbif.org/v1/occurrence/5761054461"
+      "page": "https://api.gbif.org/v1/occurrence/5761054461",
+      "part": "conidiophore"
      }
     ]
    },
@@ -1860,14 +1867,16 @@ window.MB_DATA = {
       "label": "Culture, Sabouraud dextrose agar (SDA)",
       "license": "Public domain",
       "credit": "CDC/Dr. Lucille K. Georg",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=21720"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=21720",
+      "part": "front"
      },
      {
       "url": "https://phil.cdc.gov/PHIL_Images/19546/19546_lores.jpg",
       "label": "Culture, Sabouraud dextrose agar (SDA)",
       "license": "Public domain",
       "credit": "CDC/Dr. Hardin",
-      "page": "https://phil.cdc.gov/details.aspx?pid=19546"
+      "page": "https://phil.cdc.gov/details.aspx?pid=19546",
+      "part": "front"
      }
     ],
     "micro": [
@@ -1876,7 +1885,8 @@ window.MB_DATA = {
       "label": "Coarsely roughened conidiophore with metulae & phialides",
       "license": "Public domain",
       "credit": "CDC/Dr. Libero Ajello",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=4299"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=4299",
+      "part": "conidiophore"
      }
     ]
    },
@@ -1981,7 +1991,8 @@ window.MB_DATA = {
       "label": "Culture, malt extract agar (MEA — per observer field notes)",
       "license": "CC BY-NC 4.0",
       "credit": "shawn_nasty, iNaturalist",
-      "page": "https://www.inaturalist.org/observations/284916826"
+      "page": "https://www.inaturalist.org/observations/284916826",
+      "part": "front"
      }
     ],
     "micro": [
@@ -1990,14 +2001,16 @@ window.MB_DATA = {
       "label": "Conidiophore & conidial head, pure culture",
       "license": "Public domain",
       "credit": "CDC/Dr. Libero Ajello",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=25204"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=25204",
+      "part": "conidiophore"
      },
      {
       "url": "https://phil.cdc.gov/PHIL_Images/300/300_lores.jpg",
       "label": "Conidiophore with phialides, scattered conidia",
       "license": "Public domain",
       "credit": "CDC",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=300"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=300",
+      "part": "conidiophore"
      }
     ]
    },
@@ -2188,7 +2201,8 @@ window.MB_DATA = {
       "label": "Culture, Sabouraud dextrose agar (SDA), 11 days",
       "license": "Public domain (US Govt/CDC)",
       "credit": "CDC/Dr. Hilliard F. Hardin",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=23019"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=23019",
+      "part": "front"
      }
     ],
     "micro": [
@@ -2197,14 +2211,16 @@ window.MB_DATA = {
       "label": "Conidiophore & conidial head",
       "license": "Public domain",
       "credit": "CDC/Dr. Lucille K. Georg",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=3964"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=3964",
+      "part": "conidiophore"
      },
      {
       "url": "https://phil.cdc.gov/PHIL_Images/23077/23077_lores.jpg",
       "label": "Conidiophore, vesicle, metulae & phialides (100×)",
       "license": "Public domain",
       "credit": "CDC/Dr. Hilliard F. Hardin",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=23077"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=23077",
+      "part": "conidiophore"
      }
     ]
    },
@@ -2478,7 +2494,8 @@ window.MB_DATA = {
       "label": "Herbarium specimen photo (not a culture plate)",
       "license": "CC BY 4.0",
       "credit": "H. Cook, Manaaki Whenua – Landcare Research (NZ)",
-      "page": "https://api.gbif.org/v1/occurrence/1135796667"
+      "page": "https://api.gbif.org/v1/occurrence/1135796667",
+      "part": "front"
      }
     ],
     "micro": [
@@ -2487,7 +2504,8 @@ window.MB_DATA = {
       "label": "Conidial head — biseriate metulae & phialides (475×)",
       "license": "Public domain",
       "credit": "CDC/Dr. Lucille K. Georg",
-      "page": "https://phil.cdc.gov/Details.aspx?pid=19407"
+      "page": "https://phil.cdc.gov/Details.aspx?pid=19407",
+      "part": "conidiophore"
      }
     ]
    },
@@ -3780,7 +3798,8 @@ window.MB_DATA = {
    "sources": [
     "summerbell2011"
    ],
-   "note": "Slow, moist or felty white to pink colonies. Long, thin, awl-shaped phialides arise singly from the hyphae; small one-celled conidia in slimy heads. Acremonium strictum is now Sarocladium strictum."
+   "note": "Slow, moist or felty white to pink colonies. Long, thin, awl-shaped phialides arise singly from the hyphae; small one-celled conidia in slimy heads. Acremonium strictum is now Sarocladium strictum.",
+   "label": "Acremonium-like"
   },
   {
    "id": "gen-alternaria",
@@ -4860,7 +4879,8 @@ window.MB_DATA = {
    "sources": [
     "chen2015"
    ],
-   "note": "Conidia form inside dark, flask-shaped pycnidia and ooze out in slimy masses. Most indoor 'Phoma' are now placed in Didymella, Epicoccum and related genera."
+   "note": "Conidia form inside dark, flask-shaped pycnidia and ooze out in slimy masses. Most indoor 'Phoma' are now placed in Didymella, Epicoccum and related genera.",
+   "label": "Phoma-like"
   },
   {
    "id": "gen-pleurostomophora",

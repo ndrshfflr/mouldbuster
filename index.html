@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mouldbuster</title>
+<meta name="description" content="Microscopy-assisted identification of indoor moulds: sort the culture, fill in what you see, and get ranked matches.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: inputs on the left (sorting step, then feature tabs), ranked matches on the right. Colours and type follow ColonyCatcher. */
+:root{
+  --bg:#f2f4f8; --panel:#ffffff; --panel2:#eef1f6; --line:#d8dee8;
+  --ink:#171c25; --dim:#5a6575; --dim2:#6f7a8a; --head:#171c25;
+  --acc:#1f6f5c; --acc2:#1f6f5c; --acc-fg:#ffffff;
+  --warn:#8a5a00; --warn-bg:#fff4d6; --new:#a5620a;
+  --sev-low:#2f7d4f; --sev-mid:#8a5a00; --sev-tox:#b4461f; --sev-clin:#a3271b;
+  --r:10px;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0a0e14; --panel:#121820; --panel2:#18202b; --line:#232c39;
+  --ink:#e6eaf0; --dim:#9aa5b3; --dim2:#7d8897; --head:#ffffff;
+  --acc:#5cc0a3; --acc2:#8fd8c2; --acc-fg:#0d1513;
+  --warn:#f3d78a; --warn-bg:#3a3014; --new:#f0b45a;
+  --sev-low:#7fc79a; --sev-mid:#f3d78a; --sev-tox:#f0a07a; --sev-clin:#ff8a7a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0a0e14; --panel:#121820; --panel2:#18202b; --line:#232c39;
+  --ink:#e6eaf0; --dim:#9aa5b3; --dim2:#7d8897; --head:#ffffff;
+  --acc:#5cc0a3; --acc2:#8fd8c2; --acc-fg:#0d1513;
+  --warn:#f3d78a; --warn-bg:#3a3014; --new:#f0b45a;
+  --sev-low:#7fc79a; --sev-mid:#f3d78a; --sev-tox:#f0a07a; --sev-clin:#ff8a7a; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--acc2)}
+button,select,input{font:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
+.wrap{max-width:1280px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+h1{font-family:var(--font-display);font-size:1.9rem;margin:0;letter-spacing:-.01em;font-weight:600;color:var(--head)}
+h1 .x{color:var(--acc)}
+.sub{color:var(--dim);font-size:.9rem;margin:0}
+.warnbar{padding:10px 13px;border-radius:var(--r);background:var(--warn-bg);color:var(--ink);font-size:.85rem;line-height:1.5}
+.warnbar b{color:var(--warn)}
+.layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:15px;min-width:0}
+.card h2{font-family:var(--font-display);font-size:1rem;color:var(--ink);margin:0 0 12px;font-weight:500;display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.card h2 .aside{font-family:var(--font);font-size:.82rem;color:var(--dim);font-weight:400}
+/* sorting */
+.q{display:grid;gap:5px;margin-bottom:11px}
+.q > span{font-size:.9rem;color:var(--dim)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;min-width:0;background:var(--panel2);color:var(--dim);border:0;border-right:1px solid var(--line);padding:6px;font-weight:500;font-size:.85rem;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--acc-fg);font-weight:600}
+.hint{font-size:.82rem;color:var(--dim2);margin:2px 0 0}
+.hint b{color:var(--warn);font-weight:600}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:1px solid var(--line);margin:-4px -4px 12px;padding:0 4px}
+.tab{flex:none;background:transparent;border:0;border-bottom:2px solid transparent;color:var(--dim);font-weight:500;font-size:.9rem;padding:7px 9px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--acc2);border-bottom-color:var(--acc)}
+.tab .cnt{font-family:var(--mono);font-size:.7rem;color:var(--dim2);margin-left:4px}
+.tab[aria-selected="true"] .cnt{color:var(--acc)}
+.fld{margin-bottom:11px}
+label.f,.flabel{display:block;font-size:.9rem;color:var(--dim);margin:0 0 5px}
+select,input[type=number]{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:.95rem;min-width:0}
+select.set,input.set{border-color:var(--acc)}
+.row{display:flex;gap:9px}
+.row > *{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:4px 10px;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-fg);font-weight:600}
+.tabnote{font-size:.82rem;color:var(--dim2);margin:4px 0 0}
+.btn{width:100%;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:8px;font-weight:500;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--dim2)}
+/* results */
+.rtools{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--dim)}
+.rtools input{width:110px;accent-color:var(--acc)}
+.rtools output{font-family:var(--mono);min-width:4ch}
+.used{font-size:.82rem;color:var(--dim);margin:0 0 10px}
+.used b{color:var(--ink);font-family:var(--mono);font-weight:500}
+.res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.hit{background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.hit.top{border-color:var(--acc)}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:10px 12px;cursor:pointer;background:none;border:0;width:100%;text-align:left;color:inherit}
+.nm{font-family:var(--font-display);font-weight:500;font-size:1.05rem}
+.nm i{font-weight:500}
+.nm .rank{font-family:var(--font);font-size:.75rem;color:var(--dim2);font-weight:400;margin-left:6px}
+.pct{font-family:var(--mono);font-size:.95rem;color:var(--acc2);font-variant-numeric:tabular-nums}
+.pct.na{color:var(--dim2)}
+.bar{grid-column:1 / -1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--acc)}
+.why{grid-column:1 / -1;font-size:.82rem;color:var(--dim)}
+.why .no{color:var(--sev-tox)}
+.detail{padding:0 12px 12px;border-top:1px solid var(--line);font-size:.88rem;display:flex;flex-direction:column;gap:10px;padding-top:10px}
+.dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:3px 12px;margin:0}
+.dl dt{color:var(--dim);font-size:.82rem}
+.dl dd{margin:0}
+.dk{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.syn{font-size:.82rem;color:var(--dim)}
+.sev{display:inline-block;font-size:.75rem;border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-right:6px}
+.sev.edible{color:var(--sev-low)} .sev.caution{color:var(--sev-mid)} .sev.toxic{color:var(--sev-tox)} .sev.deadly{color:var(--sev-clin)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ph{display:block;text-decoration:none;color:var(--dim);font-size:.72rem;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;max-width:100%}
+.ph span{display:block;padding:4px 6px}
+.vtable{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:.82rem}
+.vtable .none{color:var(--dim2)}
+.srcs{font-size:.78rem;color:var(--dim)}
+.empty{font-size:.9rem;color:var(--dim);padding:6px 0}
+.next{border-color:var(--new)}
+.next h2{color:var(--new)}
+.next p{margin:0 0 10px;font-size:.95rem}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.88rem;cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--acc)}
+.opts button span{display:block;font-size:.78rem;color:var(--dim)}
+.fallback p{margin:0;font-size:.9rem;color:var(--dim)}
+.fallback p + p{margin-top:6px}
+.fallback .call{color:var(--ink);font-weight:500}
+.fallback.on{border-color:var(--acc)}
+.coverage{font-size:.85rem;color:var(--dim);margin:0}
+footer{font-size:.8rem;color:var(--dim);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+footer ol{padding-left:18px;margin:6px 0 10px}
+footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Spore<span class="x">×</span>plore: mouldbuster</h1>
+    <p class="sub">Microscopy-assisted identification of indoor moulds</p>
+  </header>
+
+  <div class="warnbar"><b>Not a diagnostic tool.</b> Reliable identification needs culture on standard media at a controlled temperature and a calibrated microscope. Mouldbuster narrows the candidates from what you can see. It does not replace a mycology lab, and it must never be used to rule out a health-relevant species.</div>
+
+  <div class="layout">
+    <div class="col">
+      <section class="card" aria-labelledby="sortH">
+        <h2 id="sortH">Start: sort it</h2>
+        <div id="sortQs"></div>
+        <p class="hint"><b>Very thin threads (under 1 µm), chalky colony, earthy smell?</b> That is <i>Streptomyces</i>, a filamentous bacterium. Report it as <i>Streptomyces</i> sp.; it is not keyed here.</p>
+      </section>
+
+      <section class="card" aria-label="Features">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div id="panels"></div>
+        <p class="tabnote">Leave anything you haven't checked as "Not looked for". It never counts against a match.</p>
+      </section>
+
+      <button class="btn" type="button" id="resetBtn">Clear all answers</button>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="resH">
+        <h2 id="resH">Best matches
+          <span class="rtools"><label for="minMatch">Show from</label><input type="range" id="minMatch" min="0" max="90" step="5" value="20"><output id="minMatchVal" for="minMatch">20%</output></span>
+        </h2>
+        <p class="used" id="used"></p>
+        <ol class="res" id="results"></ol>
+      </section>
+
+      <section class="card next" id="nextCard" aria-labelledby="nextH" hidden>
+        <h2 id="nextH">Best next question</h2>
+        <p id="nextText"></p>
+        <div class="opts" id="nextOpts"></div>
+      </section>
+
+      <section class="card fallback" id="fallback" aria-labelledby="fbH">
+        <h2 id="fbH">If nothing fits</h2>
+        <div id="fallbackBody"></div>
+      </section>
+
+      <p class="coverage" id="coverage"></p>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="data/mouldbuster-data.js"></script>
+<script>
+"use strict";
+const D = window.MB_DATA;
+const FEAT = Object.fromEntries(D.features.map(f => [f.id, f]));
+const TABNAME = Object.fromEntries(D.tabs);
+const state = {};          // feature id -> answer (string, array of strings, or [lo, hi])
+let activeTab = "colony";
+let openId = null;
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const arr = v => Array.isArray(v) ? v : (v == null ? [] : [v]);
+const fLabel = f => ({conidia:"Conidia ", conidiophore:"Conidiophore: ", sporangia:"Sporangia: ", yeast:"Yeast "}[f.tab] || "") + (f.tab === "conidia" || f.tab === "yeast" ? f.label.toLowerCase() : f.label);
+const optLabel = (f, v) => { const o = (f.opts || []).find(o => o[0] === v); return o ? o[1] : (v === "none" ? "Absent" : v); };
+function answered(id){
+  const f = FEAT[id], a = state[id];
+  if (a == null) return false;
+  if (f.kind === "chips") return a.length > 0;
+  if (f.kind === "range") return a[0] != null || a[1] != null;
+  return a !== "";
+}
+function taxonName(t){
+  const g = t.genus.split(" / ").map(x => `<i>${esc(x)}</i>`).join(" / ");
+  return t.rank === "species" ? `<i>${esc(t.genus)} ${esc(t.epithet)}</i>` : `${g} sp.`;
+}
+function taxonPlain(t){ return t.rank === "species" ? `${t.genus} ${t.epithet}` : `${t.genus} sp.`; }
+
+function visibleTabs(){
+  if (state.form === "yeast") return ["colony","growth","yeast"];
+  if (state.sept === "coeno") return ["colony","growth","sporangia"];
+  const v = ["colony","growth"];
+  if (state.spores !== "no") v.push("sporeform","conidiophore","conidia");
+  v.push("fruiting");
+  return v;
+}
+function featureLive(f){ return f.tab === "start" || visibleTabs().includes(f.tab); }
+
+/* ---------- scoring ---------- */
+// 75% overlap fraction + 25% centredness; the gap is clamped at 0.
+function rangeMatch(qLo, qHi, x, y){
+  const lo = qLo != null ? qLo : x, hi = qHi != null ? qHi : y;
+  const overlap = Math.max(0, Math.min(hi, y) - Math.max(lo, x));
+  const frac = overlap / Math.max(1e-6, y - x);
+  const gap = Math.max(0, lo - y, x - hi);
+  const centred = gap === 0 ? 1 : Math.max(0, 1 - gap / Math.max(1, hi - lo));
+  return Math.min(1, 0.75 * frac + 0.25 * centred);
+}
+function matchOne(f, ans, tv){
+  if (f.kind === "range") return rangeMatch(ans[0], ans[1], tv[0], tv[1]);
+  const vals = arr(tv);
+  if (f.kind === "chips") return vals.length ? ans.filter(a => vals.includes(a)).length / ans.length : 0;
+  return vals.includes(ans) ? 1 : 0;
+}
+function score(t){
+  let M = 0, W = 0, Wq = 0, penalty = 1;
+  const misses = [], hits = [];
+  for (const f of D.features){
+    if (!f.w || !answered(f.id) || !featureLive(f)) continue;
+    Wq += f.w;
+    const tv = t.f[f.id];
+    if (tv === undefined) continue;
+    const m = matchOne(f, state[f.id], tv);
+    W += f.w; M += f.w * m;
+    if (m < 0.5) misses.push(f); else hits.push(f);
+    if (f.tab === "start" && m === 0) penalty *= 0.25;
+  }
+  if (!Wq) return {s: null, misses, hits, W, Wq};
+  const frac = W ? M / W : 0, cover = W / Wq;
+  return {s: frac * (0.55 + 0.45 * cover) * penalty, misses, hits, W, Wq};
+}
+
+/* ---------- best next question ---------- */
+function disjoint(f, a, b){
+  if (f.kind === "range") return a[1] < b[0] || b[1] < a[0];
+  const A = arr(a), B = arr(b);
+  if (!A.length || !B.length) return false;
+  return !A.some(x => B.includes(x));
+}
+function nextQuestion(r1, r2){
+  let best = null;
+  for (const f of D.features){
+    if (!f.w || answered(f.id) || !featureLive(f) || f.kind === "chips") continue;
+    const a = r1.t.f[f.id], b = r2.t.f[f.id];
+    if (a === undefined || b === undefined) continue;
+    if (!disjoint(f, a, b)) continue;
+    if (!best || f.w > best.f.w) best = {f, a, b};
+  }
+  return best;
+}
+
+/* ---------- inputs ---------- */
+function fieldHTML(f){
+  if (f.kind === "select"){
+    return `<div class="fld"><label class="f" for="f-${f.id}">${esc(f.label)}</label>
+      <select id="f-${f.id}" data-f="${f.id}"><option value="">Not looked for</option>${f.opts.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("")}</select></div>`;
+  }
+  if (f.kind === "chips"){
+    return `<div class="fld"><span class="flabel">${esc(f.label)}</span><div class="chips" data-f="${f.id}">${f.opts.map(o => `<button type="button" class="chip" aria-pressed="false" data-v="${o[0]}">${esc(o[1])}</button>`).join("")}</div></div>`;
+  }
+  if (f.kind === "range"){
+    return `<div class="fld"><span class="flabel">${esc(f.label)}</span><div class="row">
+      <input type="number" id="f-${f.id}-lo" data-f="${f.id}" data-i="0" step="0.1" min="0" placeholder="from" aria-label="${esc(f.label)} from">
+      <input type="number" id="f-${f.id}-hi" data-f="${f.id}" data-i="1" step="0.1" min="0" placeholder="to" aria-label="${esc(f.label)} to"></div></div>`;
+  }
+  return "";
+}
+function buildInputs(){
+  document.getElementById("sortQs").innerHTML = D.features.filter(f => f.tab === "start").map(f =>
+    `<div class="q"><span id="q-${f.id}">${esc(f.label)}</span><div class="seg" role="group" aria-labelledby="q-${f.id}" data-f="${f.id}">${f.opts.map(o => `<button type="button" aria-pressed="false" data-v="${o[0]}">${esc(o[1])}</button>`).join("")}</div></div>`).join("");
+  document.getElementById("panels").innerHTML = D.tabs.map(([id]) => {
+    const fs = D.features.filter(f => f.tab === id);
+    const note = id === "conidia" ? `<p class="tabnote">For Alternaria, Fusarium and Chaetomium, give the size of the large spores (macroconidia or ascospores).</p>` : "";
+    return `<div class="panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" data-tab="${id}" hidden>${fs.map(fieldHTML).join("")}${note}</div>`;
+  }).join("");
+}
+function syncInputs(){
+  document.querySelectorAll(".seg").forEach(seg => seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(state[seg.dataset.f] === b.dataset.v))));
+  document.querySelectorAll("#panels select").forEach(s => { s.value = state[s.dataset.f] || ""; s.classList.toggle("set", !!s.value); });
+  document.querySelectorAll("#panels .chips").forEach(c => c.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(arr(state[c.dataset.f]).includes(b.dataset.v)))));
+  document.querySelectorAll("#panels input[type=number]").forEach(i => { if (i === document.activeElement) return; const a = state[i.dataset.f]; const v = a ? a[+i.dataset.i] : null; i.value = v == null ? "" : v; i.classList.toggle("set", v != null); });
+}
+
+/* ---------- rendering ---------- */
+function renderTabs(){
+  const vis = visibleTabs();
+  if (!vis.includes(activeTab)) activeTab = vis[0];
+  document.getElementById("tabs").innerHTML = vis.map(id => {
+    const n = D.features.filter(f => f.tab === id && answered(f.id)).length;
+    return `<button type="button" role="tab" id="tab-${id}" aria-controls="panel-${id}" class="tab" aria-selected="${id === activeTab}" tabindex="${id === activeTab ? 0 : -1}" data-id="${id}">${esc(TABNAME[id])}<span class="cnt">${n || "·"}</span></button>`;
+  }).join("");
+  document.querySelectorAll("#panels .panel").forEach(p => { p.hidden = p.dataset.tab !== activeTab; });
+}
+
+function featureSummary(t){
+  const rows = [];
+  for (const f of D.features){
+    const v = t.f[f.id];
+    if (v === undefined || f.tab === "start" || !f.w) continue;
+    let txt;
+    if (f.kind === "range") txt = `${v[0]}–${v[1]} µm`;
+    else { const vs = arr(v); txt = vs.length ? vs.map(x => optLabel(f, x)).join(", ") : "None"; }
+    rows.push(`<dt>${esc(fLabel(f))}</dt><dd>${esc(txt)}</dd>`);
+  }
+  return `<dl class="dl">${rows.join("")}</dl>`;
+}
+const SEV = {edible:"low health concern", caution:"moderate health concern", toxic:"mycotoxin producer", deadly:"clinically significant"};
+const VERN_LANGS = [["eng","English"],["dan","Dansk"],["swe","Svenska"],["nob","Norsk"],["fin","Suomi"],["kal","Kalaallisut"],["fao","Føroyskt"]];
+function vernHTML(t){
+  const gv = D.genusVern[t.genus] || {};
+  return `<div class="vtable">${VERN_LANGS.map(([c, l]) => {
+    const n = arr(t.vern && t.vern[c]), g = arr(gv[c]);
+    const val = n.length ? esc(n.join(", ")) : g.length ? `<span class="none">no species name; genus: ${esc(g.join(", "))}</span>` : `<span class="none">no established name</span>`;
+    return `<span>${l}</span><span>${val}</span>`;
+  }).join("")}</div>`;
+}
+function photosHTML(list, empty){
+  if (!list || !list.length) return `<p class="syn">${empty}</p>`;
+  return `<div class="photos">${list.map(p => `<a class="ph" href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(p.label)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(p.label)} · ${esc(p.credit)}, ${esc(p.license)}</span></a>`).join("")}</div>`;
+}
+function detailHTML(t){
+  const parts = [];
+  if (t.synonyms && t.synonyms.length) parts.push(`<p class="syn">Also reported as: ${t.synonyms.map(esc).join("; ")}</p>`);
+  if (t.note) parts.push(`<p style="margin:0">${esc(t.note)}</p>`);
+  if (t.colony){
+    parts.push(`<p style="margin:0"><span class="dk">Colony</span><br>${esc(t.colony.colorText)} Reverse: ${esc(t.colony.reverse)} ${esc(t.colony.diamMm)}.</p>`);
+    const micro = [["Branching", t.branch], ["Conidiophore", t.conidiophore], ["Vesicle", t.vesicle], ["Metulae", t.metulae], ["Phialides", t.phialides]].filter(x => x[1]);
+    parts.push(`<div><span class="dk">Microscopy</span><dl class="dl">${micro.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}<dt>Conidia</dt><dd>${esc(t.conidia.colorText)}</dd></dl></div>`);
+  }
+  parts.push(`<div><span class="dk">Features used for matching</span>${featureSummary(t)}</div>`);
+  if (t.health) parts.push(`<p style="margin:0"><span class="sev ${t.sev}">${SEV[t.sev] || ""}</span>${esc(t.health)}</p>`);
+  if (t.ecology) parts.push(`<p style="margin:0"><span class="dk">Where it's found</span><br>${esc(t.ecology)}</p>`);
+  if (t.images){
+    parts.push(`<div><span class="dk">Colony photos</span>${photosHTML(t.images.macro, "No openly licensed colony photo found yet.")}</div>`);
+    parts.push(`<div><span class="dk">Micrographs</span>${photosHTML(t.images.micro, "No openly licensed micrograph found yet.")}</div>`);
+  }
+  if (t.vern) parts.push(`<div><span class="dk">Vernacular names (GBIF)</span>${vernHTML(t)}</div>`);
+  parts.push(`<p class="srcs">Sources: ${t.sources.map(k => { const s = D.sources[k]; return s.doi ? `<a href="https://doi.org/${s.doi}" target="_blank" rel="noopener">${esc(s.cite.split(",")[0])}</a>` : esc(s.cite); }).join("; ")}</p>`);
+  return parts.join("");
+}
+
+function render(){
+  const minMatch = +document.getElementById("minMatch").value / 100;
+  document.getElementById("minMatchVal").textContent = Math.round(minMatch * 100) + "%";
+  renderTabs();
+  syncInputs();
+
+  const scored = D.taxa.map(t => ({t, ...score(t)}));
+  const anyAnswer = scored.some(r => r.s != null);
+  let shown;
+  if (!anyAnswer){
+    shown = scored.slice().sort((a, b) => taxonPlain(a.t).localeCompare(taxonPlain(b.t)));
+  } else {
+    shown = scored.filter(r => r.s >= minMatch).sort((a, b) => b.s - a.s || taxonPlain(a.t).localeCompare(taxonPlain(b.t)));
+  }
+  const nAns = D.features.filter(f => f.w && answered(f.id) && featureLive(f)).length;
+  document.getElementById("used").innerHTML = anyAnswer
+    ? `Answers used: <b>${nAns}</b> · showing <b>${shown.length}</b> of ${D.taxa.length}`
+    : `No answers yet. Start with the sorting questions; all ${D.taxa.length} taxa are listed A to Z.`;
+
+  const list = document.getElementById("results");
+  if (!shown.length){
+    list.innerHTML = `<li class="empty">Nothing clears ${Math.round(minMatch * 100)}%. Lower "Show from", or check the answers marked against the top taxa.</li>`;
+  } else {
+    list.innerHTML = shown.map((r, i) => {
+      const open = r.t.id === openId;
+      const pct = r.s == null ? null : Math.round(r.s * 100);
+      const why = r.s == null ? "" : r.misses.length
+        ? `Against: <span class="no">${r.misses.map(f => esc(fLabel(f).toLowerCase())).join(", ")}</span>`
+        : (r.W < r.Wq ? "No conflicts; some answers can't be checked for this taxon." : "Fits every answer.");
+      return `<li class="hit${anyAnswer && i === 0 ? " top" : ""}" data-id="${r.t.id}">
+        <button type="button" class="hrow" aria-expanded="${open}">
+          <span class="nm">${taxonName(r.t)}<span class="rank">${r.t.rank === "species" ? "species" : "genus"}</span></span>
+          <span class="pct${pct == null ? " na" : ""}">${pct == null ? "–" : pct + "%"}</span>
+          ${pct == null ? "" : `<span class="bar"><span style="width:${pct}%"></span></span>`}
+          ${why ? `<span class="why">${why}</span>` : ""}
+        </button>
+        ${open ? `<div class="detail">${detailHTML(r.t)}</div>` : ""}
+      </li>`;
+    }).join("");
+  }
+
+  // best next question
+  const ranked = scored.filter(r => r.s != null && r.s > 0).sort((a, b) => b.s - a.s);
+  const card = document.getElementById("nextCard");
+  const q = ranked.length > 1 ? nextQuestion(ranked[0], ranked[1]) : null;
+  if (q){
+    card.hidden = false;
+    const n1 = taxonName(ranked[0].t), n2 = taxonName(ranked[1].t);
+    document.getElementById("nextText").innerHTML = `<b>${esc(fLabel(q.f))}</b> (${esc(TABNAME[q.f.tab] || "Start")} tab) separates ${n1} from ${n2}.`;
+    if (q.f.kind === "range"){
+      document.getElementById("nextOpts").innerHTML = `<button type="button" data-go="${q.f.tab}">Measure it<span>${n1}: ${q.a[0]}–${q.a[1]} µm · ${n2}: ${q.b[0]}–${q.b[1]} µm</span></button>`;
+    } else {
+      const a = arr(q.a)[0], b = arr(q.b)[0];
+      document.getElementById("nextOpts").innerHTML =
+        `<button type="button" data-set="${q.f.id}" data-v="${a}">${esc(optLabel(q.f, a))}<span>points to ${n1}</span></button>` +
+        `<button type="button" data-set="${q.f.id}" data-v="${b}">${esc(optLabel(q.f, b))}<span>points to ${n2}</span></button>`;
+    }
+  } else card.hidden = true;
+
+  // fallback
+  const fb = document.getElementById("fallback"), body = document.getElementById("fallbackBody");
+  const top = ranked[0] ? ranked[0].s : 0;
+  const clamps = arr(state.extras).includes("clamps");
+  let call = "";
+  if (state.spores === "no") call = clamps ? "Unidentified basidiomycete (sterile, with clamp connections)" : "Sterile mycelium";
+  else if (anyAnswer && top < 0.4) call = state.form === "yeast" ? "Yeast (unidentified)" : clamps ? "Unidentified basidiomycete" : "Unidentified fungus: report the genus if one fits, otherwise unidentified ascomycete";
+  fb.classList.toggle("on", !!call);
+  body.innerHTML = (call ? `<p class="call">Suggested report: ${esc(call)}</p>` : "") +
+    `<p>Below about 40% Mouldbuster suggests a fallback instead of a name: <i>Genus</i> sp. when only the genus is clear, Sterile mycelium when no spores form, Yeast for yeast-like cultures, and Unidentified ascomycete or basidiomycete (clamp connections) for the rest.</p>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const segBtn = e.target.closest(".seg button");
+  if (segBtn){ const id = segBtn.parentElement.dataset.f; state[id] = state[id] === segBtn.dataset.v ? "" : segBtn.dataset.v; render(); return; }
+  const chip = e.target.closest("#panels .chip");
+  if (chip){ const id = chip.parentElement.dataset.f; const s = new Set(arr(state[id])); s.has(chip.dataset.v) ? s.delete(chip.dataset.v) : s.add(chip.dataset.v); state[id] = [...s]; render(); return; }
+  const tab = e.target.closest(".tab");
+  if (tab){ activeTab = tab.dataset.id; render(); return; }
+  const hrow = e.target.closest(".hrow");
+  if (hrow){ const id = hrow.parentElement.dataset.id; openId = openId === id ? null : id; render(); return; }
+  const set = e.target.closest("[data-set]");
+  if (set){ const f = FEAT[set.dataset.set]; state[f.id] = set.dataset.v; if (f.tab !== "start") activeTab = f.tab; render(); return; }
+  const go = e.target.closest("[data-go]");
+  if (go){ activeTab = go.dataset.go; render(); document.getElementById("tabs").scrollIntoView({block:"nearest", behavior:"smooth"}); }
+});
+document.getElementById("tabs").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const vis = visibleTabs(); const i = vis.indexOf(activeTab);
+  activeTab = vis[(i + (e.key === "ArrowRight" ? 1 : vis.length - 1)) % vis.length];
+  render(); document.getElementById("tab-" + activeTab).focus();
+});
+document.getElementById("panels").addEventListener("change", e => {
+  const el = e.target;
+  if (el.tagName === "SELECT"){ state[el.dataset.f] = el.value; render(); }
+});
+document.getElementById("panels").addEventListener("input", e => {
+  const el = e.target;
+  if (el.type === "number"){
+    const id = el.dataset.f; const a = (state[id] || [null, null]).slice();
+    a[+el.dataset.i] = el.value === "" ? null : parseFloat(el.value);
+    state[id] = a; render();
+  }
+});
+document.getElementById("minMatch").addEventListener("input", render);
+document.getElementById("resetBtn").addEventListener("click", () => { for (const k in state) delete state[k]; openId = null; activeTab = "colony"; render(); });
+
+/* ---------- static text ---------- */
+const nSp = D.taxa.filter(t => t.rank === "species").length, nG = D.taxa.length - nSp;
+document.getElementById("coverage").textContent = `Covers ${nSp} species and ${nG} genera or genus groups so far. More indoor genera are being added.`;
+document.getElementById("footer").innerHTML =
+  `<p><b>Sources.</b> Features and sizes come from these references and from Mycology Online (Adelaide) and DoctorFungus, cross-checked for the species entries:</p>
+   <ol>${Object.values(D.sources).map(s => `<li>${esc(s.cite)}${s.doi ? ` <a href="https://doi.org/${s.doi}" target="_blank" rel="noopener">doi:${s.doi}</a>` : ""}</li>`).join("")}</ol>
+   <p><b>Names.</b> Vernacular names come from the GBIF vernacular-name API (retrieved 14 Aug 2026) and are shown only where GBIF records them. None are translated or invented.</p>
+   <p><b>Photos</b> are hotlinked from openly licensed collections (CDC PHIL, iNaturalist, GBIF, Mushroom Observer, Landcare Research NZ) and credited per image. Where the growth medium is known, the caption says so.</p>`;
+
+buildInputs();
+render();
+</script>
+</body>
+</html>

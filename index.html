@@ -95,6 +95,8 @@ select.set,input.set{border-color:var(--acc)}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:10px 12px;cursor:pointer;background:none;border:0;width:100%;text-align:left;color:inherit}
 .nm{font-family:var(--font-display);font-weight:500;font-size:1.05rem}
 .nm i{font-weight:500}
+.nm .old{font-family:var(--font);font-size:.74rem;color:var(--dim2);font-weight:400;margin-left:7px}
+.nm .old i{font-style:italic}
 .nm .rank{font-family:var(--font);font-size:.75rem;color:var(--dim2);font-weight:400;margin-left:6px}
 .pct{font-family:var(--mono);font-size:.95rem;color:var(--acc2);font-variant-numeric:tabular-nums}
 .pct.na{color:var(--dim2)}
@@ -212,9 +214,14 @@ function answered(id){
 }
 function taxonName(t){
   const g = t.genus.split(" / ").map(x => `<i>${esc(x)}</i>`).join(" / ");
-  return t.rank === "species" ? `<i>${esc(t.genus)} ${esc(t.epithet)}</i>` : `${g} sp.`;
+  if (t.rank === "species") return `<i>${esc(t.genus)} ${esc(t.epithet)}</i>`;
+  if (t.rank === "section") return `<i>${esc(t.genus)}</i> sect. <i>${esc(t.epithet)}</i>`;
+  return `${g} sp.`;
 }
-function taxonPlain(t){ return t.rank === "species" ? `${t.genus} ${t.epithet}` : `${t.genus} sp.`; }
+function taxonPlain(t){ return t.rank === "species" ? `${t.genus} ${t.epithet}` : t.rank === "section" ? `${t.genus} sect. ${t.epithet}` : `${t.genus} sp.`; }
+// a previous name, small and grey after the current one
+const nameHTML = (n) => esc(n).replace(/^(\S+(?: (?![a-z]+\.)\S+)?)/, "<i>$1</i>").replace(/ (subgen|sect)\. (\S+)/, " $1. <i>$2</i>");
+function oldName(t){ return t.old && t.old.length ? `<span class="old">formerly ${nameHTML(t.old[0])}</span>` : ""; }
 
 function visibleTabs(){
   if (state.form === "yeast") return ["colony","growth","yeast"];
@@ -350,7 +357,10 @@ function photosHTML(list, empty){
 }
 function detailHTML(t){
   const parts = [];
-  if (t.synonyms && t.synonyms.length) parts.push(`<p class="syn">Also reported as: ${t.synonyms.map(esc).join("; ")}</p>`);
+  if (t.old && t.old.length){
+    const by = t.oldSrc && D.sources[t.oldSrc];
+    parts.push(`<p class="syn">Previous ${t.old.length > 1 ? "names" : "name"}: ${t.old.map(nameHTML).join(", ")}.${by ? ` Renamed by ${by.doi ? `<a href="https://doi.org/${esc(by.doi)}" target="_blank" rel="noopener">${esc(by.cite.split(",")[0])}</a>` : esc(by.cite.split(",")[0])}.` : ""}</p>`);
+  }
   if (t.note) parts.push(`<p style="margin:0">${esc(t.note)}</p>`);
   if (t.colony){
     parts.push(`<p style="margin:0"><span class="dk">Colony</span><br>${esc(t.colony.colorText)} Reverse: ${esc(t.colony.reverse)} ${esc(t.colony.diamMm)}.</p>`);
@@ -400,7 +410,7 @@ function render(){
         : (r.W < r.Wq ? "No conflicts; some answers can't be checked for this taxon." : "Fits every answer.");
       return `<li class="hit${anyAnswer && i === 0 ? " top" : ""}" data-id="${r.t.id}">
         <button type="button" class="hrow" aria-expanded="${open}">
-          <span class="nm">${taxonName(r.t)}<span class="rank">${r.t.rank === "species" ? "species" : "genus"}</span></span>
+          <span class="nm">${taxonName(r.t)}${oldName(r.t)}<span class="rank">${r.t.rank}</span></span>
           <span class="pct${pct == null ? " na" : ""}">${pct == null ? "–" : pct + "%"}</span>
           ${pct == null ? "" : `<span class="bar"><span style="width:${pct}%"></span></span>`}
           ${why ? `<span class="why">${why}</span>` : ""}

@@ -833,9 +833,58 @@ window.MB_DATA = {
       "credit": "pipsissewa, Mushroom Observer",
       "page": "https://mushroomobserver.org/obs/609282",
       "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168289968/large.jpg",
+      "label": "Pure culture, ITS-confirmed isolate (medium unspecified)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/100809153",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168290028/large.jpg",
+      "label": "Colony surface, close-up (same ITS-confirmed culture)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/100809153",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168290056/large.jpg",
+      "label": "Conidiophores at the colony margin, stereo view",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/100809153",
+      "part": "close"
      }
     ],
-    "micro": []
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429342565/large.jpeg",
+      "label": "Penicillus with metulae and phialides (stained; isolate from a bolete)",
+      "license": "CC BY-NC 4.0",
+      "credit": "zorrro, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/239581816",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429342580/large.jpeg",
+      "label": "Penicillus, second view (same specimen)",
+      "license": "CC BY-NC 4.0",
+      "credit": "zorrro, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/239581816",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/429342567/large.jpeg",
+      "label": "Conidia, globose, about 4 µm, with scale (same specimen)",
+      "license": "CC BY-NC 4.0",
+      "credit": "zorrro, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/239581816",
+      "part": "spores"
+     }
+    ]
    },
    "rank": "species",
    "f": {
@@ -932,6 +981,46 @@ window.MB_DATA = {
       "credit": "Josh McGinnis, iNaturalist",
       "page": "https://www.inaturalist.org/observations/131474030",
       "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/223743172/large.jpeg",
+      "label": "Colony reverse on PDA (medium written on the plate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/131474030",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/223743207/large.jpeg",
+      "label": "Colony reverse, yellow pigment toward the centre (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/131474030",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/223743154/large.jpeg",
+      "label": "Colony front, second plate view (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/131474030",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345313938/large.jpg",
+      "label": "Colony on an agar plate, close-up (plate contaminant; medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Dean Lyons, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/196176608",
+      "part": "close"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Penicillium_chrysogenum.jpg",
+      "label": "Colony on malt extract agar (MEA)",
+      "license": "CC BY 4.0",
+      "credit": "Lo, Y.-C., Bruxaux, J., Rodríguez de la Vega, R. C., O’Donnell, S., Snirc, A., C, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_chrysogenum.jpg",
+      "part": "media"
      }
     ],
     "micro": [
@@ -950,6 +1039,22 @@ window.MB_DATA = {
       "credit": "Bohan Jia, iNaturalist",
       "page": "https://api.gbif.org/v1/occurrence/5176978455",
       "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/459985124/large.jpeg",
+      "label": "Conidiophores with metulae and phialides",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/256537583",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/459982141/large.jpeg",
+      "label": "Conidia and conidiophores (light microscopy)",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/256537583",
+      "part": "spores"
      }
     ]
    },
@@ -1048,6 +1153,14 @@ window.MB_DATA = {
       "credit": "bobasil, iNaturalist",
       "page": "https://www.inaturalist.org/observations/143853527",
       "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/246781992/large.jpg",
+      "label": "On fruit (natural substrate), close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "bobasil, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/143853527",
+      "part": "close"
      }
     ],
     "micro": []
@@ -1164,7 +1277,37 @@ window.MB_DATA = {
     "books"
    ],
    "note": "Dull grey-green colonies, the reverse often turning dark green to black. Smooth stipes with an irregular, often one-sided brush and divergent metulae; small, round, smooth conidia. One of the most common Penicillia on damp building materials.",
-   "descriptor": "common indoor Penicillium"
+   "descriptor": "common indoor Penicillium",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768700607/large.jpg",
+      "label": "Colony on malt agar, isolated from indoor air in a home bathroom (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "isabella zhen, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/417317686",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768702891/large.jpg",
+      "label": "Colony, close-up (same isolate) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "isabella zhen, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/417317686",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768701343/large.jpg",
+      "label": "Conidiophores at 400×, with scale (same isolate) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "isabella zhen, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/417317686",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "pen-digitatum",
@@ -1219,7 +1362,69 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Olive to yellow-green, powdery colonies. Irregular brushes with few, long phialides; large ellipsoidal to cylindrical smooth conidia, the largest in the genus. The green mould of citrus fruit."
+   "note": "Olive to yellow-green, powdery colonies. Irregular brushes with few, long phialides; large ellipsoidal to cylindrical smooth conidia, the largest in the genus. The green mould of citrus fruit.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Penicillium_digitatum_plate.png",
+      "label": "Colony on potato dextrose agar (PDA)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_digitatum_plate.png",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Penicillium_digitatum_orange.jpg",
+      "label": "Blue mould on an orange (natural substrate)",
+      "license": "CC0",
+      "credit": "Medmyco at English Wikipedia, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_digitatum_orange.jpg",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28022929/large.jpg",
+      "label": "Sporulating colony on citrus peel, close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "alderash, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/18337936",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Penicillium_digitatum_conidiophores_40X_%281%29.png",
+      "label": "Conidiophores (40× objective)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_digitatum_conidiophores_40X_(1).png",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Penicillium_digitatum_conidiophores_40X_%282%29.png",
+      "label": "Conidiophores, second field (40× objective)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_digitatum_conidiophores_40X_(2).png",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Penicillium_digitatum01.jpg",
+      "label": "Hyphae and conidia, unstained mount from an infected mandarin peel",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ganímedes, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_digitatum01.jpg",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172948387/large.jpg",
+      "label": "Conidia in chains among conidiophores (light microscopy, from citrus)",
+      "license": "CC BY 4.0",
+      "credit": "Annie Weissman, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103349159",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "pen-expansum",
@@ -1270,6 +1475,30 @@ window.MB_DATA = {
       "credit": "Jared Shorma, iNaturalist",
       "page": "https://api.gbif.org/v1/occurrence/4875148875",
       "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Penicillium_expansum_plate.png",
+      "label": "Colony on potato dextrose agar (PDA)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_expansum_plate.png",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Penicillium_expansum.jpg/1280px-Penicillium_expansum.jpg",
+      "label": "Blue mould sporulating on a rotting pear, close-up",
+      "license": "CC BY 3.0 us",
+      "credit": "H.J. Larsen, Bugwood.org, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_expansum.jpg",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12148638/large.jpg",
+      "label": "Three cultures side by side (media unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Saddie Vela, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/9010708",
+      "part": "media"
      }
     ],
     "micro": [
@@ -1280,6 +1509,38 @@ window.MB_DATA = {
       "credit": "Tyson Ehlers, iNaturalist",
       "page": "https://api.gbif.org/v1/occurrence/5761054461",
       "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Penicillium_expansum_conidiophores_40X_%281%29.png",
+      "label": "Conidiophores (40× objective)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_expansum_conidiophores_40X_(1).png",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173503180/large.jpeg",
+      "label": "Penicillus with metulae and phialides (light microscopy)",
+      "license": "CC BY 4.0",
+      "credit": "Mark Richman, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103637292",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Penicillium_expansum_conidiophores_40X_%282%29.png",
+      "label": "Conidiophores and conidia, second field (40× objective)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_expansum_conidiophores_40X_(2).png",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165123346/large.jpg",
+      "label": "Coremium-like spore columns on a fallen apple",
+      "license": "CC BY 4.0",
+      "credit": "Judy Dobles, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/99094740",
+      "part": "special"
      }
     ]
    },
@@ -1386,7 +1647,37 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Fast, blue-green velvety colonies with a pale to yellow-orange reverse. Monoverticillate: phialides in one cluster on a slightly swollen, smooth stipe tip; round conidia in long chains."
+   "note": "Fast, blue-green velvety colonies with a pale to yellow-orange reverse. Monoverticillate: phialides in one cluster on a slightly swollen, smooth stipe tip; round conidia in long chains.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258670998/large.jpeg",
+      "label": "Colony on agar, sequenced isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "dgcurrywheel, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150055149",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258670994/large.jpeg",
+      "label": "Conidiophores and conidia, light microscopy (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "dgcurrywheel, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150055149",
+      "part": "spores"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Penicillium_glabrum_conidiophores.jpg",
+      "label": "Conidiophores",
+      "license": "Public domain",
+      "credit": "CDC/Dr. Lucille K. Georg, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_glabrum_conidiophores.jpg",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "pen-italicum",
@@ -1441,7 +1732,61 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Grey-blue-green, granular colonies with a yellow-brown reverse. Terverticillate brushes; ellipsoidal to cylindrical smooth conidia. The blue mould of citrus fruit."
+   "note": "Grey-blue-green, granular colonies with a yellow-brown reverse. Terverticillate brushes; ellipsoidal to cylindrical smooth conidia. The blue mould of citrus fruit.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Penicillium_italicum_sur_Cl%C3%A9mentine.JPG/1280px-Penicillium_italicum_sur_Cl%C3%A9mentine.JPG",
+      "label": "On a clementine (natural substrate)",
+      "license": "CC BY-SA 4.0",
+      "credit": "Jean.claude, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_italicum_sur_Cl%C3%A9mentine.JPG",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463319667/large.jpeg",
+      "label": "Sporulating colony on citrus peel, close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "Christian Apschner, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/258257633",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Penicillium_italicum_conidiophore.jpg",
+      "label": "Conidiophore, historic drawing after Wehmer (400×)",
+      "license": "Public domain",
+      "credit": "Rabenhorst, Ludwig; Grunow, A. (Albert), Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_italicum_conidiophore.jpg",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55246437/large.jpg",
+      "label": "Conidiophores with chains of conidia (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "pierrenoel, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/35051375",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55246444/large.jpg",
+      "label": "Penicillus, close-up (same specimen)",
+      "license": "CC BY-NC 4.0",
+      "credit": "pierrenoel, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/35051375",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463319698/large.jpeg",
+      "label": "Conidia, with micrometer scale",
+      "license": "CC BY-NC 4.0",
+      "credit": "Christian Apschner, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/258257633",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "pen-olsonii",
@@ -1487,7 +1832,44 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Blue-green velvety colonies. Very many metulae pressed together on each stipe, giving a dense, many-branched brush; small ellipsoidal smooth conidia."
+   "note": "Blue-green velvety colonies. Very many metulae pressed together on each stipe, giving a dense, many-branched brush; small ellipsoidal smooth conidia.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253759437/large.jpg",
+      "label": "Young colony on PDA, ITS-confirmed isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "Thomas Everest, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/147468298",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253759428/large.jpg",
+      "label": "Same plate seen from below (PDA)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Thomas Everest, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/147468298",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/652079496/large.jpg",
+      "label": "Colony on a natural substrate, close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "Joseph Jennings Attaway, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/357539911",
+      "part": "close"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Penicillium_olsonii.jpg",
+      "label": "Colony on malt extract agar (MEA)",
+      "license": "CC BY 4.0",
+      "credit": "Lo, Y.-C., Bruxaux, J., Rodríguez de la Vega, R. C., O’Donnell, S., Snirc, A., C, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_olsonii.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "pen-palitans",
@@ -1542,7 +1924,20 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Dark grey-green velvety colonies. Terverticillate brushes on rough stipes; round smooth conidia. Found on cheese and other refrigerated food."
+   "note": "Dark grey-green velvety colonies. Terverticillate brushes on rough stipes; round smooth conidia. Found on cheese and other refrigerated food.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Penicillium_palitans.jpg",
+      "label": "Colony on malt extract agar (MEA)",
+      "license": "CC BY 4.0",
+      "credit": "Lo, Y.-C., Bruxaux, J., Rodríguez de la Vega, R. C., O’Donnell, S., Snirc, A., C, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_palitans.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "pen-polonicum",
@@ -1598,7 +1993,20 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Blue-green, granular colonies with a yellow reverse. Terverticillate brushes on rough stipes; round to slightly ellipsoidal smooth conidia. Common on stored cereals and also found indoors."
+   "note": "Blue-green, granular colonies with a yellow reverse. Terverticillate brushes on rough stipes; round to slightly ellipsoidal smooth conidia. Common on stored cereals and also found indoors.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/P.polonicum.jpg/1280px-P.polonicum.jpg",
+      "label": "Colony on Sabouraud dextrose agar (SDA)",
+      "license": "CC BY 4.0",
+      "credit": "Atalyssa, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:P.polonicum.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "pen-roqueforti",
@@ -1647,7 +2055,45 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Fast, dull dark-green velvety colonies with a dark green to black reverse. Rough, warty stipes with irregular brushes; large round smooth conidia. Blue cheese mould; tolerates low oxygen and preservatives."
+   "note": "Fast, dull dark-green velvety colonies with a dark green to black reverse. Rough, warty stipes with irregular brushes; large round smooth conidia. Blue cheese mould; tolerates low oxygen and preservatives.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Penicillium_roqueforti._makro._II.JPG/1280px-Penicillium_roqueforti._makro._II.JPG",
+      "label": "On Roquefort cheese, second close-up",
+      "license": "CC BY-SA 3.0",
+      "credit": "De-okin (talk) 19:44, 27 January 2010 (UTC), Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_roqueforti._makro._II.JPG",
+      "part": "close"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Penicillium_roqueforti._makro._I.JPG/1280px-Penicillium_roqueforti._makro._I.JPG",
+      "label": "On Roquefort cheese, close-up",
+      "license": "CC BY-SA 3.0",
+      "credit": "De-okin (talk) 19:41, 27 January 2010 (UTC), Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_roqueforti._makro._I.JPG",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Germinating_P.roqueforti_spores.jpg",
+      "label": "Germinating conidia",
+      "license": "CC BY-SA 4.0",
+      "credit": "Arunbiel, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Germinating_P.roqueforti_spores.jpg",
+      "part": "spores"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Fig._2._-_Penicillium_roqueforti_-_Thom_-_1906.png",
+      "label": "Thom's 1906 drawing of the microscopic structures",
+      "license": "Public domain",
+      "credit": "Charles Thom (1872-1956), Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Fig._2._-_Penicillium_roqueforti_-_Thom_-_1906.png",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "pen-solitum",
@@ -1702,7 +2148,20 @@ window.MB_DATA = {
     "visagie2014",
     "books"
    ],
-   "note": "Blue-green, slightly granular colonies with a yellow-brown reverse. Terverticillate brushes on rough stipes; round smooth conidia. Found on cheese, meat products and fruit."
+   "note": "Blue-green, slightly granular colonies with a yellow-brown reverse. Terverticillate brushes on rough stipes; round smooth conidia. Found on cheese, meat products and fruit.",
+   "images": {
+    "macro": [],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Penicillium_solitum_Westling_-_Ark._Bot._11_-_p._66%2C_fig._47.png",
+      "label": "Westling's original drawing",
+      "license": "Public domain",
+      "credit": "Richard Westling (1868-1942), Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Penicillium_solitum_Westling_-_Ark._Bot._11_-_p._66,_fig._47.png",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "asp-candidus",
@@ -1765,7 +2224,69 @@ window.MB_DATA = {
     "samson2014",
     "books"
    ],
-   "note": "White to cream colonies that stay white. Mostly biseriate heads on round vesicles, with smaller uniseriate heads too; round smooth white conidia. Grows on dry media; found in stored grain and house dust."
+   "note": "White to cream colonies that stay white. Mostly biseriate heads on round vesicles, with smaller uniseriate heads too; round smooth white conidia. Grows on dry media; found in stored grain and house dust.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Aspergillus_candidus_colony.jpg/1280px-Aspergillus_candidus_colony.jpg",
+      "label": "Culture (UAMH 7647) on potato dextrose agar (PDA)",
+      "license": "CC BY-SA 4.0",
+      "credit": "Medmyco, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_candidus_colony.jpg",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Aspergillus_candidus_cya.png/1280px-Aspergillus_candidus_cya.png",
+      "label": "Colony on CYA",
+      "license": "Public domain",
+      "credit": "Line Ledsgaard Jensen, Mikael Rørdam Andersen, Ellen Kirstine Lyhne, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_candidus_cya.png",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Aspergillus_candidus_meaox.png/1280px-Aspergillus_candidus_meaox.png",
+      "label": "Colony on malt extract agar with oxgall (MEA-OX)",
+      "license": "Public domain",
+      "credit": "Line Ledsgaard Jensen, Mikael Rørdam Andersen, Ellen Kirstine Lyhne, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_candidus_meaox.png",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176213815/large.jpeg",
+      "label": "White conidial heads on natural material in a moist chamber (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "jonathan_mack, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/105074818",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176213782/large.jpg",
+      "label": "Conidiophore with globose vesicle (with scale) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "jonathan_mack, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/105074818",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176213796/large.jpg",
+      "label": "Phialides and metulae, close-up (scale in µm) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "jonathan_mack, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/105074818",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176213810/large.jpg",
+      "label": "Conidia, globose (scale in µm) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "jonathan_mack, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/105074818",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "asp-clavatus",
@@ -1813,7 +2334,61 @@ window.MB_DATA = {
    "sev": "toxic",
    "aliases": [
     "Neosartorya clavata"
-   ]
+   ],
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448493668/large.jpg",
+      "label": "Colony on agar, soil isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/250732341",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448493390/large.jpeg",
+      "label": "Colony reverse, writing on the plate base (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/250732341",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448493427/large.jpeg",
+      "label": "Conidial heads, close-up (same culture)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/250732341",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448493414/large.jpeg",
+      "label": "Same culture, side view showing upright conidiophores",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/250732341",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Aspergillus_clavatus_petri_dish.jpg",
+      "label": "Single large colony after 15 days (medium not recorded)",
+      "license": "Public domain",
+      "credit": "Dr. Hilliard F. Hardin, CDC, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_clavatus_petri_dish.jpg",
+      "part": "media"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Aspergillus_clavatus.jpg/1280px-Aspergillus_clavatus.jpg",
+      "label": "Clavate conidial heads",
+      "license": "CC BY-SA 3.0",
+      "credit": "Puelito, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_clavatus.jpg",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "asp-flavus",
@@ -1877,6 +2452,54 @@ window.MB_DATA = {
       "credit": "CDC/Dr. Hardin",
       "page": "https://phil.cdc.gov/details.aspx?pid=19546",
       "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263459436/large.jpg",
+      "label": "Colony front and reverse on PDA, 5 days",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152603760",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420183807/large.jpg",
+      "label": "Sporulating colony, stereo view",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/236198843",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596192688/large.jpg",
+      "label": "Conidiophores with yellow-green heads, stereo view",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/328952747",
+      "part": "close"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Aspergillus_flavus_%28ATCC_204304%29_colony_morphology_on_Sabouraud_Dextrose_Agar_%28SDA%29.jpg/1280px-Aspergillus_flavus_%28ATCC_204304%29_colony_morphology_on_Sabouraud_Dextrose_Agar_%28SDA%29.jpg",
+      "label": "Colony on Sabouraud dextrose agar (SDA), strain ATCC 204304",
+      "license": "CC0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_flavus_(ATCC_204304)_colony_morphology_on_Sabouraud_Dextrose_Agar_(SDA).jpg",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Aspergillus_flavus_sur_Sab%2BChl.jpg",
+      "label": "Culture on Sabouraud agar with chloramphenicol, 5 days",
+      "license": "CC0",
+      "credit": "Manurx27, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_flavus_sur_Sab%2BChl.jpg",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Aspergillus_flavus_growing_on_a_leather_sample.jpg/1280px-Aspergillus_flavus_growing_on_a_leather_sample.jpg",
+      "label": "Growing on a leather sample",
+      "license": "CC BY 4.0",
+      "credit": "Korinna, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_flavus_growing_on_a_leather_sample.jpg",
+      "part": "close"
      }
     ],
     "micro": [
@@ -1887,6 +2510,30 @@ window.MB_DATA = {
       "credit": "CDC/Dr. Libero Ajello",
       "page": "https://phil.cdc.gov/Details.aspx?pid=4299",
       "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420183824/large.jpg",
+      "label": "Conidiophore and head, lactophenol cotton blue (40× objective)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/236198843",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263459445/large.jpg",
+      "label": "Conidiophores and conidia, plate a–e (scale 5 µm)",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152603760",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263459439/large.jpg",
+      "label": "Conidia in chains (scale 5 µm)",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152603760",
+      "part": "spores"
      }
     ]
    },
@@ -1993,6 +2640,70 @@ window.MB_DATA = {
       "credit": "shawn_nasty, iNaturalist",
       "page": "https://www.inaturalist.org/observations/284916826",
       "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259418105/large.jpg",
+      "label": "Colony reverse (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150445348",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259418073/large.jpg",
+      "label": "Colony front, isolate from a garden sample (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150445348",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/437410482/large.jpeg",
+      "label": "Colony on rose bengal agar, from indoor lab air",
+      "license": "CC BY-NC 4.0",
+      "credit": "jugayism, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/245151128",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/428508767/large.jpg",
+      "label": "Old culture with radial folds (labelled plate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "RattyExplores, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/240514562",
+      "part": "close"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Aspergillus_fumigatus_colony_morphology_on_Sabouraud_dextrose_agar_%28SDA%29.jpg/1280px-Aspergillus_fumigatus_colony_morphology_on_Sabouraud_dextrose_agar_%28SDA%29.jpg",
+      "label": "Colony on Sabouraud dextrose agar (SDA), 4 days",
+      "license": "CC0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus_colony_morphology_on_Sabouraud_dextrose_agar_(SDA).jpg",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Aspergillus_fumigatus-ATCC_204305_colony_characteristics_on_SDA.jpg/1280px-Aspergillus_fumigatus-ATCC_204305_colony_characteristics_on_SDA.jpg",
+      "label": "Colony on SDA, strain ATCC 204305",
+      "license": "CC0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus-ATCC_204305_colony_characteristics_on_SDA.jpg",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Aspergillus_fumigatus_Growth_on_Sabouraud_Dextrose_Agar.jpg/1280px-Aspergillus_fumigatus_Growth_on_Sabouraud_Dextrose_Agar.jpg",
+      "label": "Colonies on an SDA slant",
+      "license": "CC BY 4.0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus_Growth_on_Sabouraud_Dextrose_Agar.jpg",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/070522-aspergillus_009.jpg/1280px-070522-aspergillus_009.jpg",
+      "label": "Colony, macroscopic view (medium unspecified)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Jankaan at Dutch Wikipedia, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:070522-aspergillus_009.jpg",
+      "part": "close"
      }
     ],
     "micro": [
@@ -2010,6 +2721,30 @@ window.MB_DATA = {
       "license": "Public domain",
       "credit": "CDC",
       "page": "https://phil.cdc.gov/Details.aspx?pid=300",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/512088395/large.jpg",
+      "label": "Conidiophores, low magnification (MEA culture)",
+      "license": "CC BY-NC 4.0",
+      "credit": "shawn_nasty, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/284916826",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457681584/large.jpg",
+      "label": "Conidiophores with columnar heads",
+      "license": "CC BY 4.0",
+      "credit": "Adi Peter, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/255392435",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Aspergillus_fumigatus_01.jpg/1280px-Aspergillus_fumigatus_01.jpg",
+      "label": "Conidiophore (CDC PHIL 4297)",
+      "license": "Public domain",
+      "credit": "CDC/Dr. Libero Ajello (PHIL #4297),, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus_01.jpg",
       "part": "conidiophore"
      }
     ]
@@ -2143,7 +2878,20 @@ window.MB_DATA = {
    "aliases": [
     "Eurotium sp."
    ],
-   "oldSrc": "hubka2013"
+   "oldSrc": "hubka2013",
+   "images": {
+    "macro": [],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/De_Bary_-_Aspergillus_glaucus_Development.jpg/1280px-De_Bary_-_Aspergillus_glaucus_Development.jpg",
+      "label": "Development of conidiophores and Eurotium ascomata, historic drawing by de Bary",
+      "license": "Public domain",
+      "credit": "Anton de Bary (1831-1888), Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:De_Bary_-_Aspergillus_glaucus_Development.jpg",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "asp-niger",
@@ -2203,6 +2951,30 @@ window.MB_DATA = {
       "credit": "CDC/Dr. Hilliard F. Hardin",
       "page": "https://phil.cdc.gov/Details.aspx?pid=23019",
       "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/432009901/large.jpeg",
+      "label": "Colonies on PDA with antibiotics, kitchen isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "Amaelia Shui, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/242328084",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435182919/large.jpeg",
+      "label": "Colony on rose bengal agar, outdoor air isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "hanaalexa23, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/243830962",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/626466701/large.jpg",
+      "label": "Black conidial heads, stereo view (on bread)",
+      "license": "CC BY-SA 4.0",
+      "credit": "James K. Douch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/343855183",
+      "part": "close"
      }
     ],
     "micro": [
@@ -2221,6 +2993,30 @@ window.MB_DATA = {
       "credit": "CDC/Dr. Hilliard F. Hardin",
       "page": "https://phil.cdc.gov/Details.aspx?pid=23077",
       "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/626480017/large.jpg",
+      "label": "Biseriate conidial head, bright-field (same specimen)",
+      "license": "CC BY-SA 4.0",
+      "credit": "James K. Douch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/343855183",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/334452885/large.jpg",
+      "label": "Conidiophore with radiate black head (with scale)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hikaru Yamashita, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/190711249",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/353137696/large.jpeg",
+      "label": "Conidia, roughened, brown (light microscopy)",
+      "license": "CC BY-SA 4.0",
+      "credit": "Kurt Miller, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/200183648",
+      "part": "spores"
      }
     ]
    },
@@ -2327,7 +3123,61 @@ window.MB_DATA = {
    ],
    "note": "Ochre to golden-yellow powdery colonies, sometimes with pink to purple sclerotia. Rough, yellowish stipes with biseriate heads on round vesicles; small round conidia. Very close to A. westerdijkiae; separating the two needs DNA.",
    "health": "Can produce ochratoxin A.",
-   "sev": "toxic"
+   "sev": "toxic",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/588692390/large.jpg",
+      "label": "Pale ochre conidial heads, stereo view",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/325169864",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448665854/large.jpeg",
+      "label": "Conidial heads on natural substrate, close-up",
+      "license": "CC BY 4.0",
+      "credit": "Gustaf Fredell, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/250819324",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/588693061/large.jpg",
+      "label": "Conidial head with metulae and phialides, annotated plate (from clementine)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/325169864",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/403786183/large.jpeg",
+      "label": "Radiate conidial head (with scale)",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/227490414",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/588697843/large.jpg",
+      "label": "Roughened conidiophore stipe, detail (annotated)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/325169864",
+      "part": "special"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110565304/large.jpeg",
+      "label": "Conidia in chains (with micrometer scale)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Spike, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/68304245",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "asp-penicillioides",
@@ -2384,7 +3234,28 @@ window.MB_DATA = {
     "samson2014",
     "books"
    ],
-   "note": "Needs dry media (it hardly grows on ordinary agar). Small, dull green colonies. Small, uniseriate, Penicillium-like heads on narrow vesicles; rough conidia. Very common in house dust."
+   "note": "Needs dry media (it hardly grows on ordinary agar). Small, dull green colonies. Small, uniseriate, Penicillium-like heads on narrow vesicles; rough conidia. Very common in house dust.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Aspergillus_penicillioides_cya.png/1280px-Aspergillus_penicillioides_cya.png",
+      "label": "Colony on CYA",
+      "license": "Public domain",
+      "credit": "Line Ledsgaard Jensen, Mikael Rørdam Andersen, Ellen Kirstine Lyhne, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_penicillioides_cya.png",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Aspergillus_penicillioides_yes.png/1280px-Aspergillus_penicillioides_yes.png",
+      "label": "Colony on YES agar",
+      "license": "Public domain",
+      "credit": "Line Ledsgaard Jensen, Mikael Rørdam Andersen, Ellen Kirstine Lyhne, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_penicillioides_yes.png",
+      "part": "front"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "asp-sydowii",
@@ -2506,6 +3377,22 @@ window.MB_DATA = {
       "credit": "CDC/Dr. Lucille K. Georg",
       "page": "https://phil.cdc.gov/Details.aspx?pid=19407",
       "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/473096560/large.jpeg",
+      "label": "Conidial heads, lactophenol cotton blue mount",
+      "license": "CC BY-NC 4.0",
+      "credit": "thegreatape18, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/263354107",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Aspergillus_versicolor.jpeg",
+      "label": "Conidiophores, Nomarski DIC, 400×, from a colony on rose bengal agar",
+      "license": "CC0",
+      "credit": "Medmyco at English Wikipedia, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_versicolor.jpeg",
+      "part": "conidiophore"
      }
     ]
    },
@@ -2617,7 +3504,61 @@ window.MB_DATA = {
    ],
    "note": "Ochre-yellow colonies like A. ochraceus. Rough stipes, biseriate heads on round vesicles, small smooth conidia. Told apart from A. ochraceus mainly by DNA (and by not growing at 37 °C).",
    "health": "A major producer of ochratoxin A in the A. ochraceus group.",
-   "sev": "toxic"
+   "sev": "toxic",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172410534/large.jpg",
+      "label": "Colony with concentric zones, insect isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103062618",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172410542/large.jpg",
+      "label": "Colony surface, close-up (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103062618",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237172762/large.jpg",
+      "label": "Second isolate, colonies on agar (from wasp larvae; medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/138738416",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237172765/large.jpg",
+      "label": "Plate reverse (second isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/138738416",
+      "part": "reverse"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Aspergillus_westerdijkiae_cya.png/1280px-Aspergillus_westerdijkiae_cya.png",
+      "label": "Colony on CYA",
+      "license": "Public domain",
+      "credit": "Line Ledsgaard Jensen, Mikael Rørdam Andersen, Ellen Kirstine Lyhne, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_westerdijkiae_cya.png",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Fungi.png",
+      "label": "Conidial heads",
+      "license": "CC BY-SA 4.0",
+      "credit": "Vagdagres, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Fungi.png",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "alt-alternata",
@@ -2660,7 +3601,77 @@ window.MB_DATA = {
    "sources": [
     "woudenberg2013"
    ],
-   "note": "Fast, olive-black woolly colonies. Brown, club-shaped conidia with cross and lengthwise walls and a short beak, in long branched chains."
+   "note": "Fast, olive-black woolly colonies. Brown, club-shaped conidia with cross and lengthwise walls and a short beak, in long branched chains.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118335611/large.jpeg",
+      "label": "Colony on MEA, settle-plate isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/72567405",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118335620/large.jpeg",
+      "label": "Colony reverse on MEA with red pigment (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/72567405",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263458944/large.jpg",
+      "label": "Colony front and reverse on PDA, 5 days",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152603346",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118335263/large.jpeg",
+      "label": "Colony, side view (MEA, settle-plate isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/72567221",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263458945/large.jpg",
+      "label": "Conidiophores and conidial chains, plate a–f",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152603346",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118335267/large.jpeg",
+      "label": "Conidiophore on hypha, lactophenol cotton blue",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/72567221",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1745235/large.jpg",
+      "label": "Conidia, muriform, from a plasterboard wall in an abandoned house",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/1410419",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263458943/large.jpg",
+      "label": "Conidia with short beaks, high magnification",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152603346",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "alt-chartarum",
@@ -2715,7 +3726,20 @@ window.MB_DATA = {
    "old": [
     "Ulocladium chartarum"
    ],
-   "oldSrc": "woudenberg2013"
+   "oldSrc": "woudenberg2013",
+   "images": {
+    "macro": [],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/563175631/large.jpg",
+      "label": "Conidia, muriform, in chains and single (with measurements; on rice husk)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/311955373",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "api-sphaerosperma",
@@ -2762,7 +3786,53 @@ window.MB_DATA = {
    "old": [
     "Arthrinium sphaerospermum"
    ],
-   "oldSrc": "pintos2021"
+   "oldSrc": "pintos2021",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/70183829/large.jpg",
+      "label": "Sporulating colony on a dead reed culm, close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "irmi, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/44266343",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1303307/large.jpg",
+      "label": "Conidiophores and conidia, composite (scale 50 µm)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/1039256",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/265020475/large.jpg",
+      "label": "Conidia on conidiogenous cells (light microscopy) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "brucemalloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/153442390",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/131699672/large.jpeg",
+      "label": "Conidia, lenticular and dark brown (light microscopy) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-SA 4.0",
+      "credit": "Björn Sothmann, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/80358192",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/265020469/large.jpg",
+      "label": "Conidia in mass (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "brucemalloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/153442390",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "aur-pullulans",
@@ -2806,7 +3876,69 @@ window.MB_DATA = {
    "sources": [
     "zalar2008"
    ],
-   "note": "Smooth, moist, cream to pink colonies that turn black in patches. Pale hyphae bud off ellipsoidal conidia directly from their sides; some hyphae turn dark and thick-walled. Common on wet window frames and paint."
+   "note": "Smooth, moist, cream to pink colonies that turn black in patches. Pale hyphae bud off ellipsoidal conidia directly from their sides; some hyphae turn dark and thick-walled. Common on wet window frames and paint.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/200754032/large.jpeg",
+      "label": "Colony with black and cream zones, insect isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/118796959",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/200753970/large.jpeg",
+      "label": "Colony reverse (labelled plate, same series)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/118796959",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/577307341/large.jpg",
+      "label": "Young cream, yeast-like colony on ½-strength PDA",
+      "license": "CC BY-NC 4.0",
+      "credit": "ryan_kuhn, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/319373077",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/469009229/large.png",
+      "label": "Melanised colony on agar, close-up (indoor air isolate, rose bengal agar)",
+      "license": "CC BY-NC 4.0",
+      "credit": "millie_coupland, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/261108305",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/182097654/large.jpg",
+      "label": "Hyaline hyphae budding blastoconidia (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/108183485",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/182097631/large.jpg",
+      "label": "Blastoconidia on hyphae, high magnification",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/108183485",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/230594460/large.jpg",
+      "label": "Dark, thick-walled (melanised) hyphae",
+      "license": "CC BY-NC 4.0",
+      "credit": "kai, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/135216684",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "cha-globosum",
@@ -2851,7 +3983,69 @@ window.MB_DATA = {
    ],
    "note": "Fast, grey-green colonies with dark, round fruiting bodies covered in long wavy hairs. Lemon-shaped brown ascospores ooze out in dark masses. Breaks down cellulose in gypsum board paper.",
    "health": "Produces chaetoglobosins.",
-   "sev": "toxic"
+   "sev": "toxic",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263618870/large.jpg",
+      "label": "Colony front and reverse on PDA, 5 days",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152690007",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65554441/large.jpg",
+      "label": "Ascomata with greenish hairs on incubated deer dung",
+      "license": "CC0",
+      "credit": "Sigrid Jakob, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/41329743",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60265882/large.jpg",
+      "label": "Ascoma with coiled hairs (light microscopy)",
+      "license": "CC0",
+      "credit": "Sigrid Jakob, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/37964834",
+      "part": "special"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27926703/large.jpg",
+      "label": "Ascomata, stereo view (scale 1 mm)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/18279967",
+      "part": "special"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263618900/large.jpg",
+      "label": "Ascomata, asci and ascospores, plate a–e",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152690007",
+      "part": "special"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27926707/large.jpg",
+      "label": "Ascospores, lemon-shaped, with ascomatal hairs (scale 100 µm)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/18279967",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263618887/large.jpg",
+      "label": "Ascospores, high magnification",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152690007",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "cla-cladosporioides",
@@ -2895,7 +4089,61 @@ window.MB_DATA = {
    "aliases": [
     "C. cladosporioides s.l.",
     "Cl. cladosporioides/herbarum"
-   ]
+   ],
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/107021221/large.jpeg",
+      "label": "Colonies on MEA, settle-plate isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/66393310",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/107021218/large.jpeg",
+      "label": "Olive-green velvety colony, close-up (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/66393310",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/577314412/large.jpg",
+      "label": "Colony on PDA (labelled plate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "ryan_kuhn, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/319376574",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/577307983/large.jpg",
+      "label": "Colony with radial folds and dark rim, plate from below (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Devin Krieger, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/319373464",
+      "part": "reverse"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171004750/large.jpeg",
+      "label": "Conidiophores with branched conidial chains (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Bri B, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/100174864",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171004703/large.jpeg",
+      "label": "Conidiophore, low magnification",
+      "license": "CC BY-NC 4.0",
+      "credit": "Bri B, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/100174864",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "cla-herbarum",
@@ -2942,7 +4190,45 @@ window.MB_DATA = {
    "aliases": [
     "C. herbarum s.l.",
     "Cl. cladosporioides/herbarum"
-   ]
+   ],
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/416980092/large.jpeg",
+      "label": "Olive-green colonies on a poppy capsule (natural substrate)",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/234545608",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/417251510/large.jpeg",
+      "label": "Conidiophore with conidia (light microscopy, same specimen)",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/234545608",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/498580374/large.jpeg",
+      "label": "Knotty conidiophores with scale (on a plant host)",
+      "license": "CC BY-NC 4.0",
+      "credit": "René Jarling, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/277671741",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/417251537/large.jpeg",
+      "label": "Conidia and ramoconidia, 0–1-septate (same specimen as the poppy capsule)",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/234545608",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "cla-sphaerospermum",
@@ -2989,7 +4275,20 @@ window.MB_DATA = {
    "note": "Olive-grey, velvety colonies; tolerates dry and salty conditions. Chains of small, almost round, finely rough conidia. Common indoors. A species complex (s.l.).",
    "aliases": [
     "C. sphaerospermum s.l."
-   ]
+   ],
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Cladosporium_sphaerospermum_colony.jpg/1280px-Cladosporium_sphaerospermum_colony.jpg",
+      "label": "Colony on PDA, 14 days at 25 °C",
+      "license": "CC BY-SA 4.0",
+      "credit": "Medmyco, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Cladosporium_sphaerospermum_colony.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "cun-echinulata",
@@ -3016,7 +4315,20 @@ window.MB_DATA = {
    "sources": [
     "walther2013"
    ],
-   "note": "Fast, white to grey cottony colonies. Branched sporangiophores ending in round vesicles covered with one-spored, spiny sporangiola."
+   "note": "Fast, white to grey cottony colonies. Branched sporangiophores ending in round vesicles covered with one-spored, spiny sporangiola.",
+   "images": {
+    "macro": [],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Cunninghamella_echinulata_UAMH11661.jpg/1280px-Cunninghamella_echinulata_UAMH11661.jpg",
+      "label": "Sporangiophores in slide culture, 1 day at 25 °C, phase contrast",
+      "license": "CC BY-SA 4.0",
+      "credit": "Medmyco, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Cunninghamella_echinulata_UAMH11661.jpg",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "muc-plumbeus",
@@ -3040,7 +4352,20 @@ window.MB_DATA = {
    "sources": [
     "walther2013"
    ],
-   "note": "Fast, lead-grey cottony colonies. Dark grey sporangia; the columella often has small spines on top; round, finely spiny spores. Common indoors and on food."
+   "note": "Fast, lead-grey cottony colonies. Dark grey sporangia; the columella often has small spines on top; round, finely spiny spores. Common indoors and on food.",
+   "images": {
+    "macro": [],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Mucor_plumbeus.jpg",
+      "label": "Sporangiophores and sporangiospores; columellae with finger-like projections",
+      "license": "CC BY-SA 4.0",
+      "credit": "Medmyco, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Mucor_plumbeus.jpg",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "pae-variotii",
@@ -3101,7 +4426,45 @@ window.MB_DATA = {
    "old": [
     "Byssochlamys spectabilis"
    ],
-   "oldSrc": "samson2009"
+   "oldSrc": "samson2009",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/371027287/large.jpg",
+      "label": "Colony on agar, teaching-lab isolate (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "evanlilly, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/209696438",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/371027137/large.jpg",
+      "label": "Conidiophores, lactophenol cotton blue, low magnification (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "evanlilly, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/209696438",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Paecilomyces_variotii_culture.jpg",
+      "label": "Slide culture on Modified Leonian's agar, isolate from water-damaged flooring",
+      "license": "CC0",
+      "credit": "Medmyco at English Wikipedia, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Paecilomyces_variotii_culture.jpg",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Paecilomyces_variotii.tif/lossy-page1-1280px-Paecilomyces_variotii.tif.jpg",
+      "label": "Scanning electron micrograph",
+      "license": "Public domain",
+      "credit": "CDC / Janice Haney Carr, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Paecilomyces_variotii.tif",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "pur-lilacinum",
@@ -3154,7 +4517,53 @@ window.MB_DATA = {
    "old": [
     "Paecilomyces lilacinus"
    ],
-   "oldSrc": "luangsaard2011"
+   "oldSrc": "luangsaard2011",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258845837/large.jpg",
+      "label": "Lilac colony on agar, contaminant isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150149360",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258845815/large.jpg",
+      "label": "Plate from below, same isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150149360",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258845823/large.jpg",
+      "label": "Older culture with folded surface (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150149360",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258845775/large.jpg",
+      "label": "Colony, oblique close-up (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150149360",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/408355729/large.jpeg",
+      "label": "Synnemata on an insect host (natural substrate)",
+      "license": "CC BY 4.0",
+      "credit": "W Rao, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/230029513",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "rhi-stolonifer",
@@ -3180,7 +4589,85 @@ window.MB_DATA = {
    "sources": [
     "walther2013"
    ],
-   "note": "Very fast, coarse grey-brown colonies that fill the plate and lid. Tall sporangiophores from runners, with root-like rhizoids just below; black sporangia; striate spores. Does not grow at 37 °C."
+   "note": "Very fast, coarse grey-brown colonies that fill the plate and lid. Tall sporangiophores from runners, with root-like rhizoids just below; black sporangia; striate spores. Does not grow at 37 °C.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337189347/large.jpeg",
+      "label": "Sporangia on potato dextrose agar, indoor isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "Marie Lou Legrand, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/192117451",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/201983600/large.jpg",
+      "label": "Black sporangia on long sporangiophores, close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "S. P, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/119489946",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100738056/large.jpg",
+      "label": "Cottony mycelium with black sporangia on fruit",
+      "license": "CC BY 4.0",
+      "credit": "Christine Young, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/62832041",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/304766/large.jpg",
+      "label": "Sporangium on sporangiophore with columella (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "william_dembowski, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/243586",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290271703/large.png",
+      "label": "Sporangiophores with collapsed sporangia and columellae",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/167427856",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/300792651/large.png",
+      "label": "Sporangiospores (400×)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/173220097",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290271699/large.png",
+      "label": "Sporangiospores, striate (high magnification)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/167427856",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290271707/large.png",
+      "label": "Rhizoids at the base of the sporangiophores (100×)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/167427856",
+      "part": "special"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/290271700/large.png",
+      "label": "Sporangiophores in a cluster above rhizoids, with stolon (annotated)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/167427856",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "rho-mucilaginosa",
@@ -3201,7 +4688,69 @@ window.MB_DATA = {
    "sources": [
     "wang2015"
    ],
-   "note": "Smooth, shiny, coral-pink to salmon colonies. Budding yeast cells, no true hyphae. The most common pink yeast in wet rooms."
+   "note": "Smooth, shiny, coral-pink to salmon colonies. Budding yeast cells, no true hyphae. The most common pink yeast in wet rooms.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/338119387/large.jpg",
+      "label": "Pink, smooth yeast colonies, streak plate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/192589125",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/338119487/large.jpeg",
+      "label": "Mucoid colonies, close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/192589125",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168032240/large.jpg",
+      "label": "Colony on malt agar (MA)",
+      "license": "CC BY-NC 4.0",
+      "credit": "louisatcal, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/100659584",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Rhodotorula_mucilaginosa_colonies_45.jpg",
+      "label": "Colonies on Sabouraud agar (2 % glucose)",
+      "license": "CC BY-SA 3.0",
+      "credit": "A doubt, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Rhodotorula_mucilaginosa_colonies_45.jpg",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Rhodotorula_mucilaginosa_colonies_53.jpg",
+      "label": "Colonies on YGC agar",
+      "license": "CC BY-SA 3.0",
+      "credit": "A doubt, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Rhodotorula_mucilaginosa_colonies_53.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168033198/large.jpeg",
+      "label": "Yeast cells, light microscopy",
+      "license": "CC BY-NC 4.0",
+      "credit": "louisatcal, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/100659584",
+      "part": "spores"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Rhodotorula_mucilaginosa_400x_img430.jpg",
+      "label": "Yeast cells, methylene blue, 400×",
+      "license": "CC BY-SA 3.0",
+      "credit": "A doubt, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Rhodotorula_mucilaginosa_400x_img430.jpg",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "sar-strictum",
@@ -3248,7 +4797,37 @@ window.MB_DATA = {
    "old": [
     "Acremonium strictum"
    ],
-   "oldSrc": "summerbell2011"
+   "oldSrc": "summerbell2011",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/261262097/large.jpg",
+      "label": "Colony on agar, insect isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Thomas Everest, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/151420879",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Sarocladium_strictum.jpg",
+      "label": "Colony on Sabouraud agar, 2 days at 28 °C",
+      "license": "CC BY 4.0",
+      "credit": "Cui Y, Meng J, Zhang J, Wang L, Yan H, Xia H, Cao J and Wu L, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Sarocladium_strictum.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Sarocladium_strictum_hyphae.jpg",
+      "label": "Hyphae and conidia, lactophenol cotton blue, ×100",
+      "license": "CC BY 4.0",
+      "credit": "Cui Y, Meng J, Zhang J, Wang L, Yan H, Xia H, Cao J and Wu L, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Sarocladium_strictum_hyphae.jpg",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "sta-chartarum",
@@ -3296,7 +4875,53 @@ window.MB_DATA = {
    ],
    "note": "Black colonies on wet cellulose. Dark upright conidiophores end in a whorl of club-shaped phialides; dark, warty, ellipsoidal conidia in slimy heads.",
    "health": "Some strains produce macrocyclic trichothecenes (satratoxins); a key indicator of long-term water damage.",
-   "sev": "toxic"
+   "sev": "toxic",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186899583/large.jpg",
+      "label": "Dark colony on agar, isolate from an infected fungus gnat (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/110760885",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186899568/large.jpg",
+      "label": "Same culture, oblique view showing the dark centre",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/110760885",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/511409200/large.jpg",
+      "label": "Conidiophores with phialide clusters (scale 50 µm)",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Malloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/284558627",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/511415332/large.jpg",
+      "label": "Conidiophores and phialides, series of views",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Malloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/284558627",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/511415382/large.jpg",
+      "label": "Conidia, ellipsoidal and dark, roughened (scale 10 µm)",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Malloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/284558627",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "tri-viride",
@@ -3337,7 +4962,53 @@ window.MB_DATA = {
    "sources": [
     "cai2021"
    ],
-   "note": "Very fast, dark green tufted colonies, often with a coconut smell. Tree-like conidiophores with whorls of phialides; round, warty green conidia. Most Trichoderma species have smooth conidia; DNA is needed to confirm."
+   "note": "Very fast, dark green tufted colonies, often with a coconut smell. Tree-like conidiophores with whorls of phialides; round, warty green conidia. Most Trichoderma species have smooth conidia; DNA is needed to confirm.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55802424/large.jpeg",
+      "label": "Green sporulating colony on decaying wood",
+      "license": "CC BY 4.0",
+      "credit": "Mark Richman, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/35391220",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/19630876/large.jpg",
+      "label": "Colony with white margin on wood, close-up",
+      "license": "CC BY 4.0",
+      "credit": "Katja Schulz, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/13385891",
+      "part": "close"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Trichoderma_plate.png",
+      "label": "Colony on PDA (identified by morphology only)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Trichoderma_plate.png",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Trichoderma_conidiophores_40X.png",
+      "label": "Conidiophores, 40× (identified by morphology only)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Trichoderma_conidiophores_40X.png",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Trichoderma_conidiophores_160X.png",
+      "label": "Conidiophores, 160× (identified by morphology only)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Ninjatacoshell, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Trichoderma_conidiophores_160X.png",
+      "part": "conidiophore"
+     }
+    ]
+   }
   },
   {
    "id": "tri-oryzae",
@@ -3377,7 +5048,53 @@ window.MB_DATA = {
    "sources": [
     "books"
    ],
-   "note": "Slow, white to pinkish powdery colonies. Whorls of conidiogenous cells with a zigzag tip carrying tiny round conidia."
+   "note": "Slow, white to pinkish powdery colonies. Whorls of conidiogenous cells with a zigzag tip carrying tiny round conidia.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172690738/large.png",
+      "label": "Pinkish colony on agar (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103063014",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172412555/large.jpg",
+      "label": "Plate from below (same culture series)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103063014",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172690739/large.jpg",
+      "label": "Powdery lilac colony, close-up",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103063014",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Tritirachium_oryzae-002.jpg",
+      "label": "Conidiophores, Nomarski DIC",
+      "license": "CC BY-SA 4.0",
+      "credit": "Medmyco, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Tritirachium_oryzae-002.jpg",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Botrytis_oryzae_Vincens.jpg",
+      "label": "Vincens's original illustration",
+      "license": "Public domain",
+      "credit": "Vincens, M.-F., Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Botrytis_oryzae_Vincens.jpg",
+      "part": "special"
+     }
+    ]
+   }
   },
   {
    "id": "wal-sebi",
@@ -3420,7 +5137,36 @@ window.MB_DATA = {
    "sources": [
     "zalar2005"
    ],
-   "note": "Slow, small, brown powdery colonies, best on dry media. Short conidiophores whose tips break into chains of four tiny cube-shaped spores that round off."
+   "note": "Slow, small, brown powdery colonies, best on dry media. Short conidiophores whose tips break into chains of four tiny cube-shaped spores that round off.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/123902227/large.jpg",
+      "label": "Colonies on homemade maple syrup (high-sugar substrate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "hchrish200, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/75714526",
+      "part": "close"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/506377562/large.jpg",
+      "label": "Cultured from indoor paint samples (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "bugwhisperer_sd, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/281874511",
+      "part": "media"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Wallemia_sebi.jpg",
+      "label": "Colony, medium unspecified",
+      "license": "CC BY-SA 3.0",
+      "credit": "Hainguyen1984, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Wallemia_sebi.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "gen-penicillium",
@@ -3625,7 +5371,94 @@ window.MB_DATA = {
    "old": [
     "Eurotium"
    ],
-   "oldSrc": "hubka2013"
+   "oldSrc": "hubka2013",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100188801/large.jpg",
+      "label": "Colonies on agar, teaching-collection strain labelled Eurotium rubrum (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "rbrem, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/62522725",
+      "part": "front",
+      "sp": "A. ruber"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100726497/large.jpeg",
+      "label": "Culture labelled Eurotium rubrum, orange-yellow ascomata (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "pogon, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/62825197",
+      "part": "media",
+      "sp": "A. ruber"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100726483/large.jpeg",
+      "label": "Yellow-orange ascomata among green conidial heads, stereo view (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "pogon, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/62825197",
+      "part": "close",
+      "sp": "A. ruber"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/478421033/large.jpeg",
+      "label": "Conidiophore with uniseriate head (on dried dandelion)",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/266273312",
+      "part": "conidiophore",
+      "sp": "A. montevidensis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/478421071/large.jpeg",
+      "label": "Conidial head, close-up (same specimen)",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/266273312",
+      "part": "conidiophore",
+      "sp": "A. montevidensis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100726433/large.jpeg",
+      "label": "Cleistothecium (light microscopy) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "pogon, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/62825197",
+      "part": "special",
+      "sp": "A. ruber"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/100726405/large.jpg",
+      "label": "Asci and ascospores (light microscopy) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "pogon, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/62825197",
+      "part": "spores",
+      "sp": "A. ruber"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/478421007/large.jpeg",
+      "label": "Ascospores in mass, Melzer's reagent",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/266273312",
+      "part": "spores",
+      "sp": "A. montevidensis"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/De_Bary_-_Aspergillus_glaucus_Development.jpg/1280px-De_Bary_-_Aspergillus_glaucus_Development.jpg",
+      "label": "Development of conidiophores and Eurotium ascomata, historic drawing by de Bary",
+      "license": "Public domain",
+      "credit": "Anton de Bary (1831-1888), Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:De_Bary_-_Aspergillus_glaucus_Development.jpg",
+      "part": "special",
+      "sp": "A. glaucus"
+     }
+    ]
+   }
   },
   {
    "id": "gen-emericella",
@@ -3689,7 +5522,58 @@ window.MB_DATA = {
    "old": [
     "Emericella"
    ],
-   "oldSrc": "samson2014"
+   "oldSrc": "samson2014",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/437400677/large.jpeg",
+      "label": "Colony on rose bengal agar, isolated from kitchen air (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "sitlani, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/245146762",
+      "part": "media",
+      "sp": "A. nidulans"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Aspergillus_nidulans_wildtype.jpg",
+      "label": "Wild-type colony, medium unspecified",
+      "license": "CC BY-SA 3.0",
+      "credit": "222fjb. The original uploader was 222fjb at English Wikipedia., Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_nidulans_wildtype.jpg",
+      "part": "front",
+      "sp": "A. nidulans"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Aspergillus_nidulans_%2815490521828%29.jpg",
+      "label": "Lactophenol cotton blue wet mount",
+      "license": "CC BY 2.0",
+      "credit": "Iqbal Osman1 from singapore, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_nidulans_(15490521828).jpg",
+      "part": "conidiophore",
+      "sp": "A. nidulans"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/473096560/large.jpeg",
+      "label": "Conidial heads, lactophenol cotton blue mount",
+      "license": "CC BY-NC 4.0",
+      "credit": "thegreatape18, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/263354107",
+      "part": "conidiophore",
+      "sp": "A. versicolor"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Aspergillus_versicolor.jpeg",
+      "label": "Conidiophores, Nomarski DIC, 400×, from a colony on rose bengal agar",
+      "license": "CC0",
+      "credit": "Medmyco at English Wikipedia, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_versicolor.jpeg",
+      "part": "conidiophore",
+      "sp": "A. versicolor"
+     }
+    ]
+   }
   },
   {
    "id": "gen-neosartorya",
@@ -3746,7 +5630,112 @@ window.MB_DATA = {
    "old": [
     "Neosartorya"
    ],
-   "oldSrc": "samson2014"
+   "oldSrc": "samson2014",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259418105/large.jpg",
+      "label": "Colony reverse (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150445348",
+      "part": "reverse",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259418073/large.jpg",
+      "label": "Colony front, isolate from a garden sample (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150445348",
+      "part": "media",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/437410482/large.jpeg",
+      "label": "Colony on rose bengal agar, from indoor lab air",
+      "license": "CC BY-NC 4.0",
+      "credit": "jugayism, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/245151128",
+      "part": "media",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/428508767/large.jpg",
+      "label": "Old culture with radial folds (labelled plate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "RattyExplores, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/240514562",
+      "part": "close",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Aspergillus_fumigatus_colony_morphology_on_Sabouraud_dextrose_agar_%28SDA%29.jpg/1280px-Aspergillus_fumigatus_colony_morphology_on_Sabouraud_dextrose_agar_%28SDA%29.jpg",
+      "label": "Colony on Sabouraud dextrose agar (SDA), 4 days",
+      "license": "CC0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus_colony_morphology_on_Sabouraud_dextrose_agar_(SDA).jpg",
+      "part": "front",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Aspergillus_fumigatus-ATCC_204305_colony_characteristics_on_SDA.jpg/1280px-Aspergillus_fumigatus-ATCC_204305_colony_characteristics_on_SDA.jpg",
+      "label": "Colony on SDA, strain ATCC 204305",
+      "license": "CC0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus-ATCC_204305_colony_characteristics_on_SDA.jpg",
+      "part": "media",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Aspergillus_fumigatus_Growth_on_Sabouraud_Dextrose_Agar.jpg/1280px-Aspergillus_fumigatus_Growth_on_Sabouraud_Dextrose_Agar.jpg",
+      "label": "Colonies on an SDA slant",
+      "license": "CC BY 4.0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus_Growth_on_Sabouraud_Dextrose_Agar.jpg",
+      "part": "media",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/070522-aspergillus_009.jpg/1280px-070522-aspergillus_009.jpg",
+      "label": "Colony, macroscopic view (medium unspecified)",
+      "license": "CC BY-SA 3.0",
+      "credit": "Jankaan at Dutch Wikipedia, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:070522-aspergillus_009.jpg",
+      "part": "close",
+      "sp": "A. fumigatus"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/512088395/large.jpg",
+      "label": "Conidiophores, low magnification (MEA culture)",
+      "license": "CC BY-NC 4.0",
+      "credit": "shawn_nasty, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/284916826",
+      "part": "conidiophore",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457681584/large.jpg",
+      "label": "Conidiophores with columnar heads",
+      "license": "CC BY 4.0",
+      "credit": "Adi Peter, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/255392435",
+      "part": "conidiophore",
+      "sp": "A. fumigatus"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Aspergillus_fumigatus_01.jpg/1280px-Aspergillus_fumigatus_01.jpg",
+      "label": "Conidiophore (CDC PHIL 4297)",
+      "license": "Public domain",
+      "credit": "CDC/Dr. Libero Ajello (PHIL #4297),, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspergillus_fumigatus_01.jpg",
+      "part": "conidiophore",
+      "sp": "A. fumigatus"
+     }
+    ]
+   }
   },
   {
    "id": "gen-sarocladium",
@@ -3799,7 +5788,54 @@ window.MB_DATA = {
     "summerbell2011"
    ],
    "note": "Slow, moist or felty white to pink colonies. Long, thin, awl-shaped phialides arise singly from the hyphae; small one-celled conidia in slimy heads. Acremonium strictum is now Sarocladium strictum.",
-   "label": "Acremonium-like"
+   "label": "Acremonium-like",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/598807850/large.jpg",
+      "label": "Colony on MEA (plate contaminant) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "sarahderksen, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/330262789",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Sarocladium_MEA.jpg/1280px-Sarocladium_MEA.jpg",
+      "label": "Colony on agar, medium unspecified",
+      "license": "CC BY 4.0",
+      "credit": "Katarzyna Patejuk, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Sarocladium_MEA.jpg",
+      "part": "front",
+      "sp": "S. krotoszynense"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/251455856/large.jpg",
+      "label": "Erect phialides (light microscopy) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/141188031",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/450214145/large.jpg",
+      "label": "Solitary phialides along a hypha (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "nunungki, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/251599549",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/261207691/large.png",
+      "label": "Conidia, small and cylindrical (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/141188031",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "gen-alternaria",
@@ -3986,7 +6022,67 @@ window.MB_DATA = {
    "sources": [
     "books"
    ],
-   "note": "Fast, grey to grey-brown fluffy colonies, often with hard black sclerotia. Tall dark conidiophores branch near the top; the swollen tips carry grape-like clusters of pale conidia on small teeth."
+   "note": "Fast, grey to grey-brown fluffy colonies, often with hard black sclerotia. Tall dark conidiophores branch near the top; the swollen tips carry grape-like clusters of pale conidia on small teeth.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/81383207/large.jpg",
+      "label": "Grey mould sporulating on a raspberry",
+      "license": "CC BY-NC 4.0",
+      "credit": "Susan J. Hewitt, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/51231883",
+      "part": "close",
+      "sp": "B. cinerea"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457171601/large.jpeg",
+      "label": "Grey mould on grapes",
+      "license": "CC BY-NC 4.0",
+      "credit": "鐦鍆錒/锎钔锕（Man Hoimoon）, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/255077829",
+      "part": "close",
+      "sp": "B. cinerea"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/298857007/large.jpeg",
+      "label": "Sclerotia with tufts of conidiophores on a plant stem",
+      "license": "CC BY-NC 4.0",
+      "credit": "Damon Tighe, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/172177096",
+      "part": "special",
+      "sp": "B. cinerea"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457039945/large.jpeg",
+      "label": "Conidiophores with grape-like conidial heads (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "鐦鍆錒/锎钔锕（Man Hoimoon）, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/255077829",
+      "part": "conidiophore",
+      "sp": "B. cinerea"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457040695/large.jpeg",
+      "label": "Branched conidiophores, low magnification",
+      "license": "CC BY-NC 4.0",
+      "credit": "鐦鍆錒/锎钔锕（Man Hoimoon）, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/255077829",
+      "part": "conidiophore",
+      "sp": "B. cinerea"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/649405534/large.jpg",
+      "label": "Conidia in a cluster (with scale bar)",
+      "license": "CC BY 4.0",
+      "credit": "Jake Dalzell, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/355545835",
+      "part": "spores",
+      "sp": "B. ficariarum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-cadophora",
@@ -4041,7 +6137,38 @@ window.MB_DATA = {
    "sources": [
     "travadon2015"
    ],
-   "note": "Whitish to grey-brown colonies, often on wood. Phialides with a distinct funnel-shaped collar at the tip, singly or on short conidiophores; pale conidia gather in slimy heads."
+   "note": "Whitish to grey-brown colonies, often on wood. Phialides with a distinct funnel-shaped collar at the tip, singly or on short conidiophores; pale conidia gather in slimy heads.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/748805534/large.jpg",
+      "label": "Colonies on agar, endophyte isolate from a sedge (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Maddox Atagi, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/407746390",
+      "part": "front"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Strains_%2810.3897-mycokeys.63.46836%29_Figure_5.jpg/1280px-Strains_%2810.3897-mycokeys.63.46836%29_Figure_5.jpg",
+      "label": "Colonies of several species on oatmeal agar (journal figure)",
+      "license": "CC BY 4.0",
+      "credit": "Bien S, Damm U (2020) Arboricolonus simplex gen. et sp. nov. and novelties in Ca, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Strains_(10.3897-mycokeys.63.46836)_Figure_5.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Cadophora_luteo-olivacea_%2810.3897-mycokeys.63.46836%29_Figure_9.jpg/1280px-Cadophora_luteo-olivacea_%2810.3897-mycokeys.63.46836%29_Figure_9.jpg",
+      "label": "Conidiophores and conidia (journal figure)",
+      "license": "CC BY 4.0",
+      "credit": "Bien S, Damm U (2020) Arboricolonus simplex gen. et sp. nov. and novelties in Ca, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Cadophora_luteo-olivacea_(10.3897-mycokeys.63.46836)_Figure_9.jpg",
+      "part": "conidiophore",
+      "sp": "C. luteo-olivacea"
+     }
+    ]
+   }
   },
   {
    "id": "gen-calcarisporium",
@@ -4076,7 +6203,49 @@ window.MB_DATA = {
    "sources": [
     "books"
    ],
-   "note": "Slow, white colonies; lives on other fungi. Upright conidiophores with whorls of conidiogenous cells that carry pale conidia on small teeth."
+   "note": "Slow, white colonies; lives on other fungi. Upright conidiophores with whorls of conidiogenous cells that carry pale conidia on small teeth.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/403524236/large.jpg",
+      "label": "Parasitising a mushroom (natural substrate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Alison Pollack, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/227460283",
+      "part": "close",
+      "sp": "C. agaricicola"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/373456083/large.jpeg",
+      "label": "White conidiophore tufts on a host fungus, stereo view",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Chapados, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/211212533",
+      "part": "close",
+      "sp": "C. arbuscula"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/65469522/large.jpg",
+      "label": "Verticillate conidiophores, cotton blue (scale 50 µm)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/41278446",
+      "part": "conidiophore",
+      "sp": "C. arbuscula"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/373455829/large.jpeg",
+      "label": "Conidiophores and conidia (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Chapados, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/211212533",
+      "part": "conidiophore",
+      "sp": "C. arbuscula"
+     }
+    ]
+   }
   },
   {
    "id": "gen-doratomyces",
@@ -4123,7 +6292,74 @@ window.MB_DATA = {
    "old": [
     "Doratomyces"
    ],
-   "oldSrc": "sandoval2016b"
+   "oldSrc": "sandoval2016b",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/332967456/large.jpg",
+      "label": "Colony on agar, cave-soil isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/189996150",
+      "part": "front",
+      "sp": "C. verrucisporum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/332967455/large.jpg",
+      "label": "Plate reverse (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/189996150",
+      "part": "reverse",
+      "sp": "C. verrucisporum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337736170/large.jpg",
+      "label": "Dark colony on agar, dung isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/192397476",
+      "part": "media"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337736197/large.jpeg",
+      "label": "Colony margin, close-up (dung isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/192397476",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1745509/large.jpg",
+      "label": "Dark synnemata (coremia) on incubated dung, with scale",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/1410639",
+      "part": "special",
+      "sp": "C. domesticum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1745510/large.jpg",
+      "label": "Synnema head with conidial chains, with scale",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/1410639",
+      "part": "conidiophore",
+      "sp": "C. domesticum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120536219/large.png",
+      "label": "Conidia (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/73696789",
+      "part": "spores",
+      "sp": "C. nanum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-chaetomium",
@@ -4221,7 +6457,58 @@ window.MB_DATA = {
    "sources": [
     "books"
    ],
-   "note": "White to cream, flat powdery colonies. Single club- to pear-shaped conidia with a broad, flat base sit directly on the hyphae or on short side branches; they are released when the cell below breaks."
+   "note": "White to cream, flat powdery colonies. Single club- to pear-shaped conidia with a broad, flat base sit directly on the hyphae or on short side branches; they are released when the cell below breaks.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464369793/large.jpg",
+      "label": "White colony on agar, soil isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/258775723",
+      "part": "front",
+      "sp": "C. merdarium"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464369869/large.jpg",
+      "label": "Plate reverse with brown centre (labelled plate, same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/258775723",
+      "part": "reverse",
+      "sp": "C. merdarium"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/464369807/large.jpeg",
+      "label": "Colony surface, close-up (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/258775723",
+      "part": "close",
+      "sp": "C. merdarium"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/598848383/large.jpg",
+      "label": "Hyphae with conidia, cotton blue (from feathers)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/329993414",
+      "part": "conidiophore",
+      "sp": "C. queenslandicum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605396694/large.jpg",
+      "label": "Conidia and inflated hyphae, annotated plate (400×)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/329993414",
+      "part": "spores",
+      "sp": "C. queenslandicum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-cladosporium",
@@ -4346,7 +6633,74 @@ window.MB_DATA = {
    "sources": [
     "madrid2014"
    ],
-   "note": "Fast, dark brown to black woolly colonies. Knee-bent dark conidiophores; brown conidia with 3 to 4 cross walls, usually curved because one middle cell is larger and darker."
+   "note": "Fast, dark brown to black woolly colonies. Knee-bent dark conidiophores; brown conidia with 3 to 4 cross walls, usually curved because one middle cell is larger and darker.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341151705/large.jpg",
+      "label": "Dark colony on agar (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Malloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/194129408",
+      "part": "front",
+      "sp": "C. inaequalis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/438134606/large.jpeg",
+      "label": "Colony cultured from lab air (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "eludwig, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/245518163",
+      "part": "media",
+      "sp": "C. lunata"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172410430/large.jpg",
+      "label": "Colonies on agar, insect isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103062615",
+      "part": "media"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341152598/large.jpg",
+      "label": "Conidiophore with curved conidia (scale 50 µm)",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Malloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/194129408",
+      "part": "conidiophore",
+      "sp": "C. inaequalis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341152701/large.jpg",
+      "label": "Conidiophores, sympodial, with conidia (scale 50 µm)",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Malloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/194129408",
+      "part": "conidiophore",
+      "sp": "C. inaequalis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341152747/large.jpg",
+      "label": "Conidia, 3-septate and curved (scale 10 µm)",
+      "license": "CC BY-NC 4.0",
+      "credit": "David Malloch, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/194129408",
+      "part": "spores",
+      "sp": "C. inaequalis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172410486/large.jpg",
+      "label": "Conidia (light microscopy, insect isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103062615",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "gen-epicoccum",
@@ -4389,7 +6743,30 @@ window.MB_DATA = {
    "sources": [
     "chen2015"
    ],
-   "note": "Fast, yellow, orange or red-brown colonies, often with a red-brown reverse and black dots. Dark cushions of short conidiophores carry large round, warted conidia divided by cross and lengthwise walls."
+   "note": "Fast, yellow, orange or red-brown colonies, often with a red-brown reverse and black dots. Dark cushions of short conidiophores carry large round, warted conidia divided by cross and lengthwise walls.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/428134397/large.jpeg",
+      "label": "Dark sporodochia on a fruit surface",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/240315311",
+      "part": "close",
+      "sp": "E. nigrum"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Epicoccum_nigrum_80352.jpg/1280px-Epicoccum_nigrum_80352.jpg",
+      "label": "Growing on a puffball (Lycoperdon pyriforme)",
+      "license": "CC BY-SA 3.0",
+      "credit": "This image was created by user Walt Sturgeon (Mycowalt) at Mushroom Observer, a , Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Epicoccum_nigrum_80352.jpg",
+      "part": "close",
+      "sp": "E. nigrum"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "gen-exophiala",
@@ -4436,7 +6813,48 @@ window.MB_DATA = {
    "sources": [
     "teixeira2017"
    ],
-   "note": "Slow black yeast: moist, black colonies that later turn velvety. Budding cells plus brown hyphae with flask-shaped annellides that release small conidia in slimy balls. Common in wet places such as dishwashers and drains."
+   "note": "Slow black yeast: moist, black colonies that later turn velvety. Budding cells plus brown hyphae with flask-shaped annellides that release small conidia in slimy balls. Common in wet places such as dishwashers and drains.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/588320004/large.jpg",
+      "label": "Black, yeast-like colonies, labelled culture (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Niran Anurakpongsathorn, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/324982369",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/533185025/large.jpg",
+      "label": "Conidia, with measurements (scale 20 µm)",
+      "license": "CC BY-NC 4.0",
+      "credit": "L Joan Heyding, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/296135175",
+      "part": "spores",
+      "sp": "E. calicioides"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/308879367/large.jpeg",
+      "label": "Black synnemata on rotten wood",
+      "license": "CC BY-NC 4.0",
+      "credit": "jonathan_mack, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/177584320",
+      "part": "special",
+      "sp": "E. calicioides"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Exophiala_phaeomuriformis.jpg",
+      "label": "Cells, Nomarski DIC, 500×",
+      "license": "CC BY-SA 4.0",
+      "credit": "Medmyco, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Exophiala_phaeomuriformis.jpg",
+      "part": "spores",
+      "sp": "E. phaeomuriformis"
+     }
+    ]
+   }
   },
   {
    "id": "gen-fusarium",
@@ -4492,7 +6910,73 @@ window.MB_DATA = {
    "sources": [
     "crous2021"
    ],
-   "note": "Fast, cottony white, pink or purple colonies. Canoe-shaped macroconidia with several cross walls, often from cushion-like sporodochia; small one-celled microconidia in slimy heads in many species. Sizes are for the macroconidia."
+   "note": "Fast, cottony white, pink or purple colonies. Canoe-shaped macroconidia with several cross walls, often from cushion-like sporodochia; small one-celled microconidia in slimy heads in many species. Sizes are for the macroconidia.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306813875/large.jpg",
+      "label": "Colony on PDA, insect isolate",
+      "license": "CC BY-NC 4.0",
+      "credit": "Thomas Everest, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/176476940",
+      "part": "front",
+      "sp": "F. falsibabinda"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/306813919/large.jpg",
+      "label": "Plate reverse (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Thomas Everest, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/176476940",
+      "part": "reverse",
+      "sp": "F. falsibabinda"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254371026/large.jpg",
+      "label": "Colony with deep red pigment (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Thomas Everest, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/147791032",
+      "part": "media",
+      "sp": "F. annulatum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/255282397/large.jpg",
+      "label": "Colony with red pigment, second isolate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Thomas Everest, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/148264746",
+      "part": "media",
+      "sp": "F. tricinctum"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Fusarium.jpg",
+      "label": "Culture on Sabouraud + chloramphenicol, 5 days at 25 °C",
+      "license": "CC0",
+      "credit": "Manurx27, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Fusarium.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Microconidia_and_conidiophores_of_Fusarium.png/1280px-Microconidia_and_conidiophores_of_Fusarium.png",
+      "label": "Microconidia and conidiophores, lactophenol cotton blue, 400×",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Microconidia_and_conidiophores_of_Fusarium.png",
+      "part": "conidiophore"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Microscopic_view_of_Fusarium_spores_%E2%80%93_400x.jpg",
+      "label": "Sickle-shaped macroconidia, 400×",
+      "license": "CC0",
+      "credit": "Arpitoon, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Microscopic_view_of_Fusarium_spores_%E2%80%93_400x.jpg",
+      "part": "spores"
+     }
+    ]
+   }
   },
   {
    "id": "gen-geotrichum",
@@ -4535,7 +7019,67 @@ window.MB_DATA = {
    "sources": [
     "smith2000"
    ],
-   "note": "Flat, white, buttery to powdery colonies with a sour, yeasty smell. Hyphae break up into rectangular arthroconidia; no budding cells or conidiophores."
+   "note": "Flat, white, buttery to powdery colonies with a sour, yeasty smell. Hyphae break up into rectangular arthroconidia; no budding cells or conidiophores.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237237034/large.jpg",
+      "label": "Flat white colony with concentric rings, isolate from brie (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/138772826",
+      "part": "front",
+      "sp": "G. candidum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/237237054/large.jpg",
+      "label": "Plate reverse (same isolate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/138772826",
+      "part": "reverse",
+      "sp": "G. candidum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/485765273/large.jpg",
+      "label": "White growth on a tomato (natural substrate)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/270127852",
+      "part": "close",
+      "sp": "G. candidum"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/148642793/large.png",
+      "label": "Hyphae breaking into chains of arthroconidia",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/89727397",
+      "part": "conidiophore",
+      "sp": "G. candidum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/485765282/large.jpg",
+      "label": "Arthroconidia, lactophenol cotton blue (40× objective)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/270127852",
+      "part": "spores",
+      "sp": "G. candidum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/148642853/large.png",
+      "label": "Mature arthroconidia, with measurements",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/89727397",
+      "part": "spores",
+      "sp": "G. candidum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-absidia",
@@ -4563,7 +7107,30 @@ window.MB_DATA = {
    "old": [
     "Absidia corymbifera"
    ],
-   "oldSrc": "alastruey2010"
+   "oldSrc": "alastruey2010",
+   "images": {
+    "macro": [],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/419644845/large.jpg",
+      "label": "Sporangiophores with sporangia, lactophenol cotton blue (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/235917838",
+      "part": "conidiophore",
+      "sp": "L. corymbifera"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/419633656/large.jpg",
+      "label": "Sporangiophore with young sporangium, lactophenol cotton blue (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/235917838",
+      "part": "conidiophore",
+      "sp": "L. corymbifera"
+     }
+    ]
+   }
   },
   {
    "id": "gen-monascus",
@@ -4619,7 +7186,55 @@ window.MB_DATA = {
    "sources": [
     "houbraken2020"
    ],
-   "note": "Orange, red or purple-red colonies with a red reverse. Round closed ascomata on short stalks, plus pear-shaped conidia singly or in short chains at the hyphal tips."
+   "note": "Orange, red or purple-red colonies with a red reverse. Round closed ascomata on short stalks, plus pear-shaped conidia singly or in short chains at the hyphal tips.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456146214/large.png",
+      "label": "Pink-orange colony on agar (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "joeycrameruwl, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/254638642",
+      "part": "front"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456146232/large.png",
+      "label": "Plate reverse, deep red pigment (same isolate) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "joeycrameruwl, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/254638642",
+      "part": "reverse"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/747572058/large.jpg",
+      "label": "Yellow fuzzy colony, close-up (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "ttttylern073, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/406858287",
+      "part": "close"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Red_yeast_rice.jpg",
+      "label": "Red yeast rice (rice fermented with the mould)",
+      "license": "CC BY-SA 2.0",
+      "credit": "FotoosVanRobin, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Red_yeast_rice.jpg",
+      "part": "close",
+      "sp": "M. purpureus"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Monascus_ruber_CV2.jpg/1280px-Monascus_ruber_CV2.jpg",
+      "label": "Photo plate: colony and microscopy",
+      "license": "CC BY-SA 4.0",
+      "credit": "Cobus Visagie, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Monascus_ruber_CV2.jpg",
+      "part": "special",
+      "sp": "M. ruber"
+     }
+    ]
+   }
   },
   {
    "id": "gen-mucor",
@@ -4688,7 +7303,74 @@ window.MB_DATA = {
    "old": [
     "Chrysonilia sitophila"
    ],
-   "oldSrc": "francuz2010"
+   "oldSrc": "francuz2010",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236891548/large.jpg",
+      "label": "Culture plate (medium unspecified)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Tristan V., iNaturalist",
+      "page": "https://www.inaturalist.org/observations/138580801",
+      "part": "front",
+      "sp": "N. crassa"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60983270/large.jpeg",
+      "label": "Orange cottony mould on coffee grounds",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/38376050",
+      "part": "close",
+      "sp": "N. sitophila"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101992018/large.jpg",
+      "label": "Orange aerial mycelium, close-up (on tea leaves and coffee grounds)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Damon Tighe, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/63541339",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/76942052/large.jpg",
+      "label": "Branched chains of conidia (with scale)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/48488871",
+      "part": "conidiophore",
+      "sp": "N. sitophila"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101992348/large.jpg",
+      "label": "Conidia, light microscopy (same specimen as the tea-leaf colony)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Damon Tighe, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/63541339",
+      "part": "spores"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29121965/large.jpg",
+      "label": "Ascomata releasing asci (light microscopy)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/18992476",
+      "part": "special",
+      "sp": "N. endodonta"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29121969/large.jpg",
+      "label": "Ascospores, ribbed (light microscopy)",
+      "license": "CC BY 4.0",
+      "credit": "Jerry Cooper, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/18992476",
+      "part": "spores",
+      "sp": "N. endodonta"
+     }
+    ]
+   }
   },
   {
    "id": "gen-oidiodendron",
@@ -4737,7 +7419,21 @@ window.MB_DATA = {
    "sources": [
     "books"
    ],
-   "note": "Slow, grey-green to dark velvety colonies. Upright dark conidiophores branch at the top into hyphae that break into chains of small arthroconidia."
+   "note": "Slow, grey-green to dark velvety colonies. Upright dark conidiophores branch at the top into hyphae that break into chains of small arthroconidia.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/527261329/large.jpg",
+      "label": "Colony on agar, soil isolate (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Stephen Russell, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/292971947",
+      "part": "front",
+      "sp": "O. flavum"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "gen-paecilomyces",
@@ -4831,7 +7527,39 @@ window.MB_DATA = {
    "old": [
     "Engyodontium album"
    ],
-   "oldSrc": "tsang2016"
+   "oldSrc": "tsang2016",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258839786/large.jpg",
+      "label": "White colony on agar (medium unspecified) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150149352",
+      "part": "front",
+      "sp": "P. album"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258839762/large.jpg",
+      "label": "Plate reverse on PDA (labelled plate) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150149352",
+      "part": "reverse",
+      "sp": "P. album"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/258839779/large.jpg",
+      "label": "Same colony, side view (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Josh McGinnis, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/150149352",
+      "part": "media",
+      "sp": "P. album"
+     }
+    ],
+    "micro": []
+   }
   },
   {
    "id": "gen-didymella",
@@ -4880,7 +7608,49 @@ window.MB_DATA = {
     "chen2015"
    ],
    "note": "Conidia form inside dark, flask-shaped pycnidia and ooze out in slimy masses. Most indoor 'Phoma' are now placed in Didymella, Epicoccum and related genera.",
-   "label": "Phoma-like"
+   "label": "Phoma-like",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/01-_Phoma_glomerata_%28SAB%29_14_days.jpg",
+      "label": "Colony on SDA, 14 days (as Phoma glomerata)",
+      "license": "CC BY 4.0",
+      "credit": "Yuri, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:01-_Phoma_glomerata_(SAB)_14_days.jpg",
+      "part": "front",
+      "sp": "D. glomerata"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/13-_Phoma_glomerata_7_400%2B10x_12d.jpg",
+      "label": "Pycnidium with conidia, ostiole visible (as Phoma glomerata)",
+      "license": "CC BY 4.0",
+      "credit": "Yuri, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:13-_Phoma_glomerata_7_400%2B10x_12d.jpg",
+      "part": "conidiophore",
+      "sp": "D. glomerata"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/04-_Phoma_glomerata_400x_12d.jpg",
+      "label": "Chains of dictyochlamydospores, 400× (as Phoma glomerata)",
+      "license": "CC BY 4.0",
+      "credit": "Yuri, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:04-_Phoma_glomerata_400x_12d.jpg",
+      "part": "special",
+      "sp": "D. glomerata"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Didymella_degraaffiae_%2810.3897-mycokeys.65.47704%29_Figure_3.jpg/1280px-Didymella_degraaffiae_%2810.3897-mycokeys.65.47704%29_Figure_3.jpg",
+      "label": "Colonies on OA and MEA, front and reverse, with microscopy (journal figure)",
+      "license": "CC BY 4.0",
+      "credit": "Hou L, Hernández-Restrepo M, Groenewald JZ, Cai L, Crous PW (2020) Citizen scien, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Didymella_degraaffiae_(10.3897-mycokeys.65.47704)_Figure_3.jpg",
+      "part": "special",
+      "sp": "D. degraaffiae"
+     }
+    ]
+   }
   },
   {
    "id": "gen-pleurostomophora",
@@ -5076,7 +7846,75 @@ window.MB_DATA = {
    "sources": [
     "sandoval2016"
    ],
-   "note": "Powdery, buff to brown colonies. Annellides (ringed, lengthening tips) give chains of fairly large, often rough conidia with a flattened base. Dark relatives belong to Microascus."
+   "note": "Powdery, buff to brown colonies. Annellides (ringed, lengthening tips) give chains of fairly large, often rough conidia with a flattened base. Dark relatives belong to Microascus.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263652349/large.jpg",
+      "label": "Colony front and reverse on PDA, 5 days",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152706498",
+      "part": "front",
+      "sp": "S. gracilis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/95661146/large.jpeg",
+      "label": "Colonies on rabbit dung, stereo view",
+      "license": "CC BY-NC 4.0",
+      "credit": "pogon, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/59849141",
+      "part": "close"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263652372/large.jpg",
+      "label": "Conidiophores and annellides, plate a–i (with scale bars)",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152706498",
+      "part": "conidiophore",
+      "sp": "S. gracilis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/669614177/large.jpg",
+      "label": "Annellides in penicillate groups, cotton blue (400×)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/366688364",
+      "part": "conidiophore",
+      "sp": "S. chartarum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/669614175/large.jpg",
+      "label": "Conidia in chains, smooth (cotton blue, 400×, with measurements)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/366688364",
+      "part": "spores",
+      "sp": "S. chartarum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263652360/large.jpg",
+      "label": "Conidia, high magnification",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/152706498",
+      "part": "spores",
+      "sp": "S. gracilis"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/669579300/large.jpg",
+      "label": "Ascomata (Microascus) on a millipede carcass, annotated",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/366688364",
+      "part": "special",
+      "sp": "S. chartarum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-sporothrix",
@@ -5118,7 +7956,49 @@ window.MB_DATA = {
    "sources": [
     "debeer2016"
    ],
-   "note": "Moist, white to cream colonies that can darken. Thin conidiophores end in a small swelling with tiny teeth carrying a rosette of pale, drop-shaped conidia; more conidia sit along the hyphae."
+   "note": "Moist, white to cream colonies that can darken. Thin conidiophores end in a small swelling with tiny teeth carrying a rosette of pale, drop-shaped conidia; more conidia sit along the hyphae.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Sporothrix_schenckii_PHIL_3943_lores.jpg",
+      "label": "Colony on Sabouraud dextrose agar",
+      "license": "Public domain",
+      "credit": "CDC/Dr. Lucille K. Georg This media comes from the Centers for Disease Control a, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Sporothrix_schenckii_PHIL_3943_lores.jpg",
+      "part": "front",
+      "sp": "S. schenckii"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Sporothrix_schenckii_growth_on_SDA.jpg/1280px-Sporothrix_schenckii_growth_on_SDA.jpg",
+      "label": "Colony on SDA, 7 days at 25 °C",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Sporothrix_schenckii_growth_on_SDA.jpg",
+      "part": "front",
+      "sp": "S. schenckii"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Conidiophores_and_conidia_of_the_fungus_Sporothrix_schenckii_PHIL_4208_lores.jpg",
+      "label": "Conidiophores and conidia",
+      "license": "Public domain",
+      "credit": "unknown author, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Conidiophores_and_conidia_of_the_fungus_Sporothrix_schenckii_PHIL_4208_lores.jpg",
+      "part": "conidiophore",
+      "sp": "S. schenckii"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Sporothrix_schenckii_conidia.png",
+      "label": "Conidia, lactophenol cotton blue",
+      "license": "CC BY 3.0",
+      "credit": "Rodriguez-Caban et al., Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Sporothrix_schenckii_conidia.png",
+      "part": "spores",
+      "sp": "S. schenckii"
+     }
+    ]
+   }
   },
   {
    "id": "gen-stachybotrys",
@@ -5204,7 +8084,31 @@ window.MB_DATA = {
    "sources": [
     "books"
    ],
-   "note": "Brown, woolly colonies. Upright dark conidiophores that fork near the top, each tip carrying one large round brown conidium. Related to Chaetomium."
+   "note": "Brown, woolly colonies. Upright dark conidiophores that fork near the top, each tip carrying one large round brown conidium. Related to Chaetomium.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605813032/large.jpg",
+      "label": "Colonies on rabbit dung, stereo view (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Simon Gurvets, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/333689610",
+      "part": "close",
+      "sp": "S. coccosporum"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605813105/large.jpg",
+      "label": "Conidia, globose (light microscopy) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Simon Gurvets, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/333689610",
+      "part": "spores",
+      "sp": "S. coccosporum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-stemphylium",
@@ -5246,7 +8150,58 @@ window.MB_DATA = {
    "sources": [
     "woudenberg2017"
    ],
-   "note": "Fast, olive-brown to black woolly colonies. Each conidiophore has a swollen tip and grows on through it; single, oblong, brown conidia with cross and lengthwise walls, pinched at the middle cross wall. Unlike Alternaria, no beak and no chains."
+   "note": "Fast, olive-brown to black woolly colonies. Each conidiophore has a swollen tip and grows on through it; single, oblong, brown conidia with cross and lengthwise walls, pinched at the middle cross wall. Unlike Alternaria, no beak and no chains.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32032524/large.jpeg",
+      "label": "Lesions on an onion leaf (plant host)",
+      "license": "CC BY-NC 4.0",
+      "credit": "大肚魚, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/20771874",
+      "part": "close",
+      "sp": "S. vesicarium"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/679025417/large.jpg",
+      "label": "Conidiogenous cells, swollen at the apex (400×) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/371636979",
+      "part": "conidiophore",
+      "sp": "S. solani"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172930791/large.png",
+      "label": "Muriform conidia, composite with scale bars",
+      "license": "CC BY 4.0",
+      "credit": "Jie-Hao Ou, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/103340652",
+      "part": "spores",
+      "sp": "S. vesicarium"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/679025401/large.jpg",
+      "label": "Conidia, muriform (400×) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/371636979",
+      "part": "spores",
+      "sp": "S. solani"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/614212312/large.jpg",
+      "label": "Ascomata (Pleospora sexual stage), asci and ascospores, composite",
+      "license": "CC BY 4.0",
+      "credit": "Bohan Jia, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/337798739",
+      "part": "special",
+      "sp": "S. vesicarium"
+     }
+    ]
+   }
   },
   {
    "id": "gen-syncephalastrum",
@@ -5268,7 +8223,66 @@ window.MB_DATA = {
    "sources": [
     "walther2013"
    ],
-   "note": "Fast grey colonies. Swollen sporangiophore tips carry rod-shaped merosporangia, each holding a single row of spores. At low power it can look like an Aspergillus head."
+   "note": "Fast grey colonies. Swollen sporangiophore tips carry rod-shaped merosporangia, each holding a single row of spores. At low power it can look like an Aspergillus head.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/522332349/large.jpg",
+      "label": "Grey growth on mouldy corn tortillas (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/290357921",
+      "part": "close",
+      "sp": "S. racemosum"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Syncephalastrum_Colony_Morphology_on_SDA.jpg/1280px-Syncephalastrum_Colony_Morphology_on_SDA.jpg",
+      "label": "Colony on SDA",
+      "license": "CC BY-SA 4.0",
+      "credit": "Ajay Kumar Chaurasiya, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Syncephalastrum_Colony_Morphology_on_SDA.jpg",
+      "part": "front"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593574031/large.jpg",
+      "label": "Sporangiophore head with merosporangia (light microscopy)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Taye Bright, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/327621558",
+      "part": "conidiophore",
+      "sp": "S. racemosum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/593574045/large.jpg",
+      "label": "Vesicle with merosporangia, detail",
+      "license": "CC BY-NC 4.0",
+      "credit": "Taye Bright, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/327621558",
+      "part": "conidiophore",
+      "sp": "S. racemosum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/522332334/large.jpg",
+      "label": "Merosporangia on vesicle, lactophenol cotton blue (40× objective) (identification not yet confirmed on iNaturalist)",
+      "license": "CC BY-NC 4.0",
+      "credit": "Hernán C. Perales Herrera, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/290357921",
+      "part": "conidiophore",
+      "sp": "S. racemosum"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Syncephalastrum_racemosum_merosporangia.jpg",
+      "label": "Merosporangia, bright field",
+      "license": "CC BY-SA 4.0",
+      "credit": "Medmyco, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Syncephalastrum_racemosum_merosporangia.jpg",
+      "part": "special",
+      "sp": "S. racemosum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-talaromyces",
@@ -5332,7 +8346,40 @@ window.MB_DATA = {
    "old": [
     "Penicillium subgen. Biverticillium"
    ],
-   "oldSrc": "houbraken2020"
+   "oldSrc": "houbraken2020",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/250521522/large.jpeg",
+      "label": "Blue-green synnemata, stereo view",
+      "license": "CC BY-NC 4.0",
+      "credit": "Damon Tighe, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/145803146",
+      "part": "close",
+      "sp": "T. cecidicola"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/283476769/large.jpeg",
+      "label": "Asci with ascospores (light microscopy)",
+      "license": "CC BY-SA 4.0",
+      "credit": "Kurt Miller, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/163869874",
+      "part": "special",
+      "sp": "T. wortmannii"
+     },
+     {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Talaromyces_dendriticus_CV6.jpg/1280px-Talaromyces_dendriticus_CV6.jpg",
+      "label": "Photo plate: colony and microscopy",
+      "license": "CC BY-SA 4.0",
+      "credit": "Cobus Visagie, Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Talaromyces_dendriticus_CV6.jpg",
+      "part": "special",
+      "sp": "T. dendriticus"
+     }
+    ]
+   }
   },
   {
    "id": "gen-trichoderma",
@@ -5421,7 +8468,58 @@ window.MB_DATA = {
    "sources": [
     "summerbell2011"
    ],
-   "note": "Flat, powdery pink colonies. Simple upright conidiophores carry pear-shaped, two-celled conidia in a zigzag chain that grows back towards the base."
+   "note": "Flat, powdery pink colonies. Simple upright conidiophores carry pear-shaped, two-celled conidia in a zigzag chain that grows back towards the base.",
+   "images": {
+    "macro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109340524/large.jpeg",
+      "label": "Pinkish-white growth on a host fungus",
+      "license": "CC BY-NC-SA 4.0",
+      "credit": "davidenrique, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/67644179",
+      "part": "close",
+      "sp": "T. roseum"
+     }
+    ],
+    "micro": [
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418263530/large.png",
+      "label": "Conidiophores with basipetal conidial chains, annotated plate",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/235207621",
+      "part": "conidiophore",
+      "sp": "T. roseum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418263532/large.png",
+      "label": "Conidiophores and conidia, annotated plate",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/235207621",
+      "part": "conidiophore",
+      "sp": "T. roseum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/418263536/large.png",
+      "label": "Two-celled conidia, annotated plate",
+      "license": "CC BY-NC 4.0",
+      "credit": "maricel patino, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/235207621",
+      "part": "spores",
+      "sp": "T. roseum"
+     },
+     {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172227694/large.jpeg",
+      "label": "Conidia (light microscopy, from dead oak)",
+      "license": "CC BY-NC 4.0",
+      "credit": "pogon, iNaturalist",
+      "page": "https://www.inaturalist.org/observations/102964739",
+      "part": "spores",
+      "sp": "T. roseum"
+     }
+    ]
+   }
   },
   {
    "id": "gen-tritirachium",

@@ -44,6 +44,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .wrap{max-width:1280px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
 header{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 h1{font-family:var(--font-display);font-size:1.9rem;margin:0;letter-spacing:-.01em;font-weight:600;color:var(--head)}
+h1 .ver{font-family:var(--font);font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--acc);border:1px solid currentColor;border-radius:999px;padding:1px 8px;vertical-align:middle;position:relative;top:-2px}
 h1 .x{color:var(--acc)}
 .sub{color:var(--dim);font-size:.9rem;margin:0}
 .toprow{display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:nowrap}
@@ -166,15 +167,24 @@ select.set,input.set{border-color:var(--acc)}
 .fallback .call{color:var(--ink);font-weight:500}
 .fallback.on{border-color:var(--acc)}
 .coverage{font-size:.85rem;color:var(--dim);margin:0}
-footer{font-size:.8rem;color:var(--dim);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
-footer ol{padding-left:18px;margin:6px 0 10px}
-footer p{margin:0 0 8px}
+footer{font-size:.85rem;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
+footer summary{cursor:pointer;text-align:center;font-weight:500;color:var(--acc2);list-style:none;padding:4px 0}
+footer summary::-webkit-details-marker{display:none}
+footer summary::after{content:" ▾";font-size:.8em}
+footer details[open] summary::after{content:" ▴"}
+footer summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.src{max-width:860px;margin:10px auto 0;color:var(--ink);font-size:.9rem;line-height:1.55}
+.src h3{font-family:var(--font-display);font-size:.98rem;font-weight:500;margin:14px 0 6px}
+.src p{margin:0 0 6px;color:var(--dim)}
+.src ol{padding-left:20px;margin:6px 0 0}
+.src li{margin:0 0 5px;overflow-wrap:anywhere}
+.src a{color:var(--acc2)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Spore<span class="x">×</span>plore: mouldbuster</h1>
+    <h1>Spore<span class="x">×</span>plore: mouldbuster <span class="ver" title="Version">v0.1</span></h1>
     <p class="sub">Microscopy-assisted identification of indoor moulds</p>
   </header>
 
@@ -223,7 +233,15 @@ footer p{margin:0 0 8px}
     </div>
   </div>
 
-  <footer id="footer"></footer>
+  <footer id="footer"><details id="sources"><summary>Sources</summary><div class="src">
+    <h3>References</h3>
+    <p>Features and sizes come from these references and from Mycology Online (Adelaide) and DoctorFungus, cross-checked for the species entries.</p>
+    <ol id="refs"></ol>
+    <h3>Names</h3>
+    <p>Vernacular names come from the GBIF vernacular-name API (retrieved 14 Aug 2026) and are shown only where GBIF records them. None are translated or invented.</p>
+    <h3>Photos</h3>
+    <p>Photos are hotlinked from openly licensed collections (CDC PHIL, iNaturalist, Wikimedia Commons, GBIF, Mushroom Observer, Landcare Research NZ) and credited per image, with the licence and a link to the source. Where the growth medium is known, the caption says so. Where an iNaturalist identification has not yet been confirmed by the community, the caption says that too.</p>
+  </div></details></footer>
 </div>
 
 <script src="data/mouldbuster-data.js"></script>
@@ -239,6 +257,8 @@ let openId = null;
 
 /* ---------- helpers ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("refs").innerHTML = Object.values(window.MB_DATA.sources).map(s =>
+  `<li>${esc(s.cite)}${s.doi ? ` <a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">doi:${esc(s.doi)}</a>` : ""}</li>`).join("");
 const arr = v => Array.isArray(v) ? v : (v == null ? [] : [v]);
 const fLabel = f => ({conidia:"Conidia ", conidiophore:"Conidiophore: ", sporangia:"Sporangia: ", yeast:"Yeast "}[f.tab] || "") + (f.tab === "conidia" || f.tab === "yeast" ? f.label.toLowerCase() : f.label);
 const optLabel = (f, v) => { const o = (f.opts || []).find(o => o[0] === v); return o ? o[1] : (v === "none" ? "Absent" : v); };
@@ -640,11 +660,6 @@ document.getElementById("resetBtn").addEventListener("click", () => { for (const
 /* ---------- static text ---------- */
 const nSp = D.taxa.filter(t => t.rank === "species").length, nG = D.taxa.length - nSp;
 document.getElementById("coverage").textContent = `Covers ${nSp} species and ${nG} genera or genus groups so far. More indoor genera are being added.`;
-document.getElementById("footer").innerHTML =
-  `<p><b>Sources.</b> Features and sizes come from these references and from Mycology Online (Adelaide) and DoctorFungus, cross-checked for the species entries:</p>
-   <ol>${Object.values(D.sources).map(s => `<li>${esc(s.cite)}${s.doi ? ` <a href="https://doi.org/${s.doi}" target="_blank" rel="noopener">doi:${s.doi}</a>` : ""}</li>`).join("")}</ol>
-   <p><b>Names.</b> Vernacular names come from the GBIF vernacular-name API (retrieved 14 Aug 2026) and are shown only where GBIF records them. None are translated or invented.</p>
-   <p><b>Photos</b> are hotlinked from openly licensed collections (CDC PHIL, iNaturalist, GBIF, Mushroom Observer, Landcare Research NZ) and credited per image. Where the growth medium is known, the caption says so.</p>`;
 
 buildInputs();
 render();

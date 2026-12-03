@@ -1098,6 +1098,27 @@ header .modelchip { border-radius: 10px; height: var(--hdr-h); box-sizing: borde
 :is(#report) .pc-acts .pc-gap { flex: 1; }
 :is(#report) .pc-acts .xbtns { margin: 0; }
 
+/* plates table: Indicators column */
+:is(#report) .inds { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+:is(#report) .ind { position: relative; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 7px; font-size: .78rem; cursor: help; }
+:is(#report) .ind svg { width: 14px; height: 14px; flex: none; }
+:is(#report) .ind b { font-family: var(--font-data); font-weight: 600; }
+:is(#report) .ind.health { color: var(--flag); background: color-mix(in srgb, var(--flag) 12%, var(--panel)); }
+:is(#report) .ind.moist { color: var(--wet); background: var(--wet-soft); }
+:is(#report) .ind.base { color: var(--muted); background: var(--panel2); border: 1px solid var(--line); padding: 1px 6px 1px 4px; }
+:is(#report) .ind .upm { display: inline-flex; width: 13px; height: 13px; margin-left: 1px; border-radius: 50%; background: var(--wet); color: var(--panel); align-items: center; justify-content: center; }
+:is(#report) .ind .upm svg { width: 9px; height: 9px; }
+:is(#report) .ind:hover, :is(#report) .ind:focus-visible { box-shadow: 0 0 0 1.5px currentColor; outline: none; }
+.rtip .muted { color: var(--muted); }
+
+/* Species chart: benchmark thresholds as dashed lines */
+:is(#report, #mbSettings) .ochart .trk { position: relative; min-width: 0; }
+:is(#report, #mbSettings) .ochart .thl { position: absolute; z-index: 1; top: -6px; bottom: -6px; width: 0; margin-left: -1px; border-left: 1.5px dashed var(--fg); filter: drop-shadow(1px 0 0 var(--panel)) drop-shadow(-1px 0 0 var(--panel)); pointer-events: none; }
+:is(#report, #mbSettings) .ochart.hasthr { padding-top: 30px; }
+:is(#report, #mbSettings) .ochart .thlab { position: absolute; bottom: calc(100% + 2px); left: 0; transform: translateX(-50%); font-family: var(--font-data); font-size: .66rem; white-space: nowrap; color: var(--muted); }
+:is(#report, #mbSettings) .ochart .thlab.r { transform: translateX(calc(-100% + 4px)); }
+:is(#report, #mbSettings) .ochart .thlab.l { transform: translateX(-4px); }
+
 </style>
 
 <div class="wrap">
@@ -13197,6 +13218,34 @@ const GEAR = `<svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><circle c
 let pTabs = [], pTab = "", closedTabs = new Set(), pane = "air", scale = "cfu", tblOpen = false, seed = 7;
 try { pane = localStorage.getItem("mouldbuster-pane") || "air"; } catch (e) {}
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/* the plates table: one Indicators column, an icon per kind with its colony count; hover or focus shows the species */
+const indOn = () => flags.health || moistOn() || flags.base;
+const IND_ICON = {
+  health: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6v3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="11.8" r="1" fill="currentColor"/></svg>`,
+  moist: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5C6 4.4 3.5 7.1 3.5 9.9a4.5 4.5 0 0 0 9 0C12.5 7.1 10 4.4 8 1.5z" fill="currentColor"/></svg>`,
+  base: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9.5h11M4 12.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 6.5a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  up: `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1.5v7M2 4.5 5 1.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const indTips = new Map();
+function indIcons(d, ref, bySample) {
+  const o = ref && bySample.get(ref.sample), out = [];
+  const add = (kind, list, head, extra) => {
+    if (!list.length) return;
+    const n = list.reduce((a, [, c]) => a + c, 0), key = d.id + "|" + kind;
+    indTips.set(key, `<b>${esc(head)}</b> · ${n} ${n === 1 ? "colony" : "colonies"}<br>${list.map(([k, c, note]) => `${nameCell(k)}: ${c}${note ? ` <span class="muted">${note}</span>` : ""}`).join("<br>")}${extra || ""}`);
+    out.push(`<span class="ind ${kind}${kind === "moist" && extra ? " up" : ""}" tabindex="0" data-ind="${esc(key)}" aria-label="${esc(head)}: ${n} ${n === 1 ? "colony" : "colonies"}">${IND_ICON[kind]}<b>${n}</b>${kind === "moist" && extra ? `<span class="upm">${IND_ICON.up}</span>` : ""}</span>`);
+  };
+  if (flags.health) add("health", d.counts.filter(([k]) => isFlag(k)).map(([k, c]) => { const s = sevOf(k); return [k, c, s && SEV[s.sev] ? esc(SEV[s.sev]) : ""]; }), "Health flag");
+  if (moistOn()) {
+    const m = d.counts.filter(([k]) => isMoist(k)), upN = o ? m.filter(([k, c]) => c > (o.c[k] || 0)).length : 0;
+    const lists = Object.keys(MOIST).filter((x) => flags[x]).map((x) => MOIST[x].by).join(" and ");
+    add("moist", m.map(([k, c]) => [k, c, o ? (c > (o.c[k] || 0) ? `above outdoors (${o.c[k] || 0} on ${esc(ref.sample)})` : `${o.c[k] || 0} outdoors`) : ""]), "Moisture indicators",
+      upN ? `<br><span class="wett">${upN} above ${esc(ref.sample)}: points to an indoor source (UBA 2024)</span>` : "");
+    if (m.length) indTips.set(d.id + "|moist", indTips.get(d.id + "|moist") + `<br><span class="muted">Lists: ${esc(lists)}</span>`);
+  }
+  if (flags.base) add("base", d.counts.filter(([k]) => isBase(k)), "Baseline fungi", `<br><span class="muted">Normal in dry Danish homes (Andersen et al. 2021)</span>`);
+  return out.length ? `<span class="inds">${out.join("")}</span>` : `<span class="muted">–</span>`;
+}
 /* one plate in Analytics: which plate, how much, vs outdoors, what grew, how sure, what next (draft A, 2026-12-03) */
 function platePhoto(d) {
   const ph = d.photo;
@@ -13275,12 +13324,12 @@ function renderReport() {
     const tabs = `<div class="ptabs" role="tablist" aria-label="Plates"><button type="button" role="tab" class="ptab" data-ptab="" aria-selected="${!pTab}">All plates<span class="cnt">${r.plates.length}</span></button>${pTabs.map((id) => `<span class="ptabw${pTab === id ? " on" : ""}"><button type="button" role="tab" class="ptab" data-ptab="${id}" aria-selected="${pTab === id}">${esc(byId.get(id).sample)}</button><button type="button" class="pclose" data-pclose="${id}" aria-label="Close ${esc(byId.get(id).sample)}" title="Close tab">×</button></span>`).join("")}</div>`;
     let body;
     if (!pTab) {
-      body = `<div class="tablewrap"><table class="ptbl"><thead><tr><th>Sample</th><th class="compo">Composition</th><th class="num">CFU</th><th class="num">CFU/m³</th><th>Air load</th><th class="num" title="Indoor plate against its outdoor plate">Vs. outdoors</th>${flags.health ? "<th>Health flag</th>" : ""}${moistOn() ? `<th title="Colonies of moisture indicator species; marked when an indicator is on this plate and absent or fewer on its outdoor plate (UBA 2024)">Moisture indicators</th>` : ""}<th>Checked · microscopy</th></tr></thead><tbody>
+      body = `<div class="tablewrap"><table class="ptbl"><thead><tr><th>Sample</th><th class="compo">Composition</th><th class="num">CFU</th><th class="num">CFU/m³</th><th>Air load</th><th class="num" title="Indoor plate against its outdoor plate">Vs. outdoors</th>${indOn() ? `<th title="Health flag, moisture indicators and baseline fungi, as switched on in Settings. Hover an icon for the species.">Indicators</th>` : ""}<th>Checked · microscopy</th></tr></thead><tbody>
       ${r.plates.map((p) => { const d = byId.get(p.id);
-        if (!d) return `<tr><td>${esc(p.sample)}</td><td colspan="${6 + (flags.health ? 1 : 0) + (moistOn() ? 1 : 0)}" class="muted">${statusOf(p)}</td></tr>`;
-        const ref = refOf(d.sample, allN), f = flagN(d), w = moistN(d), ab = w && !isOutdoor(d.sample) ? above(d, ref) : null;
+        if (!d) return `<tr><td>${esc(p.sample)}</td><td colspan="${6 + (indOn() ? 1 : 0)}" class="muted">${statusOf(p)}</td></tr>`;
+        const ref = refOf(d.sample, allN);
         return `<tr><td><button type="button" class="linkbtn2 samp" data-ptab="${p.id}">${esc(d.sample)}</button>${isOutdoor(d.sample) ? ` <span class="altag">outdoor</span>` : ""}</td><td class="compo"><div class="mini">${stack(d, scale)}</div></td><td class="num">${d.n}</td><td class="num">${fmtM3(perM3(d.n))}</td><td>${bandChip(d.n)}</td>
-          <td class="num">${ref && ref.n ? (ioLim() && d.n / ref.n > ioLim() ? `<span class="abv io" title="against ${esc(ref.sample)}: above the indoor/outdoor limit of ${ioLim()}">${(d.n / ref.n).toFixed(1)}×</span>` : `<span title="against ${esc(ref.sample)}">${(d.n / ref.n).toFixed(1)}×</span>`) : `<span class="muted">–</span>`}</td>${flags.health ? `<td>${f ? `<span class="flagn">${f}</span>` : `<span class="muted">–</span>`}</td>` : ""}${moistOn() ? `<td>${w ? `<span class="wetn">${DROP}${w}</span>${ab && ab.length ? ` <span class="abv" title="${esc("Above its outdoor plate (" + ref.sample + "): " + ab.join("; "))}">above outdoors</span>` : ab ? ` <span class="muted" title="${esc("No indicator is higher than on " + ref.sample)}">not above outdoors</span>` : ""}` : `<span class="muted">–</span>`}</td>` : ""}<td>${trust(p, d.n)}</td></tr>`; }).join("")}
+          <td class="num">${ref && ref.n ? (ioLim() && d.n / ref.n > ioLim() ? `<span class="abv io" title="against ${esc(ref.sample)}: above the indoor/outdoor limit of ${ioLim()}">${(d.n / ref.n).toFixed(1)}×</span>` : `<span title="against ${esc(ref.sample)}">${(d.n / ref.n).toFixed(1)}×</span>`) : `<span class="muted">–</span>`}</td>${indOn() ? `<td>${indIcons(d, ref, bySample)}</td>` : ""}<td>${trust(p, d.n)}</td></tr>`; }).join("")}
       </tbody></table></div><div class="rbody"><p class="muted">${scale === "pct" ? "Relative abundance: every bar is 100 % of its plate." : "Absolute abundance: all bars share one CFU scale."} Hover a segment for its count; click a sample for its species list.</p></div>`;
     } else {
       body = plateCard(byId.get(pTab), r.plates.find((p) => p.id === pTab) || {}, allN, bySample);
@@ -13298,11 +13347,14 @@ function renderReport() {
       <p class="muted">Logarithmic scale: each step to the right is ten times more mould in the air. With ${bench.vol} L of air one colony is ${fmtM3(perM3(1))} CFU/m³, so "${esc(bench.names[0])}" ends at ${Math.ceil(bench.lim[0] * bench.vol / 1000)} colonies and "${esc(bench.names[NB() - 1])}" starts at ${Math.ceil(bench.lim[NB() - 2] * bench.vol / 1000)}. Counts are not corrected for colonies landing on top of each other, so dense plates read low. These bands describe the amount of mould in the air; they are not health limits.</p></div>` });
   if (r.table) {
     const t = r.table;
+    // benchmark thresholds as dashed lines, only those a plate has reached (absolute scale only)
+    const maxN = Math.max(0, ...S.map((d) => d.n));
+    const thr = scale === "pct" ? [] : bench.lim.map((l, i) => ({ l, i, c: l * bench.vol / 1000 })).filter((x) => x.c <= maxN && x.c <= MAX);
     const ticks = scale === "pct" ? ["0%", "25%", "50%", "75%", "100%"] : Array.from({ length: Math.min(11, MAX / 10 + 1) }, (_, i) => Math.round(i * MAX / Math.min(10, MAX / 10)));
     views.push({ id: "species", short: "Species", long: "Species across all plates", sub: "",
       x: `<span>Download</span><button type="button" data-x="a-xlsx">Excel</button><button type="button" data-x="a-docx">Word</button><button type="button" data-x="a-pdf">PDF</button>`,
       body: `<div class="ovbody" id="rOverview"><div class="chartbar">${seg2}<div class="legend">${SP.map((k) => `<span><i class="sw${isFlag(k) ? " flag" : ""}${isMoist(k) ? " moist" : ""}" style="background-color:${colOf(k)}"></i>${nameCell(k)}</span>`).join("")}</div></div>
-      <div class="ochart" role="img" aria-label="Stacked bars: colonies per species on each plate">${S.map((d) => `<span class="lab">${esc(d.sample)}</span>${stack(d, scale)}<span class="tot">${d.n} CFU</span>`).join("")}<div class="axis">${ticks.map((x) => `<span>${x}</span>`).join("")}</div></div>
+      <div class="ochart${thr.length ? " hasthr" : ""}" role="img" aria-label="Stacked bars: colonies per species on each plate${thr.length ? "; dashed lines: benchmark thresholds" : ""}">${S.map((d, i) => `<span class="lab">${esc(d.sample)}</span><div class="trk">${stack(d, scale)}${thr.map((x) => `<span class="thl" style="left:${x.c / MAX * 100}%">${i ? "" : `<span class="thlab${x.c / MAX > .55 ? " r" : x.c / MAX < .2 ? " l" : ""}">${fmtM3(x.l)} CFU/m³ · ${esc(bench.names[x.i + 1])}</span>`}</span>`).join("")}</div><span class="tot">${d.n} CFU</span>`).join("")}<div class="axis">${ticks.map((x) => `<span>${x}</span>`).join("")}</div></div>
       <div class="rbody"><button type="button" class="disclose" data-tbl aria-expanded="${tblOpen}">${tblOpen ? "▾ Hide" : "▸ Show"} the table</button></div>
       <div${tblOpen ? "" : " hidden"}><div class="tablewrap"><table><thead><tr><th>Species</th>${t.plates.map((p) => `<th class="num">${esc(p)}</th>`).join("")}<th class="num">Total</th><th>Health relevance · flags</th></tr></thead><tbody>
       ${t.rows.map((row) => { const s = sevOf(row[0]); return `<tr><td><span class="sdot" style="background:${colOf(row[0])}"></span>${nameCell(row[0])}</td>${row.slice(1).map((v) => `<td class="num">${v || ""}</td>`).join("")}<td>${s ? s.html : ""}${tagsHTML(idOfName(row[0]))}</td></tr>`; }).join("")}
@@ -13490,8 +13542,9 @@ RP.addEventListener("click", (e) => {
 {
   const tip = document.createElement("div"); tip.className = "rtip"; tip.hidden = true; document.body.append(tip);
   RP.addEventListener("mousemove", (e) => {
-    const s = e.target.closest(".seg"), lane = !s && e.target.closest(".lane");
-    if (s) { const [pl, k, n, pc] = s.dataset.tip.split("|");
+    const s = e.target.closest(".seg"), lane = !s && e.target.closest(".lane"), ind = !s && !lane && e.target.closest(".ind");
+    if (ind) tip.innerHTML = indTips.get(ind.dataset.ind) || "";
+    else if (s) { const [pl, k, n, pc] = s.dataset.tip.split("|");
       tip.innerHTML = `<b>${esc(pl)}</b> · ${nameCell(k)}<br>${n} CFU · ${pc}% of plate${isFlag(k) ? ` · <span class="flagt">health note</span>` : ""}${isMoist(k) ? ` · <span class="wett">moisture indicator</span>` : ""}${isBase(k) ? ` · <span class="baset">baseline</span>` : ""}`; }
     else if (lane) { const [pl, n, rs, rn] = lane.dataset.air.split("|"), v = perM3(+n), [lo, hi] = poisCI(+n).map(perM3);
       tip.innerHTML = `<b>${esc(pl)}</b><br>${n} colonies = ${fmtM3(v)} CFU/m³ (95 % ${fmtM3(lo)}–${fmtM3(hi)})<br>${esc(bench.names[bandOf(v)])}${rs ? ` · ${(+n / +rn).toFixed(1)}× outdoors (${esc(rs)}, ${fmtM3(perM3(+rn))} CFU/m³)` : ""}`; }
@@ -13499,6 +13552,9 @@ RP.addEventListener("click", (e) => {
     tip.hidden = false; tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px";
   });
   RP.addEventListener("mouseleave", () => { tip.hidden = true; });
+  RP.addEventListener("focusin", (e) => { const ind = e.target.closest(".ind"); if (!ind) return; tip.innerHTML = indTips.get(ind.dataset.ind) || ""; tip.hidden = false;
+    const r = ind.getBoundingClientRect(); tip.style.left = Math.min(r.left, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (r.bottom + 6) + "px"; });
+  RP.addEventListener("focusout", (e) => { if (e.target.closest(".ind")) tip.hidden = true; });
 }
 // the curves: hovering one line dims the others
 RP.addEventListener("mouseover", (e) => { const sv = e.target.closest(".curves"); if (!sv) return; const l = e.target.closest(".ln"); sv.querySelectorAll(".ln").forEach((x) => x.classList.toggle("dim", !!l && x !== l)); });

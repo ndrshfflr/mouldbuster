@@ -643,7 +643,8 @@ header .modelbox { grid-column: 3; justify-self: end; }
 #report .seg.flag, #report .sw.flag { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1.5px var(--fg); }
 #report .mini { width: 100%; min-width: 110px; }
 #report .mini .stack { height: 10px; }
-#report th.compo { width: 26%; }
+#report th.compo { width: 38%; }
+#report .mini { min-width: 160px; }
 #report .pbar { padding: 0 14px 12px; }
 #report .pbar .stack { height: 16px; }
 #report .trust { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--muted); white-space: nowrap; }
@@ -754,6 +755,223 @@ header .modelbox { grid-column: 3; justify-self: end; }
 @media (max-width: 640px) { #report th.compo, #report td.compo { display: none; } #report .ochart { grid-template-columns: max-content minmax(0,1fr); } #report .ochart .tot { display: none; } }
 #report .advctl label, #report .chkl { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; font-size: .88rem; color: var(--fg); }
 #report .advctl input[type=checkbox], #report .chkl input[type=checkbox] { width: auto; margin: 0; }
+/* Analytics: one pane with switchable views */
+#report .vtabs { display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 8px 14px 0; border-bottom: 1px solid var(--line); }
+#report .vtab { border: 0; background: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 12px; font-size: .9rem; color: var(--muted); font-weight: 500; margin-bottom: -1px; white-space: nowrap; }
+#report .vtab:hover { color: var(--fg); }
+#report .vtab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
+#report .vtab .cnt { font-family: var(--font-data); font-size: .72rem; margin-left: 6px; opacity: .8; font-weight: 400; }
+#report .vhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 14px 0; }
+#report .vhead .muted { font-size: .8rem; }
+#report .vbody .ovbody .chartbar { padding-top: 10px; }
+#report .vtab.vset { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+#report .vtab .gear { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#report .advbox a { color: var(--accent); }
+#report .stabs { padding-top: 4px; }
+#report .bh3.first { margin-top: 0; }
+#report .vtab.vset[aria-selected="true"] { font-size: .9rem; font-family: inherit; }
+
+/* ---------- Sources page ---------- */
+#sources { display: flex; flex-direction: column; gap: 12px; }
+#sources .shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#sources .shead h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; }
+#sources button { font: inherit; }
+#sources .sback, #sources .sbtn, #sources .sdl button { font-size: .86rem; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 8px; padding: 5px 12px; cursor: pointer; text-align: left; }
+#sources .sback:hover, #sources .sbtn:hover, #sources .sdl button:hover { border-color: var(--accent); }
+#sources .sdl button.pri { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+#sources .spage { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { #sources .spage { grid-template-columns: 1fr; } #sources .stoc { position: static; } }
+#sources .stoc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+#sources .stoc a { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; color: var(--fg); font-size: .88rem; padding: 5px 8px; border-radius: 6px; }
+#sources .stoc a:hover { background: var(--panel2); }
+#sources .stoc .n { font-family: var(--font-data); font-size: .78rem; color: var(--muted); }
+#sources .stoc hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
+#sources .sdl { display: flex; flex-direction: column; gap: 6px; padding: 4px; }
+#sources .sdl p { margin: 2px 0 0; font-size: .76rem; }
+#sources .stoast { font-size: .8rem; color: var(--accent); min-height: 1.2em; }
+#sources .smain { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+#sources .scard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-width: 0; scroll-margin-top: 12px; }
+#sources .chead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+#sources .chead h2 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; }
+#sources .chead .sub { font-size: .8rem; color: var(--muted); }
+#sources .cbody { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+#sources .cbody > p { margin: 0; font-size: .88rem; max-width: 80ch; }
+#sources .stools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#sources .ssearch { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; background: var(--panel); min-width: 0; flex: 1 1 220px; max-width: 360px; color: var(--muted); }
+#sources .ssearch svg { width: 15px; height: 15px; flex: none; }
+#sources .ssearch input { border: 0; outline: 0; background: transparent; font: inherit; font-size: .88rem; color: var(--fg); width: 100%; min-width: 0; padding: 0; }
+#sources .sseg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-wrap: wrap; }
+#sources .sseg button { font-size: .82rem; border: 0; background: var(--panel); color: var(--fg); padding: 5px 10px; cursor: pointer; }
+#sources .sseg button + button { border-left: 1px solid var(--line); }
+#sources .sseg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+#sources h3.grp { font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-family: var(--font-body); font-weight: 600; margin: 8px 0 2px; }
+#sources ol.refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+#sources ol.refs li { padding: 9px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; scroll-margin-top: 80px; transition: background .4s; }
+#sources ol.refs li:first-child { border-top: 0; }
+#sources ol.refs li.hl { background: var(--acc-soft); border-radius: 6px; padding-inline: 8px; }
+#sources .cite { font-size: .9rem; min-width: 0; }
+#sources .cite .au { font-weight: 600; }
+#sources .cite .jo { color: var(--muted); font-style: italic; }
+#sources .doi { font-family: var(--font-data); font-size: .78rem; white-space: nowrap; align-self: start; color: var(--accent); }
+#sources .nodoi { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+#sources .used { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: .78rem; color: var(--muted); }
+#sources .used .tx { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; color: var(--fg); text-decoration: none; font-style: italic; white-space: nowrap; background: var(--panel); font-size: .78rem; cursor: pointer; }
+#sources .used .tx.g { font-style: normal; }
+#sources .used .tx:hover { border-color: var(--accent); }
+#sources .used .more { font-size: .78rem; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 4px; }
+#sources .sfacts { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+#sources .sfacts b { display: block; font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+#sources .sfacts span { font-size: .78rem; color: var(--muted); }
+#sources .snc { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 8px 12px; }
+#sources .slic { display: flex; flex-wrap: wrap; gap: 6px; }
+#sources .slic button { font-size: .78rem; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 1px 10px; cursor: pointer; white-space: nowrap; }
+#sources .slic button[aria-pressed="true"] { border-color: var(--accent); background: var(--acc-soft); }
+#sources .slic button.nc { border-style: dashed; }
+#sources .slic .c { font-family: var(--font-data); color: var(--muted); margin-left: 4px; }
+#sources .tablewrap { overflow-x: auto; }
+#sources .stbl { width: 100%; border-collapse: collapse; font-size: .86rem; }
+#sources .stbl th { text-align: left; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#sources .stbl td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#sources .stbl td.tx { white-space: nowrap; }
+#sources .stbl td.tx a { color: var(--fg); text-decoration: none; }
+#sources .stbl td.part { color: var(--muted); white-space: nowrap; }
+#sources .stbl td.l { white-space: nowrap; font-size: .8rem; }
+#sources .sbtn { align-self: flex-start; }
+#sources .ssw { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: .88rem; }
+#sources .ssw dt { font-weight: 600; }
+#sources .ssw dd { margin: 0; }
+@media (max-width: 560px) { #sources .ssw { grid-template-columns: 1fr; gap: 2px; } #sources .ssw dd { margin-bottom: 8px; } }
+#sources .scite { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+#sources .scite pre { margin: 0; flex: 1 1 300px; min-width: 0; white-space: pre-wrap; font-family: var(--font-data); font-size: .8rem; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+#sources .ssearch { flex-direction: row; margin: 0; font-weight: 400; }
+#sources .ssearch input { flex: 1; height: auto; box-shadow: none; }
+
+/* ---------- Mould microscopy basics (guide) ---------- */
+#mb .kguidebtn { display: flex; align-items: center; gap: 10px; flex: none; height: 54px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
+#mb .kguidebtn .ico { width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--acc) 18%, var(--panel)); color: var(--acc); display: grid; place-items: center; }
+#mb .kguidebtn svg { width: 16px; height: 16px; }
+#mb .kguidebtn:hover, #mb .kguidebtn[aria-expanded="true"] { border-color: var(--acc); }
+#mb .kguidebtn[aria-expanded="true"] { background: var(--acc-soft); }
+#mb .kguide { --g-l1: #2f7d5b; --g-l2: #2b6cb0; --g-l3: #6b4fa8; --g-stain: #3b63b3; --g-stain2: #a9bfe9;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; min-width: 0; scroll-margin-top: 12px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #mb .kguide { --g-l1: #6cc79d; --g-l2: #7fb0ea; --g-l3: #b49ae6; --g-stain: #8fb0f0; --g-stain2: #34497a; } }
+:root[data-theme="dark"] #mb .kguide { --g-l1: #6cc79d; --g-l2: #7fb0ea; --g-l3: #b49ae6; --g-stain: #8fb0f0; --g-stain2: #34497a; }
+#mb .kguide .ghead { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+#mb .kguide .ghead h2 { margin: 0; font-size: 1.1rem; }
+#mb .kguide .ghead .sp { flex: 1; }
+#mb .kguide button { font: inherit; }
+#mb .kguide .glevels { display: inline-flex; flex-wrap: wrap; gap: 2px; border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+#mb .kguide .glevels button { border: 0; border-radius: 7px; background: transparent; color: var(--ink); padding: 5px 12px; cursor: pointer; font-size: .84rem; }
+#mb .kguide .glevels button[aria-pressed="true"] { background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line); }
+#mb .kguide .glevels .glv { color: var(--ink); font-weight: 500; }
+#mb .kguide .gclose { font-size: .84rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+#mb .glv { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+#mb .glv .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 11px; }
+#mb .glv .bars i { width: 3px; border-radius: 1px; background: currentColor; opacity: .25; }
+#mb .glv .bars i:nth-child(1) { height: 5px; } #mb .glv .bars i:nth-child(2) { height: 8px; } #mb .glv .bars i:nth-child(3) { height: 11px; }
+#mb .glv .bars i.on { opacity: 1; }
+#mb .glv.l1 .bars, #mb .gmeta .glv.l1 { color: var(--g-l1); } #mb .glv.l2 .bars, #mb .gmeta .glv.l2 { color: var(--g-l2); } #mb .glv.l3 .bars, #mb .gmeta .glv.l3 { color: var(--g-l3); }
+#mb .kguide .gbody { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+@media (max-width: 820px) { #mb .kguide .gbody { grid-template-columns: 1fr; } #mb .kguide .grail { border-right: 0; border-bottom: 1px solid var(--line); } }
+#mb .kguide .grail { border-right: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+#mb .kguide .gintro { font-size: .8rem; color: var(--dim); margin: 0; padding: 2px 8px 8px; }
+#mb .kguide .grail button { text-align: left; border: 0; background: transparent; color: var(--ink); padding: 7px 8px; border-radius: 7px; cursor: pointer; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; font-size: .88rem; }
+#mb .kguide .grail button:hover { background: var(--panel2); }
+#mb .kguide .grail button[aria-current="true"] { background: var(--acc-soft); }
+#mb .kguide .grail .n { font-family: var(--mono); font-size: .76rem; color: var(--dim); padding-top: 2px; }
+#mb .kguide .grail small { display: block; color: var(--dim); font-size: .76rem; }
+#mb .kguide .glesson { padding: 16px 20px 20px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 560px) { #mb .kguide .glesson { padding: 14px 12px; } }
+#mb .kguide .glesson h3 { margin: 0; font-size: 1.2rem; }
+#mb .kguide .gmeta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .8rem; color: var(--dim); }
+#mb .kguide .glesson p { margin: 0; max-width: 66ch; }
+#mb .kguide .glesson ol, #mb .kguide .glesson ul { margin: 0; padding-left: 20px; max-width: 64ch; display: flex; flex-direction: column; gap: 4px; }
+#mb .kguide figure { margin: 0; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+#mb .kguide figure svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+#mb .kguide figcaption { font-size: .8rem; color: var(--dim); margin-top: 6px; }
+#mb .kguide svg .gt { font: 11px var(--font); fill: var(--dim); }
+#mb .kguide svg .gm { font-family: var(--mono); font-size: 10px; }
+#mb .kguide svg .gk text { font: 10px var(--font); fill: var(--ink); }
+#mb .kguide svg .gk line { stroke: var(--ink); stroke-width: .8; }
+#mb .kguide svg .gl { stroke: var(--g-stain); fill: none; }
+#mb .kguide svg .gf { stroke: var(--g-stain2); }
+#mb .kguide svg .g2 { fill: var(--g-stain2); stroke: var(--g-stain); stroke-width: 2; }
+#mb .kguide svg .gd { fill: var(--g-stain); }
+#mb .kguide svg .gi { stroke: var(--ink); }
+#mb .kguide svg .ga { stroke: var(--acc); stroke-width: 1; }
+#mb .kguide .gtip { border-radius: 8px; background: var(--acc-soft); padding: 8px 12px; font-size: .88rem; }
+#mb .kguide .gtip b { color: var(--acc2); }
+#mb .kguide .gkey { font-size: .86rem; }
+#mb .kguide .gcites { font-size: .8rem; color: var(--dim); border-top: 1px solid var(--line); padding-top: 8px; max-width: none; }
+#mb .kguide .gnav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#mb .kguide .gnav button { font-size: .86rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+#mb .kguide .gnav button.pri { background: var(--acc); color: var(--acc-fg); border-color: var(--acc); }
+#mb .kguide .gnav button:disabled { opacity: .4; cursor: default; }
+#mb .gq { font: inherit; font-size: .72rem; font-weight: 600; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--acc); cursor: pointer; padding: 0; margin-left: 6px; line-height: 1; vertical-align: 1px; }
+#mb .gq:hover { border-color: var(--acc); }
+#sources .used .gsep { width: 10px; }
+@media (max-width: 520px) { #mb .toprow { flex-wrap: wrap; } }
+#mb .kguide .glesson p.gcites { max-width: none; }
+/* ---------- Explainers: drawings, "Show pictures" in the key, Explainers view in the guide ---------- */
+#mb { --x-stain: #3b63b3; --x-stain2: #a9bfe9; --x-dark: #5b4632; --x-dark2: #8a6d4f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #mb { --x-stain: #8fb0f0; --x-stain2: #34497a; --x-dark: #c7a67f; --x-dark2: #7a5f42; } }
+:root[data-theme="dark"] #mb { --x-stain: #8fb0f0; --x-stain2: #34497a; --x-dark: #c7a67f; --x-dark2: #7a5f42; }
+#mb svg.xd { width: 100%; height: auto; display: block; }
+#mb svg.xd .h { fill: var(--x-stain2); stroke: var(--x-stain); stroke-width: 1.6; }
+#mb svg.xd .hf { stroke: var(--x-stain2); }
+#mb svg.xd .l { stroke: var(--x-stain); fill: none; stroke-linecap: round; }
+#mb svg.xd .s { fill: var(--x-stain); }
+#mb svg.xd .s2 { fill: var(--x-stain2); stroke: var(--x-stain); stroke-width: 1.2; }
+#mb svg.xd .k { fill: var(--x-dark2); stroke: var(--x-dark); stroke-width: 1.4; }
+#mb svg.xd .kl { stroke: var(--x-dark); fill: none; stroke-linecap: round; }
+#mb svg.xd .kd { fill: var(--x-dark); }
+#mb svg.xd .hole { fill: var(--panel); stroke: var(--x-stain); stroke-width: 1.2; }
+#mb svg.xd .slime { fill: var(--x-stain2); fill-opacity: .45; stroke: var(--x-stain); stroke-width: 1; stroke-dasharray: 3 2; }
+#mb svg.xd .shine { stroke: var(--panel); opacity: .9; }
+#mb svg.xd .t { font: 9px var(--font); fill: var(--dim); }
+#mb .qh { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#mb .qh > span { font-size: .9rem; color: var(--dim); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#mb .qh .gq { margin-left: 0; }
+#mb .fhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 5px; }
+#mb .fhead label.f, #mb .fhead .flabel { margin: 0; }
+#mb .kpick { font: inherit; font-size: .76rem; border: 1px solid var(--line); background: var(--panel); color: var(--acc); border-radius: 999px; padding: 1px 10px; cursor: pointer; white-space: nowrap; }
+#mb .kpick:hover { border-color: var(--acc); }
+#mb .kpick[aria-expanded="true"] { background: var(--acc-soft); border-color: var(--acc); }
+#mb .q > .kpick { justify-self: start; }
+#mb .kpics { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; margin-top: 8px; }
+#mb .kpics[hidden] { display: none; }
+#mb .pcard { font: inherit; text-align: left; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); padding: 6px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#mb .pcard:hover { border-color: var(--acc); }
+#mb .pcard[aria-pressed="true"] { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc) inset; background: var(--acc-soft); }
+#mb .pcard .pic { background: var(--panel2); border-radius: 6px; padding: 4px; }
+#mb .pcard b { font-size: .8rem; font-weight: 600; line-height: 1.3; }
+#mb .pcard small { font-size: .74rem; color: var(--dim); line-height: 1.35; }
+#mb .pcard .why { font-size: .74rem; color: var(--acc); text-decoration: underline; margin-top: auto; }
+#mb .fld.hl, #mb .q.hl { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 6px; transition: outline-color .3s; }
+#mb .kguide .gviews { display: inline-flex; gap: 2px; border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+#mb .kguide .gviews button { border: 0; border-radius: 7px; background: transparent; color: var(--ink); padding: 5px 12px; cursor: pointer; font-size: .84rem; }
+#mb .kguide .gviews button[aria-pressed="true"] { background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
+#mb .kguide .gviews .c { font-family: var(--mono); font-size: .74rem; color: var(--dim); margin-left: 5px; font-weight: 400; }
+#mb .kguide .xrail button { grid-template-columns: minmax(0, 1fr) auto; }
+#mb .kguide .xrail .c { font-family: var(--mono); font-size: .76rem; color: var(--dim); }
+#mb .kguide .xmain { padding: 12px 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 560px) { #mb .kguide .xmain { padding: 12px; } }
+#mb .kguide .xtools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#mb .kguide .xsearch { display: flex; flex-direction: row; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; flex: 1 1 220px; max-width: 340px; color: var(--dim); margin: 0; }
+#mb .kguide .xsearch input { border: 0; outline: 0; background: transparent; font: inherit; font-size: .88rem; color: var(--ink); width: 100%; min-width: 0; padding: 2px 0; }
+#mb .kguide .xshown { font-family: var(--mono); font-size: .76rem; color: var(--dim); }
+#mb .kguide .xmsg { margin: 0; border-radius: 8px; background: var(--acc-soft); padding: 8px 12px; font-size: .86rem; }
+#mb .kguide .xq h3 { font-size: .76rem; letter-spacing: .07em; text-transform: uppercase; color: var(--dim); font-weight: 600; margin: 0 0 8px; }
+#mb .kguide .xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+#mb .kguide .xcard { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; scroll-margin-top: 12px; transition: box-shadow .3s; }
+#mb .kguide .xcard.hl { box-shadow: 0 0 0 2px var(--acc); }
+#mb .kguide .xcard .pic { background: var(--panel2); border-radius: 8px; padding: 6px; }
+#mb .kguide .xcard h4 { margin: 0; font-size: .95rem; }
+#mb .kguide .xcard p { margin: 0; font-size: .86rem; }
+#mb .kguide .xcard .look b { color: var(--acc2); }
+#mb .kguide .xcard .ex { font-size: .8rem; color: var(--dim); }
+#mb .kguide .xcard .src { font-size: .76rem; color: var(--dim); margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+#mb .kguide .xnone { color: var(--dim); margin: 0; }
 
 </style>
 
@@ -942,8 +1160,10 @@ header .modelbox { grid-column: 3; justify-self: end; }
 </div>
 <section id="mb" class="tabview" aria-label="Microscopy" hidden>
   <div class="toprow">
+    <button type="button" class="kguidebtn" id="mbGuideBtn" aria-expanded="false" aria-controls="mbGuide"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8v13c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3v13"/></svg></span>Guide</button>
     <label class="ksearch" title="Search names"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><input type="search" id="mbQ" placeholder="Search" aria-label="Search taxa by name" autocomplete="off" spellcheck="false"></label>
   </div>
+  <section class="kguide" id="mbGuide" aria-label="Mould microscopy basics" hidden></section>
   <div class="layout">
     <div class="kcol">
       <section class="kcard ctx" id="mbCtx" aria-label="What you are identifying"></section>
@@ -982,16 +1202,8 @@ header .modelbox { grid-column: 3; justify-self: end; }
   </div>
 </section>
 <section id="report" class="tabview" aria-label="Analytics" hidden></section>
-  <footer class="credit"><p>Crafted by <a href="https://www.linkedin.com/in/pietershiffler/" target="_blank" rel="noopener">Pieter Shiffler Carpentier</a> <span aria-hidden="true">•</span> supported by Rambøll</p>
-    <details class="srcbox"><summary>Sources</summary><div class="src">
-    <h3>References</h3>
-    <p>Features and sizes come from these references and from Mycology Online (Adelaide) and DoctorFungus, cross-checked for the species entries.</p>
-    <ol id="mbRefs"></ol>
-    <h3>Names</h3>
-    <p>Vernacular names come from the GBIF vernacular-name API (retrieved 14 Aug 2026) and are shown only where GBIF records them. None are translated or invented.</p>
-    <h3>Photos</h3>
-    <p>Photos are hotlinked from openly licensed collections (CDC PHIL, iNaturalist, Wikimedia Commons, GBIF, Mushroom Observer, Landcare Research NZ) and credited per image, with the licence and a link to the source. Where the growth medium is known, the caption says so. Where an iNaturalist identification has not yet been confirmed by the community, the caption says that too.</p>
-  </div></details>
+<section id="sources" class="tabview" aria-label="Sources" hidden></section>
+  <footer class="credit"><p>Crafted by <a href="https://www.linkedin.com/in/pietershiffler/" target="_blank" rel="noopener">Pieter Shiffler Carpentier</a> <span aria-hidden="true">•</span> supported by <a href="https://www.ramboll.com/en-gb/health-safety-and-risk/occupational-health-and-safety" target="_blank" rel="noopener">Rambøll</a> <span aria-hidden="true">•</span> <a href="#sources">Sources</a></p>
     <p class="about">Mouldbuster helps identify indoor moulds. On the Plate tab it counts the colonies on photos of agar plates and suggests which fungus each one is; the current models know the most common indoor genera (<i>Penicillium</i>, <i>Cladosporium</i>, <i>Aspergillus</i>, sterile mycelium and yeasts) and can pick out <i>A. fumigatus</i>. In testing, counts were on average within about 3 colonies of a manual count, and confident suggestions were right about three times in four; very crowded plates tend to be undercounted. On the Microscopy tab it keys a colony, or a specimen without a plate, by what you see under the microscope. The Analytics tab gathers plates and specimens. Suggestions are a decision aid; confirm by microscopy.</p></footer>
 </div>
 
@@ -12096,11 +12308,215 @@ function picked(R) {
   return ranked[0] ? item(ranked[0]) : null;
 }
 
+/* ---------- Explainers: one drawing and a short text for each answer in the key ---------- */
+// Drawings are made for the app (no licence needed) and use the theme's colours. Sources are ids in D.sources.
+const xf = (n) => +n.toFixed(1);
+const XV = (body, h = 90) => `<svg class="xd" viewBox="0 0 160 ${h}" aria-hidden="true">${body}</svg>`;
+const xchain = (x, y, n, r, dx, dy, cls = "s") => Array.from({ length: n }, (_, i) => `<circle cx="${xf(x + dx * i)}" cy="${xf(y + dy * i)}" r="${r}" class="${cls}"/>`).join("");
+const xline = (x1, y1, x2, y2, w, cls = "l") => `<line x1="${xf(x1)}" y1="${xf(y1)}" x2="${xf(x2)}" y2="${xf(y2)}" class="${cls}" stroke-width="${w}"/>`;
+const xt = (x, y, ...lines) => { const x0 = Math.min(x, 157 - Math.max(...lines.map((s) => s.length)) * 4.75); return lines.map((s, i) => `<text x="${xf(x0)}" y="${y + i * 10}" class="t">${s}</text>`).join(""); };
+// a Penicillium-like brush: each level is [branches, length, width, spread]; the last level ends in spore chains
+const xbrush = (x, y, lv, a0 = -Math.PI / 2) => {
+  const [n, L, w, sp] = lv[0], rest = lv.slice(1);
+  let o = "";
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (n === 1 ? 0 : (i / (n - 1) - 0.5) * sp), c = Math.cos(a), s = Math.sin(a), x2 = x + L * c, y2 = y + L * s;
+    o += xline(x, y, x2, y2, w) + (rest.length ? xbrush(x2, y2, rest, a) : xchain(x2 + 3.6 * c, y2 + 3.6 * s, 3, 2, 4.4 * c, 4.4 * s));
+  }
+  return o;
+};
+// an Aspergillus-like head: vesicle (ellipse rx, ry) on a stipe, phialides (and metulae if bi) over the upper part
+const xasp = (rx, ry, bi, n = 7, from = 1.08, to = 1.92, cx = 80, cy = 44) => {
+  let o = xline(cx, 90, cx, cy + ry - 2, 5) + `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" class="h"/>`;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * (from + (n === 1 ? 0.5 : i / (n - 1)) * (to - from)), c = Math.cos(a), s = Math.sin(a);
+    const bx = cx + rx * c, by = cy + ry * s;
+    if (bi) o += xline(bx, by, bx + 6 * c, by + 6 * s, 4.5) + xline(bx + 7 * c, by + 7 * s, bx + 13 * c, by + 13 * s, 2.4) + xchain(bx + 16 * c, by + 16 * s, 2, 2, 4.5 * c, 4.5 * s);
+    else o += xline(bx, by, bx + 9 * c, by + 9 * s, 3) + xchain(bx + 13 * c, by + 13 * s, 3, 2.2, 5 * c, 5 * s);
+  }
+  return o;
+};
+const xflask = (x, y, h = 30) => `<path d="M${x} ${y} C${x - 8} ${y - h * 0.27} ${x - 8} ${y - h * 0.67} ${x - 2} ${y - h * 0.93} L${x} ${y - h} L${x + 2} ${y - h * 0.93} C${x + 8} ${y - h * 0.67} ${x + 8} ${y - h * 0.27} ${x} ${y} Z" class="h"/>`;
+const xbase = (y = 82, cls = "l") => `<path d="M8 ${y} H152" class="${cls}" stroke-width="5"/>`;
+const xat = (x, y, body, rot = 0) => `<g transform="translate(${x} ${y})${rot ? ` rotate(${rot})` : ""}">${body}</g>`;
+const XSHAPE = {
+  globose: `<circle r="10" class="s2"/>`,
+  subglobose: `<ellipse rx="11" ry="9.5" class="s2"/>`,
+  ellipsoidal: `<ellipse rx="13" ry="8" class="s2"/>`,
+  cylindrical: `<rect x="-16" y="-6.5" width="32" height="13" rx="6.5" class="s2"/>`,
+  lemon: `<path d="M-16 0 Q-11 -10 0 -10 Q11 -10 16 0 Q11 10 0 10 Q-11 10 -16 0 Z" class="s2"/>`,
+  club: `<path d="M-9 14 Q-12 0 -6 -10 L-1.5 -24 h3 L6 -10 Q12 0 9 14 Q0 20 -9 14 Z" class="k"/>`,
+  canoe: `<path d="M-30 5 C-16 -11 16 -11 30 5 C16 -3 -16 -3 -30 5 Z" class="s2"/>`,
+};
+const XDRAW = {
+  "form:fil": XV(`<path d="M10 70 C40 66 60 60 90 46 S140 30 152 20" class="l" stroke-width="6"/><path d="M60 58 C64 44 70 34 72 18" class="l" stroke-width="5"/><path d="M100 42 C110 52 122 60 140 64" class="l" stroke-width="5"/><path d="M30 68 C34 78 42 82 54 84" class="l" stroke-width="4"/>`),
+  "form:yeast": XV(`${[[40, 45, 16, 12], [72, 40, 14, 11], [96, 56, 15, 12], [122, 38, 13, 10]].map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" class="h"/>`).join("")}<ellipse cx="56" cy="30" rx="6" ry="5" class="h"/><ellipse cx="134" cy="27" rx="5" ry="4" class="h"/><ellipse cx="108" cy="70" rx="6" ry="5" class="h"/>`),
+  "sept:sept": XV(`<rect x="8" y="34" width="144" height="20" rx="10" class="h"/>${[38, 66, 94, 122].map((x) => xline(x, 35, x, 53, 2.4)).join("")}`),
+  "sept:coeno": XV(`<path d="M14 50 h104 q26 0 26 -16" fill="none" class="l" stroke-width="24"/><path d="M14 50 h104 q26 0 26 -16" fill="none" class="hf" stroke-width="20" stroke-linecap="round"/>`),
+  "texture:velvety": XV(`<rect x="6" y="62" width="148" height="20" class="s2"/>${Array.from({ length: 36 }, (_, i) => xline(9 + i * 4, 62, 9 + i * 4, 48, 1.6)).join("")}`),
+  "texture:powdery": XV(`<rect x="6" y="62" width="148" height="20" class="s2"/>${Array.from({ length: 70 }, (_, i) => `<circle cx="${8 + ((i * 37) % 146)}" cy="${58 - ((i * 13) % 14)}" r="1.7" class="s"/>`).join("")}`),
+  "texture:floccose": XV(`<rect x="6" y="66" width="148" height="16" class="s2"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${10 + i * 16} 66 c-6 -16 10 -28 4 -44 c-2 -8 10 -10 12 -2" class="l" stroke-width="1.4"/>`).join("")}`),
+  "texture:granular": XV(`<rect x="6" y="62" width="148" height="20" class="s2"/>${Array.from({ length: 13 }, (_, i) => `<circle cx="${xf(12 + i * 11.4)}" cy="${55 - (i % 3) * 2}" r="${5 + (i % 2)}" class="s"/>`).join("")}`),
+  "texture:moist": XV(`<path d="M6 82 V64 C40 44 120 44 154 64 V82 Z" class="s2"/><path d="M40 56 C60 49 90 49 110 54" class="shine" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+  "sporeForm:phialides": XV(`${xbase(80)}${xflask(80, 78, 38)}${xchain(80, 33, 4, 4, 0, -7.5)}${xt(96, 64, "phialide")}${xt(92, 12, "youngest", "spore at base")}`),
+  "sporeForm:annellides": XV(`${xbase(80)}<path d="M74 78 V40 h12 V78 Z" class="h"/>${[42, 46, 50].map((y) => xline(74, y, 86, y, 1)).join("")}${[0, 1, 2, 3].map((i) => `<path d="M74 ${33 - i * 9} h12 v-6 a6 6 0 0 0 -12 0 Z" class="s2"/>`).join("")}${xt(92, 48, "ring scars")}${xt(92, 16, "flat-based", "spores")}`),
+  "sporeForm:pores": XV(`<path d="M10 80 H70 V48" class="kl" stroke-width="4"/>${xat(70, 44, `<path d="M0 0 C-12 -6 -14 -26 -8 -40 Q0 -52 8 -40 C14 -26 12 -6 0 0 Z" class="k"/>${[-12, -22, -32].map((y) => xline(-11, y, 11, y, 1.2, "kl")).join("")}${xline(0, -8, 0, -38, 1.2, "kl")}`)}<circle cx="70" cy="46" r="2" class="kd"/>${xt(88, 40, "dark spore", "through a pore")}`),
+  "sporeForm:chains-scars": XV(`${xbase(82, "kl")}<path d="M70 82 V60" class="kl" stroke-width="3"/>${[[70, 52], [62, 40], [78, 40], [56, 28], [68, 28], [84, 28], [90, 16], [50, 16]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="6" class="k"/><circle cx="${x}" cy="${y + 6}" r="1.6" class="kd"/>`).join("")}${xt(100, 50, "dark scar at", "every joint")}`),
+  "sporeForm:arthro": XV(`${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${8 + i * 25}" y="${36 + (i % 2) * 6}" width="21" height="14" rx="2" class="h"/>`).join("")}${xt(10, 76, "hypha breaks into segments")}`),
+  "sporeForm:single": XV(`<path d="M10 70 H150" class="l" stroke-width="5"/>${[34, 74, 114].map((x, i) => `<ellipse cx="${x}" cy="${i % 2 ? 56 : 54}" rx="${7 + i}" ry="6" class="s2"/>${xline(x, 68, x, 61, 1.4)}`).join("")}${xt(10, 86, "one spore at a time")}`),
+  "sporeForm:denticles": XV(`${xbase(82)}<path d="M80 82 V60 l-6 -6 l10 -8 l-10 -8 l10 -8 l-6 -6" class="l" stroke-width="3"/>${[[72, 52], [86, 44], [72, 36], [86, 28], [76, 20]].map(([x, y]) => xline(x, y, x + (x < 80 ? -6 : 6), y - 2, 1.4) + `<circle cx="${x + (x < 80 ? -10 : 10)}" cy="${y - 3}" r="3.2" class="s"/>`).join("")}${xt(100, 48, "zigzag axis", "tiny teeth")}`),
+  "sporeForm:aleurio": XV(`<path d="M10 60 H96" class="l" stroke-width="5"/><circle cx="110" cy="60" r="13" class="s2"/><circle cx="110" cy="60" r="9.5" fill="none" class="l" stroke-width="1.6"/>${xline(97, 54, 97, 66, 2)}${xt(64, 86, "thick-walled tip spore")}`),
+  "sporeForm:fruiting": XV(`<circle cx="80" cy="46" r="34" class="h"/>${[[66, 36], [90, 34], [74, 58], [96, 56]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="7" class="hole"/>${xchain(x - 4, y - 1, 3, 1.6, 4, 1)}`).join("")}${xt(118, 14, "closed", "body", "with asci")}`),
+  "phialShape:flask": XV(`${xbase(82)}${xflask(80, 80, 40)}${xchain(80, 35, 4, 3.6, 0, -7)}${xt(98, 66, "swollen base,", "short neck")}`),
+  "phialShape:long-neck": XV(`${xbase(82)}<path d="M75 80 V60 Q75 53 79 50 L81 50 Q85 53 85 60 V80 Z" class="h"/><path d="M80 51 C80 40 85 31 96 25" class="l" stroke-width="2.6" fill="none"/>${xchain(101, 22.5, 4, 3, 7, -2.6, "s2")}${xt(16, 40, "long neck,", "bent to one side")}`),
+  "phialShape:awl": XV(`${xbase(84)}<path d="M77 82 L80 26 L83 82 Z" class="h"/><circle cx="80" cy="17" r="11" class="slime"/>${[[76, 14], [84, 13], [78, 21], [85, 20], [80, 9]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.7" class="s"/>`).join("")}${xt(96, 52, "long and thin,", "tapering")}${xt(96, 18, "spores in", "a slimy head")}`),
+  "cpType:penicillate": XV(`${xline(80, 90, 80, 56, 4.5)}${xbrush(80, 56, [[2, 10, 4, 0.7], [3, 9, 3.2, 0.8], [3, 8, 2.2, 0.6]])}`),
+  "cpType:vesicle": XV(xasp(13, 13, false)),
+  "cpType:branched-chains": XV(`<path d="M60 90 V58" class="kl" stroke-width="3.5"/>${[[60, 50, 7], [52, 38, 6], [68, 38, 6], [46, 26, 5], [58, 26, 5], [74, 26, 5], [40, 14, 4], [52, 14, 4], [80, 14, 4], [70, 14, 4]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r - 1.5}" ry="${r}" class="k"/>`).join("")}${xt(96, 52, "spores bud into", "branching chains")}`),
+  "cpType:tree": XV(`${xline(80, 90, 80, 12, 4)}${[70, 52, 34].map((y, j) => [-1, 1].map((d) => { const L = 22 - j * 4, x2 = 80 + d * L, y2 = y - 6; return xline(80, y, x2, y2, 2.6) + [-0.7, 0, 0.7].map((a) => { const c = Math.cos(a - Math.PI / 2 + d * 0.5), s = Math.sin(a - Math.PI / 2 + d * 0.5); return xline(x2, y2, x2 + 7 * c, y2 + 7 * s, 2) + `<circle cx="${xf(x2 + 10 * c)}" cy="${xf(y2 + 10 * s)}" r="2.6" class="s"/>`; }).join(""); }).join("")).join("")}${[-0.6, 0, 0.6].map((a) => { const c = Math.cos(a - Math.PI / 2), s = Math.sin(a - Math.PI / 2); return xline(80, 12, 80 + 7 * c, 12 + 7 * s, 2) + `<circle cx="${xf(80 + 10 * c)}" cy="${xf(12 + 10 * s)}" r="2.6" class="s"/>`; }).join("")}`),
+  "cpType:clusters": XV(`<path d="M80 90 V40" class="kl" stroke-width="4"/>${[[62, 22], [80, 14], [98, 22]].map(([x, y]) => xline(80, 40, x, y + 6, 2.6, "kl") + `<circle cx="${x}" cy="${y}" r="5" class="h"/>` + Array.from({ length: 9 }, (_, i) => { const a = i * 0.7; return `<ellipse cx="${xf(x + 8 * Math.cos(a))}" cy="${xf(y + 8 * Math.sin(a))}" rx="3" ry="2.2" class="s2"/>`; }).join("")).join("")}${xt(100, 64, "swollen tips,", "grape-like", "clusters")}`),
+  "cpType:solitary": XV(`${xbase(82)}${[36, 80, 124].map((x, i) => `<path d="M${x - 3} 80 L${x} ${40 + i * 6} L${x + 3} 80 Z" class="h"/>${xchain(x, 35 + i * 6, 3, 2.6, 0, -5.6, "s2")}`).join("")}${xt(10, 20, "single flasks straight", "on the hyphae")}`),
+  "cpType:cushion": XV(`<rect x="6" y="74" width="148" height="12" class="s2"/><path d="M34 74 Q80 30 126 74 Z" class="h"/>${Array.from({ length: 13 }, (_, i) => { const x = 42 + i * 6.3, top = 74 - 34 * Math.sin(Math.PI * (x - 34) / 92); return xline(x, 72, x, top + 2, 1.2); }).join("")}${[[50, 46, -30], [64, 38, -12], [80, 35, 0], [96, 38, 12], [110, 46, 30]].map(([x, y, r]) => xat(x, y - 6, `<path d="M-9 2 C-5 -5 5 -5 9 2 C5 -1 -5 -1 -9 2 Z" class="s2"/>`, r)).join("")}${xt(10, 18, "a cushion of short stalks")}`),
+  "cpType:synnema": XV(`${[-6, -3.6, -1.2, 1.2, 3.6, 6].map((d, i) => `<path d="M${80 + d} 90 V44 C${80 + d} 34 ${80 + d * 4} 30 ${80 + d * 6} ${22 - (i % 2) * 3}" class="kl" stroke-width="1.8" fill="none"/>`).join("")}${[-6, -3.6, -1.2, 1.2, 3.6, 6].map((d, i) => xchain(80 + d * 6.3, 18 - (i % 2) * 3, 3, 2.2, d * 0.4, -4.4, "k")).join("")}${xt(100, 64, "hyphae bundled", "into a stalk")}`),
+  "cpType:simple": XV(`${xbase(84, "kl")}<path d="M80 84 V44" class="kl" stroke-width="3.6"/>${[74, 64, 54].map((y) => xline(77.6, y, 82.4, y, 1.2, "kd")).join("")}${xat(80, 26, XSHAPE.club)}${xt(98, 60, "one stalk,", "no branches")}`),
+  "cpType:none": XV(`<path d="M10 64 C40 60 70 50 100 52 S140 44 152 40" class="l" stroke-width="5" fill="none"/><path d="M60 54 C62 44 66 36 70 30" class="l" stroke-width="4" fill="none"/><path d="M110 50 C116 58 124 62 136 66" class="l" stroke-width="4" fill="none"/>${xt(10, 86, "only hyphae: no spore stalks")}`),
+  "branching:mono": XV(`${xline(80, 90, 80, 48, 4.5)}<circle cx="80" cy="47" r="3" class="h"/>${xbrush(80, 46, [[4, 9, 2.6, 1.0]])}${xt(102, 74, "phialides", "on the stipe")}`),
+  "branching:bi": XV(`${xline(80, 90, 80, 52, 4.5)}${xbrush(80, 52, [[3, 10, 3.6, 0.9], [3, 8, 2.2, 0.7]])}${xt(102, 74, "metulae,", "then phialides")}`),
+  "branching:ter": XV(`${xline(80, 90, 80, 58, 4.5)}${xbrush(80, 58, [[2, 10, 4, 0.7], [3, 8, 3.2, 0.8], [3, 7, 2.2, 0.6]])}${xt(102, 64, "branch,", "metulae,", "phialides")}`),
+  "branching:irregular": XV(`${xline(80, 90, 80, 46, 4.5)}${xline(80, 70, 64, 56, 3.2)}${xbrush(80, 46, [[2, 9, 3, 1.2], [2, 7, 2.2, 0.7]])}${xbrush(64, 56, [[2, 7, 2.2, 0.8]], -2.1)}${xt(104, 64, "branches at", "uneven", "heights")}`),
+  "seriation:uni": XV(`${xasp(13, 13, false)}${xt(104, 76, "phialides on", "the vesicle")}`),
+  "seriation:bi": XV(`${xasp(13, 13, true)}${xt(104, 76, "metulae, then", "phialides")}`),
+  "vesicleShape:globose": XV(`${xasp(14, 14, true, 9, 1.0, 2.0, 80, 46)}${xt(108, 80, "large and round")}`),
+  "vesicleShape:flask": XV(`${xasp(8, 14, false, 6, 1.2, 1.8, 80, 44)}${xt(100, 62, "narrow,", "widening", "upwards")}`),
+  "vesicleShape:small": XV(`${xasp(5, 5, false, 4, 1.15, 1.85, 80, 50)}${xt(100, 80, "small, barely", "swollen")}`),
+  "stipeWall:smooth": XV(`<rect x="70" y="20" width="20" height="72" class="h"/><path d="M60 22 Q80 2 100 22" class="h"/>${xt(98, 60, "even outline")}`),
+  "stipeWall:rough": XV(`<rect x="70" y="20" width="20" height="72" class="h"/><path d="M60 22 Q80 2 100 22" class="h"/>${Array.from({ length: 13 }, (_, i) => `<circle cx="70" cy="${26 + i * 5}" r="1.4" class="s"/><circle cx="90" cy="${28 + i * 5}" r="1.4" class="s"/>`).join("")}${xt(98, 60, "tiny warts on", "the outline")}`),
+  "cShape:globose": XV([[46, 46], [80, 40], [114, 50]].map(([x, y]) => xat(x, y, XSHAPE.globose)).join("") + xt(10, 84, "round")),
+  "cShape:subglobose": XV([[46, 46], [80, 40], [114, 50]].map(([x, y]) => xat(x, y, XSHAPE.subglobose)).join("") + xt(10, 84, "almost round")),
+  "cShape:ellipsoidal": XV([[44, 46, 0], [80, 38, 20], [116, 50, -10]].map(([x, y, r]) => xat(x, y, XSHAPE.ellipsoidal, r)).join("") + xt(10, 84, "oval")),
+  "cShape:cylindrical": XV([[44, 46, 0], [82, 38, 20], [120, 50, -10]].map(([x, y, r]) => xat(x, y, XSHAPE.cylindrical, r)).join("") + xt(10, 84, "straight sides, round ends")),
+  "cShape:lemon": XV([[44, 46, 0], [82, 38, 20], [120, 50, -10]].map(([x, y, r]) => xat(x, y, XSHAPE.lemon, r)).join("") + xt(10, 84, "pointed at both ends")),
+  "cShape:club": XV([[50, 50, 0], [86, 46, 12], [120, 52, -8]].map(([x, y, r]) => xat(x, y, XSHAPE.club, r)).join("") + xt(10, 86, "broad base, narrow beak")),
+  "cShape:canoe": XV([[50, 34, 0], [100, 58, 10]].map(([x, y, r]) => xat(x, y, XSHAPE.canoe, r)).join("") + xt(10, 86, "long and curved")),
+  "cWall:smooth": XV(`<circle cx="80" cy="44" r="24" class="s2"/>${xt(112, 80, "clean outline")}`),
+  "cWall:finely-rough": XV(`<circle cx="80" cy="44" r="24" class="s2"/>${Array.from({ length: 40 }, (_, i) => { const a = i * 2.4, r = 4 + (i * 7) % 19; return `<circle cx="${xf(80 + r * Math.cos(a))}" cy="${xf(44 + r * Math.sin(a))}" r="0.9" class="s"/>`; }).join("")}${Array.from({ length: 28 }, (_, i) => { const a = i * Math.PI / 14; return `<circle cx="${xf(80 + 24 * Math.cos(a))}" cy="${xf(44 + 24 * Math.sin(a))}" r="0.9" class="s"/>`; }).join("")}${xt(112, 80, "fine grain")}`),
+  "cWall:spiny": XV(`<circle cx="80" cy="44" r="22" class="s2"/>${Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12, c = Math.cos(a), s = Math.sin(a); return xline(80 + 22 * c, 44 + 22 * s, 80 + 28 * c, 44 + 28 * s, 1.6); }).join("")}${xt(112, 80, "small spines")}`),
+  "cWall:warted": XV(`<circle cx="80" cy="44" r="22" class="s2"/>${Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8; return `<circle cx="${xf(80 + 22 * Math.cos(a))}" cy="${xf(44 + 22 * Math.sin(a))}" r="2.6" class="s"/>`; }).join("")}${[[72, 38], [88, 36], [80, 50], [70, 52], [90, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" class="s"/>`).join("")}${xt(112, 72, "warts and", "ridges")}`),
+  "cSepta:none": XV(`<ellipse cx="80" cy="44" rx="34" ry="14" class="s2"/>${xt(10, 84, "one cell, no cross walls")}`),
+  "cSepta:transverse": XV(`<ellipse cx="80" cy="44" rx="40" ry="13" class="k"/>${[60, 80, 100].map((x) => xline(x, 33, x, 55, 1.6, "kl")).join("")}${xt(10, 84, "cross walls only")}`),
+  "cSepta:muriform": XV(`${xat(80, 46, `<path d="M-18 28 Q-24 0 -12 -20 L-3 -40 h6 L12 -20 Q24 0 18 28 Q0 38 -18 28 Z" class="k"/>${[-16, -4, 8, 20].map((y) => xline(-20, y, 20, y, 1.4, "kl")).join("")}${xline(-2, -16, -2, -4, 1.2, "kl")}${xline(6, -4, 6, 8, 1.2, "kl")}${xline(-6, 8, -6, 20, 1.2, "kl")}`)}${xt(108, 62, "cross and", "lengthwise", "walls")}`),
+  "cArr:dry-chains": XV(`${xbase(84)}${xflask(80, 82, 24)}${xchain(80, 52, 6, 3.4, 0, -7.4)}${xt(98, 40, "spores stay", "in long chains")}`),
+  "cArr:slimy-heads": XV(`${xbase(84)}<path d="M77 82 L80 36 L83 82 Z" class="h"/><circle cx="80" cy="26" r="13" class="slime"/>${[[74, 22], [84, 20], [78, 30], [87, 28], [80, 16], [72, 30]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.8" ry="1.8" class="s"/>`).join("")}${xt(100, 30, "a wet ball", "of spores")}`),
+  "cArr:single": XV(`<path d="M10 70 H150" class="l" stroke-width="5"/>${[34, 80, 126].map((x, i) => xline(x, 68, x, 52 - i * 2, 2) + `<ellipse cx="${x}" cy="${44 - i * 2}" rx="6" ry="8" class="s2"/>`).join("")}${xt(10, 88, "one spore per tip")}`),
+  "fbType:none": XV(`<path d="M10 70 C50 66 90 60 150 56" class="l" stroke-width="5" fill="none"/>${xline(60, 64, 60, 40, 3.4)}${xbrush(60, 40, [[3, 8, 2.4, 0.8]])}${xline(118, 58, 118, 40, 3.4)}${xbrush(118, 40, [[3, 8, 2.4, 0.8]])}${xt(10, 88, "spores only on stalks")}`),
+  "fbType:cleisto": XV(`<circle cx="80" cy="44" r="30" class="h"/>${[[68, 34], [92, 32], [74, 56], [94, 54], [80, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" class="hole"/>${xchain(x - 3, y, 3, 1.5, 3, 0)}`).join("")}${xt(116, 20, "closed,", "no opening")}`),
+  "fbType:naked-asci": XV(`<path d="M10 74 C50 70 100 76 150 70" class="l" stroke-width="3" fill="none"/>${[[50, 50], [70, 40], [92, 50], [78, 60], [112, 42]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="10" class="hole"/>${xchain(x - 2, y - 5, 4, 1.4, 1.4, 3.2)}${xchain(x + 2, y - 5, 4, 1.4, -1.4, 3.2)}`).join("")}${xt(10, 20, "asci in loose groups,", "no wall around them")}`),
+  "fbType:perithecium": XV(`<path d="M80 82 C56 82 52 56 66 44 L74 30 L86 30 L94 44 C108 56 104 82 80 82 Z" class="k"/><ellipse cx="80" cy="29" rx="5" ry="2.4" class="hole"/>${[-1, 1].map((d) => [0, 1, 2].map((i) => `<path d="M${80 + d * (6 + i * 3)} ${32 + i * 8} c${d * 10} -8 ${d * 2} -16 ${d * 12} -24 c${d * 6} -5 ${d * 2} -10 ${d * 8} -12" class="kl" stroke-width="1.3" fill="none"/>`).join("")).join("")}${xt(112, 74, "dark flask", "with hairs")}`),
+  "fbType:pycnidium": XV(`<rect x="6" y="80" width="148" height="8" class="s2"/><path d="M80 82 C56 82 54 60 64 50 Q72 42 76 36 L84 36 Q88 42 96 50 C106 60 104 82 80 82 Z" class="k"/><path d="M76 36 C66 20 92 16 88 30 Z" class="slime"/>${[[78, 28], [84, 24], [74, 24], [82, 32]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2" ry="1.3" class="s"/>`).join("")}${xt(8, 40, "spores ooze", "out of the", "opening")}`),
+  "extras:hulle": XV(`${[[54, 40, 13], [82, 34, 11], [74, 60, 12], [104, 54, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" class="s2"/><circle cx="${x}" cy="${y}" r="${r * 0.32}" class="hole"/>`).join("")}${xt(10, 86, "very thick walls, tiny inside")}`),
+  "extras:sclerotia": XV(`<rect x="6" y="64" width="148" height="22" class="s2"/>${[[36, 58, 8], [64, 56, 10], [96, 58, 8], [122, 57, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" class="k"/>`).join("")}${xt(10, 20, "hard, compact balls of hyphae")}`),
+  "extras:chlamydo": XV(`<rect x="6" y="40" width="70" height="12" rx="6" class="h"/><circle cx="86" cy="46" r="11" class="s2"/><circle cx="86" cy="46" r="8" fill="none" class="l" stroke-width="1.6"/><rect x="96" y="40" width="40" height="12" rx="6" class="h"/><circle cx="144" cy="46" r="9" class="s2"/><circle cx="144" cy="46" r="6.4" fill="none" class="l" stroke-width="1.4"/>${xt(10, 72, "swollen thick-walled cells", "in or at the end of hyphae")}`),
+  "extras:clamps": XV(`<rect x="8" y="42" width="144" height="16" rx="8" class="h"/>${xline(80, 43, 80, 57, 2.2)}<path d="M70 43 C70 30 90 30 90 43" class="l" stroke-width="3" fill="none"/>${xline(40, 43, 40, 57, 2.2)}${xline(120, 43, 120, 57, 2.2)}${xt(10, 84, "a small hook bridging each septum")}`),
+};
+// definition, what to look for, source ids
+const XTEXT = {
+  "form:fil": ["Grows as branching threads (hyphae) that build a fuzzy, velvety or cottony colony.", "a network of threads under the microscope", ["books"]],
+  "form:yeast": ["Grows mainly as single round or oval cells that multiply by budding. Colonies are smooth, moist or pasty.", "single cells with small buds; few or no threads", ["books"]],
+  "sept:sept": ["Cross walls (septa) divide the hypha into cells at regular intervals. Most indoor moulds are like this.", "thin lines straight across the thread", ["books"]],
+  "sept:coeno": ["Wide, ribbon-like hyphae with few or no cross walls, typical of Mucor, Rhizopus and their relatives.", "broad, uneven threads; septa only here and there", ["books", "walther2013"]],
+  "texture:velvety": ["A short, dense, even surface, like velvet.", "an even nap with no loose threads", ["books"]],
+  "texture:powdery": ["The surface is covered in masses of dry spores and looks dusty.", "colour that comes off on a needle", ["books"]],
+  "texture:floccose": ["Long, loose aerial hyphae that look like cotton wool.", "threads standing up from the agar", ["books"]],
+  "texture:granular": ["A grainy surface made by clusters of conidiophores or spore masses.", "small bumps when you tilt the plate", ["books"]],
+  "texture:moist": ["A wet, glistening surface, often in yeasts and in moulds with slimy spore heads.", "a shine under the lamp, no dry fuzz", ["books"]],
+  "sporeForm:phialides": ["Flask-shaped cells push out spores one after another from an open tip, so the youngest spore sits at the base of the chain.", "a flask shape with a narrow neck", ["samson2014", "visagie2014"]],
+  "sporeForm:annellides": ["The tip grows a little longer with every spore, leaving ring-shaped scars. The spores often have a flat base.", "faint rings near the tip and flat-based spores", ["books", "sandoval2016"]],
+  "sporeForm:pores": ["Dark spores form through a small pore in the wall of the cell below. They are often large, with cross and lengthwise walls.", "a dark spore with a small hole where it was attached", ["books", "woudenberg2013"]],
+  "sporeForm:chains-scars": ["Spores bud from each other into branched chains. Each joint leaves a dark, thickened scar.", "dark dots where spores joined", ["bensch2012"]],
+  "sporeForm:arthro": ["The hypha itself breaks up into short barrel- or box-shaped pieces.", "a thread that falls apart into segments", ["books", "zalar2005"]],
+  "sporeForm:single": ["Single spores form directly on the hypha or on very short stalks, one at a time.", "spores sitting alone along the thread", ["books"]],
+  "sporeForm:denticles": ["Spores sit on tiny pegs (denticles), sometimes along a stalk that bends in a zigzag as it grows on after each spore.", "a bent axis with small teeth", ["books"]],
+  "sporeForm:aleurio": ["Single thick-walled spores at the hyphal tips, set free when the cell below breaks.", "a thick double outline at the end of a thread", ["books"]],
+  "sporeForm:fruiting": ["The spores form inside a closed or open body: an ascoma with asci, or a pycnidium.", "a round body; crush it to see what is inside", ["books"]],
+  "phialShape:flask": ["The usual phialide: a swollen base that narrows into a short neck. Typical of Penicillium and Aspergillus.", "a short bottle with the spore chain on its neck", ["visagie2014", "samson2014"]],
+  "phialShape:long-neck": ["A cylindrical or slightly swollen base that tapers into a long neck, often bent away from the axis. Typical of Paecilomyces.", "necks that lean outwards like a bent straw", ["samson2009"]],
+  "phialShape:awl": ["Long, thin phialides that taper evenly from base to tip (awl-shaped), usually standing alone on the hyphae. Spores often gather in slimy heads. Typical of Acremonium-like fungi.", "very slender, needle-like cells with a small ball of spores", ["summerbell2011"]],
+  "cpType:penicillate": ["The stalk ends in a brush of branches, metulae and phialides, each phialide with a chain of spores. Typical of Penicillium.", "a brush or broom at the tip of the stalk", ["visagie2014"]],
+  "cpType:vesicle": ["The stalk (stipe) ends in a swollen head (vesicle) covered with phialides. Typical of Aspergillus.", "a round or club-shaped head with spore chains all around", ["samson2014"]],
+  "cpType:branched-chains": ["Dark spores bud from each other into chains that branch like a small tree, on a simple stalk. Typical of Cladosporium.", "olive-brown chains that fork, with dark scars", ["bensch2012"]],
+  "cpType:tree": ["A main axis with side branches, often in pairs, ending in phialides in whorls and small balls of green spores. Typical of Trichoderma.", "a pyramid- or tree-like stalk with clusters of short phialides", ["cai2021"]],
+  "cpType:clusters": ["A tall, dark stalk branches at the top. The branch tips swell and carry many pale spores at once, like a bunch of grapes. Typical of Botrytis.", "grape-like clusters on swollen tips", ["books"]],
+  "cpType:solitary": ["No real conidiophore: single phialides stand straight on the hyphae, one by one.", "flask or awl cells scattered along the threads", ["summerbell2011", "samson2009"]],
+  "cpType:cushion": ["Short conidiophores packed into a cushion (sporodochium) on the colony or substrate, often with a slimy spore mass on top. Seen in Epicoccum and Fusarium.", "small, dense pustules on the colony", ["crous2021", "chen2015"]],
+  "cpType:synnema": ["Many conidiophores stick together into a stalk (synnema) that spreads into spore-bearing cells at the top. Seen in Cephalotrichum.", "bristle-like stalks standing up from the colony", ["sandoval2016b"]],
+  "cpType:simple": ["A single stalk without branches, spores at or near the tip. Seen in Alternaria and many dark moulds.", "plain, often dark stalks with a spore or short chain at the top", ["woudenberg2013"]],
+  "cpType:none": ["No spore-bearing stalks: the spores form inside fruiting bodies, on the hyphae directly, or the fungus grows as a yeast.", "look for fruiting bodies or spores on the hyphae instead", ["books", "wang2016"]],
+  "branching:mono": ["Monoverticillate: the phialides sit directly at the tip of the stipe, with no metulae in between.", "one layer of flasks at the top of the stalk", ["visagie2014"]],
+  "branching:bi": ["Biverticillate: one layer of metulae between the stipe and the phialides.", "two layers: metulae, then phialides", ["visagie2014"]],
+  "branching:ter": ["Terverticillate: a branch (ramus) carries the metulae, which carry the phialides, so the brush has three levels.", "three levels of branching under the spore chains", ["visagie2014"]],
+  "branching:irregular": ["Branches arise at different heights and spread apart (divaricate), so the brush looks untidy.", "uneven branches that splay outwards", ["visagie2014"]],
+  "seriation:uni": ["Uniseriate: the phialides sit directly on the vesicle.", "one layer of cells between vesicle and spores", ["samson2014"]],
+  "seriation:bi": ["Biseriate: a layer of metulae sits between the vesicle and the phialides.", "two layers of cells between vesicle and spores", ["samson2014"]],
+  "vesicleShape:globose": ["A large, round vesicle with phialides all around, as in A. niger and A. flavus.", "a big ball at the top of the stipe", ["samson2014"]],
+  "vesicleShape:flask": ["The stipe widens gradually into a flask- or club-shaped vesicle, often with phialides only on the upper part, as in A. fumigatus and A. clavatus.", "a head that is taller than wide", ["samson2014"]],
+  "vesicleShape:small": ["A small vesicle, often hardly wider than the stipe and variable in shape, as in A. versicolor and its relatives.", "small heads that can look like a Penicillium brush", ["samson2014"]],
+  "stipeWall:smooth": ["The wall of the stipe is even and smooth along its whole length.", "a clean outline at high magnification", ["samson2014", "visagie2014"]],
+  "stipeWall:rough": ["The wall of the stipe is rough with fine warts or bumps.", "a grainy outline at 400× or more", ["samson2014", "visagie2014"]],
+  "cShape:globose": ["Round in outline.", "the same width in every direction", ["books"]],
+  "cShape:subglobose": ["Almost round, slightly longer than wide.", "nearly round spores; measure a few to be sure", ["books"]],
+  "cShape:ellipsoidal": ["Oval, clearly longer than wide, with rounded ends.", "an egg or rugby-ball outline", ["books"]],
+  "cShape:cylindrical": ["Longer than wide with parallel sides and rounded ends.", "straight sides, like a short rod", ["books"]],
+  "cShape:lemon": ["Pointed or slightly nippled at both ends, like a lemon. Seen in Chaetomium ascospores and some Cladosporium conidia.", "small points at each end", ["wang2016", "bensch2012"]],
+  "cShape:club": ["Broad at the base and narrowing into a beak at the top (obclavate). Typical of Alternaria.", "a club or skittle shape, often dark and divided", ["woudenberg2013"]],
+  "cShape:canoe": ["Long and curved like a canoe or banana, usually with several cross walls. Seen in Fusarium macroconidia and in Curvularia.", "a curved spore with cross walls", ["crous2021", "madrid2014"]],
+  "cWall:smooth": ["The spore wall is smooth, even at high magnification.", "a clean, sharp outline", ["visagie2014", "samson2014"]],
+  "cWall:finely-rough": ["The wall has very fine roughening that you see only at high magnification or with oil immersion.", "a slightly grainy outline at 1000×", ["visagie2014", "samson2014"]],
+  "cWall:spiny": ["The wall has small spines (echinulate).", "tiny points sticking out of the outline", ["samson2014"]],
+  "cWall:warted": ["The wall has warts or ridges, coarser than finely rough.", "a bumpy outline and dark dots on the surface", ["samson2014", "woudenberg2013"]],
+  "cSepta:none": ["The spore is one single cell with no cross walls.", "no lines across the spore", ["books"]],
+  "cSepta:transverse": ["The spore is divided by cross walls only, one or more.", "lines straight across the spore", ["bensch2012", "madrid2014"]],
+  "cSepta:muriform": ["The spore has both cross walls and lengthwise walls, like a brick wall (muriform). Typical of Alternaria and Stemphylium.", "a brick-wall pattern inside a dark spore", ["woudenberg2013", "woudenberg2017"]],
+  "cArr:dry-chains": ["The spores stay joined in long, dry chains that break up easily in the air.", "chains of spores in a slide mount", ["visagie2014", "samson2014"]],
+  "cArr:slimy-heads": ["The spores gather in a wet, slimy ball at the tip of the phialide or in a slimy mass.", "small round heads that fall apart in water", ["summerbell2011", "lombard2016"]],
+  "cArr:single": ["Each spore forms on its own and does not stay in a chain or a head.", "single spores, not chains or balls", ["books"]],
+  "fbType:none": ["No fruiting bodies in the colony: spores form only on hyphae or stalks.", "no round or flask-shaped bodies on or in the agar", ["books"]],
+  "fbType:cleisto": ["A closed, round ascoma (cleistothecium) with asci inside and no opening. Often yellow in Aspergillus sect. Aspergillus (formerly Eurotium).", "small round bodies; crush one to see the asci", ["hubka2013", "samson2014"]],
+  "fbType:naked-asci": ["Asci form in loose groups on the hyphae, without a wall around them. Seen in Byssochlamys, the sexual state of some Paecilomyces.", "clusters of round asci with no surrounding body", ["samson2009"]],
+  "fbType:perithecium": ["A dark, flask-shaped ascoma with an opening at the top, covered in long hairs. Typical of Chaetomium.", "hairy dark bodies on paper or plates; lemon-shaped spores", ["wang2016"]],
+  "fbType:pycnidium": ["A dark, round or flask-shaped body with an opening, where conidia form inside and ooze out in slime. Seen in Phoma and its relatives.", "dark bodies that release a slimy spore mass", ["chen2015"]],
+  "extras:hulle": ["Hülle cells are large cells with very thick walls, often around fruiting bodies, as in A. versicolor and A. sydowii.", "round cells whose inside is just a small dot", ["samson2014"]],
+  "extras:sclerotia": ["Sclerotia are hard, compact balls of hyphae that help the fungus survive, as in A. flavus and A. niger.", "firm, often dark balls that do not crush into spores", ["samson2014"]],
+  "extras:chlamydo": ["Chlamydospores are swollen, thick-walled resting cells inside or at the end of hyphae.", "single or chained round cells with a thick wall in the hyphae", ["crous2021", "samson2009"]],
+  "extras:clamps": ["A clamp connection is a small hook over each septum, typical of basidiomycetes (mushrooms and wood-decay fungi). No entry in the key has them, so if you see them, the fungus is outside this key.", "a little bump bridging a septum", ["books"]],
+};
+// the questions that have explainers, grouped like the key's tabs
+const XGROUPS = [
+  ["start", "Start: sort it", ["form", "sept"]],
+  ["colony", TABNAME.colony, ["texture"]],
+  ["sporeform", TABNAME.sporeform, ["sporeForm", "phialShape"]],
+  ["conidiophore", TABNAME.conidiophore, ["cpType", "branching", "seriation", "vesicleShape", "stipeWall"]],
+  ["conidia", TABNAME.conidia, ["cShape", "cWall", "cSepta", "cArr"]],
+  ["fruiting", TABNAME.fruiting, ["fbType", "extras"]],
+];
+const XQ = new Set(XGROUPS.flatMap((g) => g[2]));
+const XN = Object.values(XTEXT).length;
+const xUse = (fid, v) => D.taxa.filter((t) => arr(t.f && t.f[fid]).includes(v));
+const xFirst = (s) => s.split(". ")[0].replace(/\.$/, "") + ".";
+
 /* ---------- inputs, built once ---------- */
+// "Show pictures": each question with explainers can open a grid of drawings; clicking one answers the question
+const picsOpen = new Set();
+const xPickBtn = (fid) => XQ.has(fid) ? `<button type="button" class="kpick" data-pics="${fid}" aria-expanded="false" aria-controls="mbpics-${fid}">Show pictures</button>` : "";
+const xPics = (fid) => XQ.has(fid) ? `<div class="kpics" id="mbpics-${fid}" hidden>${FEAT[fid].opts.map((o) => { const k = `${fid}:${o[0]}`; return XTEXT[k] ? `<button type="button" class="pcard" data-pf="${fid}" data-v="${o[0]}" aria-pressed="false"><span class="pic">${XDRAW[k]}</span><b>${esc(o[1])}</b><small>${esc(xFirst(XTEXT[k][0]))}</small><span class="why" data-why="${k}">What's this?</span></button>` : ""; }).join("")}</div>` : "";
+function setPics(fid, on) {
+  if (on) picsOpen.add(fid); else picsOpen.delete(fid);
+  const g = $("mbpics-" + fid); if (g) g.hidden = !on;
+  root.querySelectorAll(`[data-pics="${fid}"]`).forEach((b) => { b.setAttribute("aria-expanded", String(on)); b.textContent = on ? "Hide pictures" : "Show pictures"; });
+}
 function fieldHTML(f) {
-  if (f.kind === "select") return `<div class="fld"><label class="f" for="mbf-${f.id}">${esc(f.label)}</label>
-      <select id="mbf-${f.id}" data-f="${f.id}"><option value="">Not looked for</option>${f.opts.map((o) => `<option value="${o[0]}">${esc(o[1])}</option>`).join("")}</select></div>`;
-  if (f.kind === "chips") return `<div class="fld"><span class="flabel">${esc(f.label)}</span><div class="kchips" data-f="${f.id}">${f.opts.map((o) => `<button type="button" class="kchip" aria-pressed="false" data-v="${o[0]}">${esc(o[1])}</button>`).join("")}</div></div>`;
+  if (f.kind === "select") return `<div class="fld" id="mbfld-${f.id}"><div class="fhead"><label class="f" for="mbf-${f.id}">${esc(f.label)}</label>${xPickBtn(f.id)}</div>
+      <select id="mbf-${f.id}" data-f="${f.id}"><option value="">Not looked for</option>${f.opts.map((o) => `<option value="${o[0]}">${esc(o[1])}</option>`).join("")}</select>${xPics(f.id)}</div>`;
+  if (f.kind === "chips") return `<div class="fld" id="mbfld-${f.id}"><div class="fhead"><span class="flabel">${esc(f.label)}</span>${xPickBtn(f.id)}</div><div class="kchips" data-f="${f.id}">${f.opts.map((o) => `<button type="button" class="kchip" aria-pressed="false" data-v="${o[0]}">${esc(o[1])}</button>`).join("")}</div>${xPics(f.id)}</div>`;
   if (f.kind === "range") return `<div class="fld"><span class="flabel">${esc(f.label)}</span><div class="krow">
       <input type="number" data-f="${f.id}" data-i="0" step="0.1" min="0" placeholder="from" aria-label="${esc(f.label)} from">
       <input type="number" data-f="${f.id}" data-i="1" step="0.1" min="0" placeholder="to" aria-label="${esc(f.label)} to"></div></div>`;
@@ -12110,18 +12526,20 @@ const GENERA = [...new Set(D.taxa.map((t) => t.genus))].sort();
 const genusShown = (g) => { const t = D.taxa.find((x) => x.genus === g && x.rank === "genus" && x.label); return t ? taxonPlain(t) : g; };
 function buildInputs() {
   $("mbSortQs").innerHTML = D.features.filter((f) => f.tab === "start").map((f) =>
-    `<div class="q"><span id="mbq-${f.id}">${esc(f.label)}<span class="auto" data-auto="${f.id}" hidden>from the plate photo</span></span><div class="kseg" role="group" aria-labelledby="mbq-${f.id}" data-f="${f.id}">${f.opts.map((o) => `<button type="button" aria-pressed="false" data-v="${o[0]}">${esc(o[1])}</button>`).join("")}</div></div>`).join("") +
+    `<div class="q" id="mbfld-${f.id}"><div class="qh"><span id="mbq-${f.id}">${esc(f.label)}<span class="auto" data-auto="${f.id}" hidden>from the plate photo</span></span><button type="button" class="gq" data-guide="start" aria-label="Open the guide lesson on the four start questions">?</button>${xPickBtn(f.id)}</div><div class="kseg" role="group" aria-labelledby="mbq-${f.id}" data-f="${f.id}">${f.opts.map((o) => `<button type="button" aria-pressed="false" data-v="${o[0]}">${esc(o[1])}</button>`).join("")}</div>${xPics(f.id)}</div>`).join("") +
     `<div class="fld"><label class="f" for="mbGenus">Genus <span class="auto" data-auto="genus" hidden>from the plate photo</span></label><select id="mbGenus"><option value="">Any genus</option>${GENERA.map((g) => `<option value="${esc(g)}">${esc(genusShown(g))}</option>`).join("")}</select></div>`;
   $("mbPanels").innerHTML = D.tabs.map(([id]) => {
     const fs = D.features.filter((f) => f.tab === id);
     const note = id === "conidia" ? `<p class="tabnote">For Alternaria, Fusarium and Chaetomium, give the size of the large spores (macroconidia or ascospores).</p>` : "";
-    return `<div class="kpanel" role="tabpanel" id="mbp-${id}" aria-labelledby="mbt-${id}" data-tab="${id}" hidden>${fs.map(fieldHTML).join("")}${note}</div>`;
+    const gl = GUIDE_FOR[id] ? `<p class="tabnote gline">New to this? <button type="button" class="linkish" data-guide="${id}">Guide: ${esc(GUIDE[GUIDE_FOR[id][0]].lessons[GUIDE_FOR[id][1]].t)}</button></p>` : "";
+    return `<div class="kpanel" role="tabpanel" id="mbp-${id}" aria-labelledby="mbt-${id}" data-tab="${id}" hidden>${fs.map(fieldHTML).join("")}${note}${gl}</div>`;
   }).join("");
 }
 function syncInputs() {
   root.querySelectorAll(".kseg[data-f]").forEach((seg) => seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(state[seg.dataset.f] === b.dataset.v))));
   root.querySelectorAll("#mbPanels select").forEach((s) => { s.value = state[s.dataset.f] || ""; s.classList.toggle("set", !!s.value); });
   root.querySelectorAll("#mbPanels .kchips").forEach((c) => c.querySelectorAll(".kchip").forEach((b) => b.setAttribute("aria-pressed", String(arr(state[c.dataset.f]).includes(b.dataset.v)))));
+  root.querySelectorAll(".pcard[data-pf]").forEach((b) => b.setAttribute("aria-pressed", String(arr(state[b.dataset.pf]).includes(b.dataset.v))));
   root.querySelectorAll("#mbPanels input[type=number]").forEach((i) => { if (i === document.activeElement) return; const a = state[i.dataset.f]; const v = a ? a[+i.dataset.i] : null; i.value = v == null ? "" : v; i.classList.toggle("set", v != null); });
   const g = $("mbGenus"); g.value = genus; g.classList.toggle("set", !!genus);
   root.querySelectorAll("[data-auto]").forEach((t) => { t.hidden = !auto[t.dataset.auto]; });
@@ -12249,7 +12667,7 @@ function detailHTML(t, R, pk) {
   if (t.health) parts.push(`<p style="margin:0"><span class="sev ${t.sev}">${SEV[t.sev] || ""}</span>${esc(t.health)}</p>`);
   if (t.ecology) parts.push(`<p style="margin:0"><span class="dk">Where it's found</span><br>${esc(t.ecology)}</p>`);
   if (t.vern) parts.push(`<div><span class="dk">Vernacular names (GBIF)</span>${vernHTML(t)}</div>`);
-  parts.push(`<p class="srcs">Sources: ${t.sources.map((k) => { const s = D.sources[k]; return s.doi ? `<a href="https://doi.org/${s.doi}" target="_blank" rel="noopener">${esc(s.cite.split(",")[0])}</a>` : esc(s.cite); }).join("; ")}</p>`);
+  parts.push(`<p class="srcs">Sources: ${t.sources.map((k) => { const s = D.sources[k]; return `<a href="#sources-${esc(k)}">${esc(s.doi ? s.cite.split(",")[0] : s.cite)}</a>`; }).join("; ")}</p>`);
   return parts.join("");
 }
 
@@ -12420,8 +12838,17 @@ function toast(html) {
 root.addEventListener("click", (e) => {
   const gal = e.target.closest(".gal");
   if (gal) { galClick(e, gal); return; }
+  const why = e.target.closest("[data-why]");
+  if (why && root.contains(why) && !why.closest("#mbGuide")) { openExpl(why.dataset.why); return; }
   const t = e.target.closest("button"); if (!t || !root.contains(t)) return;
   if (t.dataset.tabgo) { showTab(t.dataset.tabgo); return; }
+  if (t.dataset.pics) { setPics(t.dataset.pics, !picsOpen.has(t.dataset.pics)); return; }
+  if (t.dataset.pf) {
+    const id = t.dataset.pf, v = t.dataset.v;
+    if (FEAT[id].kind === "chips") { const s = new Set(arr(state[id])); s.has(v) ? s.delete(v) : s.add(v); state[id] = [...s]; if (!state[id].length) delete state[id]; }
+    else { state[id] = state[id] === v ? "" : v; if (!state[id]) delete state[id]; }
+    changed(id); return;
+  }
   if (t.hasAttribute("data-col")) { keepCtx(); const n = +t.dataset.col; if (n) loadColony(n); else loadSpecimen(); render(); return; }
   if (t.dataset.spkind) { spec.kind = t.dataset.spkind; render(); return; }
   if (t.dataset.name) { nameIt(); return; }
@@ -12558,10 +12985,12 @@ function airHTML(n, sample) {
   return `<div class="airload"><div class="alh"><span class="alv"><b>${fmtM3(v)}</b> CFU/m³</span>${bandChip(n)}${out ? `<span class="altag">outdoor plate</span>` : ""}
     <span class="alci">${n} colonies in ${bench.vol} L · 95 % range ${fmtM3(lo)}–${fmtM3(hi)}${io != null ? ` · <b>${io.toFixed(1)}×</b> outdoors (${esc(ref.sample)})` : ""}</span></div>
     <div class="bscale">${bandsHTML(true)}${bmark(n, ref ? ref.n : null)}${bticks()}</div>
-    <p class="alnote">${esc(bench.texts[bandOf(v)])} Not a health limit: none exists for airborne mould. One ${bench.vol} L sample; read it with the outdoor plate. <button type="button" class="linkish" data-tabgo="report">Benchmarks and sources in Analytics</button></p></div>`;
+    <p class="alnote">${esc(bench.texts[bandOf(v)])} Not a health limit: none exists for airborne mould. One ${bench.vol} L sample; read it with the outdoor plate. <button type="button" class="linkish" data-tabgo="report">Benchmarks in Analytics, Settings</button></p></div>`;
 }
 
-let pTabs = [], pTab = "", ovOpen = false, advOpen = false, benchOpen = false, scale = "cfu", tblOpen = false, seed = 7;
+const GEAR = `<svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+let pTabs = [], pTab = "", pane = "air", scale = "cfu", tblOpen = false, seed = 7;
+try { pane = localStorage.getItem("mouldbuster-pane") || "air"; } catch (e) {}
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function renderReport() {
   const r = P() ? P().report() : { plates: [], table: null, bySample: [] };
@@ -12587,20 +13016,19 @@ function renderReport() {
   const allN = S.map((d) => ({ sample: d.sample, n: d.n }));
   // plates: "All plates" lists them, each sample opens its own tab
   if (r.plates.length) {
-    pTabs = pTabs.filter((id) => byId.has(id));
+    pTabs = [...byId.keys()]; // every plate that has been read gets a tab; the card opens on All plates
     if (pTab && !pTabs.includes(pTab)) pTab = "";
     const statusOf = (p) => p.status !== "ready" ? esc(p.status === "error" ? "Could not read" : "Counting…") : p.checked ? "Checked by hand" : "Not checked yet";
-    const tabs = `<div class="ptabs" role="tablist" aria-label="Plates"><button type="button" role="tab" class="ptab" data-ptab="" aria-selected="${!pTab}">All plates<span class="cnt">${r.plates.length}</span></button>${pTabs.map((id) => `<span class="ptabw${pTab === id ? " on" : ""}"><button type="button" role="tab" class="ptab" data-ptab="${id}" aria-selected="${pTab === id}">${esc(byId.get(id).sample)}</button><button type="button" class="pclose" data-pclose="${id}" aria-label="Close ${esc(byId.get(id).sample)}">×</button></span>`).join("")}</div>`;
+    const tabs = `<div class="ptabs" role="tablist" aria-label="Plates"><button type="button" role="tab" class="ptab" data-ptab="" aria-selected="${!pTab}">All plates<span class="cnt">${r.plates.length}</span></button>${pTabs.map((id) => `<span class="ptabw${pTab === id ? " on" : ""}"><button type="button" role="tab" class="ptab" data-ptab="${id}" aria-selected="${pTab === id}">${esc(byId.get(id).sample)}</button></span>`).join("")}</div>`;
     let body;
     if (!pTab) {
-      body = `<div class="tablewrap"><table class="ptbl"><thead><tr><th>Sample</th><th class="compo">Composition</th><th class="num">CFU</th><th class="num">CFU/m³</th><th>Air load</th><th class="num" title="Indoor plate against its outdoor plate">Vs. outdoors</th><th>Flagged</th><th>Checked · microscopy</th><th></th></tr></thead><tbody>
+      body = `<div class="tablewrap"><table class="ptbl"><thead><tr><th>Sample</th><th class="compo">Composition</th><th class="num">CFU</th><th class="num">CFU/m³</th><th>Air load</th><th class="num" title="Indoor plate against its outdoor plate">Vs. outdoors</th><th>Flagged</th><th>Checked · microscopy</th></tr></thead><tbody>
       ${r.plates.map((p) => { const d = byId.get(p.id);
-        if (!d) return `<tr><td>${esc(p.sample)}</td><td colspan="7" class="muted">${statusOf(p)}</td><td><button type="button" class="linkbtn2" data-open="${p.id}">open on the Plate tab</button></td></tr>`;
+        if (!d) return `<tr><td>${esc(p.sample)}</td><td colspan="7" class="muted">${statusOf(p)}</td></tr>`;
         const ref = refOf(d.sample, allN), f = flagN(d);
         return `<tr><td><button type="button" class="linkbtn2 samp" data-ptab="${p.id}">${esc(d.sample)}</button>${isOutdoor(d.sample) ? ` <span class="altag">outdoor</span>` : ""}</td><td class="compo"><div class="mini">${stack(d, scale)}</div></td><td class="num">${d.n}</td><td class="num">${fmtM3(perM3(d.n))}</td><td>${bandChip(d.n)}</td>
-          <td class="num">${ref && ref.n ? `<span title="against ${esc(ref.sample)}">${(d.n / ref.n).toFixed(1)}×</span>` : `<span class="muted">–</span>`}</td><td>${f ? `<span class="flagn">${f}</span>` : `<span class="muted">–</span>`}</td><td>${trust(p, d.n)}</td>
-          <td><button type="button" class="linkbtn2" data-open="${p.id}">open on the Plate tab</button></td></tr>`; }).join("")}
-      </tbody></table></div><div class="rbody"><p class="muted">${scale === "pct" ? "Relative abundance: every bar is 100 % of its plate, so you compare make-up between samples." : "Absolute abundance: all bars share one CFU scale, so length shows how much and the colours show what it is."} Hover a segment for its count. Click a sample for its species list, most colonies first.</p></div>`;
+          <td class="num">${ref && ref.n ? `<span title="against ${esc(ref.sample)}">${(d.n / ref.n).toFixed(1)}×</span>` : `<span class="muted">–</span>`}</td><td>${f ? `<span class="flagn">${f}</span>` : `<span class="muted">–</span>`}</td><td>${trust(p, d.n)}</td></tr>`; }).join("")}
+      </tbody></table></div><div class="rbody"><p class="muted">${scale === "pct" ? "Relative abundance: every bar is 100 % of its plate." : "Absolute abundance: all bars share one CFU scale."} Hover a segment for its count; click a sample for its species list.</p></div>`;
     } else {
       const d = byId.get(pTab), pl = r.plates.find((p) => p.id === pTab) || {};
       body = `<div class="psub"><p class="muted">${d.n} colonies · ${fmtM3(perM3(d.n))} CFU/m³ ${bandChip(d.n)} · ${trust(pl, d.n)} · <button type="button" class="linkbtn2" data-open="${pTab}">open on the Plate tab</button></p>
@@ -12611,45 +13039,44 @@ function renderReport() {
         <tr class="total"><td></td><td>All colonies</td><td class="num">${d.n}</td><td><span class="pc">100%</span></td><td></td></tr></tbody></table></div>
         <div class="rbody"><p class="muted">Word and PDF include the marked-up photo and every colony.</p></div>`;
     }
-    h += `<section class="rcard" id="rPlates"><div class="rhead"><h2>Plates</h2>${S.length ? seg2 : ""}<div class="xbtns"><span>All samples</span><button type="button" data-x="s-xlsx" title="Every sample's species, most colonies first, in one sheet">Species by sample (Excel)</button><button type="button" data-x="zip"${checked ? "" : " disabled"}>Corrections (.zip, ${checked} checked)</button></div></div>
+    h += `<section class="rcard" id="rPlates"><div class="rhead"><h2>Overview</h2>${S.length ? seg2 : ""}<div class="xbtns"><span>All samples</span><button type="button" data-x="s-xlsx" title="Every sample's species, most colonies first, in one sheet">Species by sample (Excel)</button><button type="button" data-x="zip"${checked ? "" : " disabled"}>Corrections (.zip, ${checked} checked)</button></div></div>
       ${tabs}${body}</section>`;
   }
-  // benchmark scale: every plate on the bands
-  if (S.length) {
-    h += `<section class="rcard" id="rBench"><div class="rhead"><h2>Air load on the benchmark scale</h2><span class="muted">${bench.vol} L of air per plate · hover a row</span></div><div class="rbody">
+  // one pane for everything else: a tab per view, short title when hidden, full title when open
+  const views = [];
+  if (S.length) views.push({ id: "air", short: "Air load", long: "Air load on the benchmark scale", sub: `${bench.vol} L of air per plate · hover a row`,
+    body: `<div class="rbody" id="rBench">
       <div class="bstrip"><div></div>${bandsHTML(true)}${S.map((d) => { const ref = refOf(d.sample, allN);
         return `<div class="lab">${esc(d.sample)}${isOutdoor(d.sample) ? "<small>outdoor</small>" : ""}</div><div class="lane" data-air="${esc(d.sample)}|${d.n}|${ref ? esc(ref.sample) + "|" + ref.n : ""}"><div class="lbg">${bandsHTML(false)}</div>${bmark(d.n, ref ? ref.n : null)}</div>`; }).join("")}<div></div>${bticks()}</div>
       <div class="bkey"><span><i class="k-pt"></i>plate</span><span><i class="k-ci"></i>95 % range from the count</span><span><i class="k-out"></i>its outdoor plate</span></div>
-      <p class="muted">Logarithmic scale: each step to the right is ten times more mould in the air. With ${bench.vol} L of air one colony is ${fmtM3(perM3(1))} CFU/m³, so "${esc(bench.names[0])}" ends at ${Math.ceil(bench.lim[0] * bench.vol / 1000)} colonies and "${esc(bench.names[3])}" starts at ${Math.ceil(bench.lim[2] * bench.vol / 1000)}. Counts are not corrected for colonies landing on top of each other, so dense plates read low. These bands describe the amount of mould in the air; they are not health limits.</p></div></section>`;
-  }
-  // overview: stacked chart over all plates, the table behind a disclosure
+      <p class="muted">Logarithmic scale: each step to the right is ten times more mould in the air. With ${bench.vol} L of air one colony is ${fmtM3(perM3(1))} CFU/m³, so "${esc(bench.names[0])}" ends at ${Math.ceil(bench.lim[0] * bench.vol / 1000)} colonies and "${esc(bench.names[3])}" starts at ${Math.ceil(bench.lim[2] * bench.vol / 1000)}. Counts are not corrected for colonies landing on top of each other, so dense plates read low. These bands describe the amount of mould in the air; they are not health limits.</p></div>` });
   if (r.table) {
     const t = r.table;
     const ticks = scale === "pct" ? ["0%", "25%", "50%", "75%", "100%"] : Array.from({ length: Math.min(11, MAX / 10 + 1) }, (_, i) => Math.round(i * MAX / Math.min(10, MAX / 10)));
-    h += `<section class="rcard"><div class="rhead"><h2><button type="button" class="ovtog" data-ovtog aria-expanded="${ovOpen}" aria-controls="rOverview">Overview<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></h2><div class="xbtns"><span>Download</span><button type="button" data-x="a-xlsx">Excel</button><button type="button" data-x="a-docx">Word</button><button type="button" data-x="a-pdf">PDF</button></div></div>
-      <div class="ovbody" id="rOverview"${ovOpen ? "" : " hidden"}><div class="chartbar">${seg2}<div class="legend">${SP.map((k) => `<span><i class="sw${isFlag(k) ? " flag" : ""}" style="background-color:${colOf(k)}"></i>${nameCell(k)}</span>`).join("")}</div></div>
+    views.push({ id: "species", short: "Species", long: "Species across all plates", sub: "",
+      x: `<span>Download</span><button type="button" data-x="a-xlsx">Excel</button><button type="button" data-x="a-docx">Word</button><button type="button" data-x="a-pdf">PDF</button>`,
+      body: `<div class="ovbody" id="rOverview"><div class="chartbar">${seg2}<div class="legend">${SP.map((k) => `<span><i class="sw${isFlag(k) ? " flag" : ""}" style="background-color:${colOf(k)}"></i>${nameCell(k)}</span>`).join("")}</div></div>
       <div class="ochart" role="img" aria-label="Stacked bars: colonies per species on each plate">${S.map((d) => `<span class="lab">${esc(d.sample)}</span>${stack(d, scale)}<span class="tot">${d.n} CFU</span>`).join("")}<div class="axis">${ticks.map((x) => `<span>${x}</span>`).join("")}</div></div>
       <div class="rbody"><button type="button" class="disclose" data-tbl aria-expanded="${tblOpen}">${tblOpen ? "▾ Hide" : "▸ Show"} the table</button></div>
       <div${tblOpen ? "" : " hidden"}><div class="tablewrap"><table><thead><tr><th>Species</th>${t.plates.map((p) => `<th class="num">${esc(p)}</th>`).join("")}<th class="num">Total</th><th>Health relevance</th></tr></thead><tbody>
       ${t.rows.map((row) => { const s = sevOf(row[0]); return `<tr><td><span class="sdot" style="background:${colOf(row[0])}"></span>${nameCell(row[0])}</td>${row.slice(1).map((v) => `<td class="num">${v || ""}</td>`).join("")}<td>${s ? s.html : ""}</td></tr>`; }).join("")}
       <tr class="total">${t.total.map((v, i) => `<td${i ? ' class="num"' : ""}>${esc(v)}</td>`).join("")}<td></td></tr></tbody></table></div></div>
-      <div class="rbody"><p class="muted">Colours match the boxes on the plate photo; outlined, striped segments are taxa whose Mouldbuster entry notes a moderate health concern or more. ${t.notes.map(esc).join(" ")}</p></div></div></section>`;
-  } else h += `<section class="rcard"><div class="rbody"><p class="muted">No plates read yet. Add plate photos on the Plate tab; their species, charts and air load appear here.</p></div></section>`;
-  // advanced analytics (collapsed)
-  if (S.length) {
-    h += `<section class="rcard" id="rAdv"><div class="rhead"><h2><button type="button" class="ovtog" data-advtog aria-expanded="${advOpen}" aria-controls="advBody">Advanced analytics<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></h2><span class="muted">diversity and rarefaction, for comparing plates with different colony counts</span></div>
-      <div id="advBody"${advOpen ? "" : " hidden"}>${advOpen ? advHTML(S, SP, stack) : ""}</div></section>`;
+      <div class="rbody"><p class="muted">Colours match the boxes on the plate photo; outlined, striped segments are taxa whose Mouldbuster entry notes a moderate health concern or more. ${t.notes.map(esc).join(" ")}</p></div></div>` });
   }
-  // benchmarks (collapsed)
-  h += `<section class="rcard" id="rBenchSet"><div class="rhead"><h2><button type="button" class="ovtog" data-benchtog aria-expanded="${benchOpen}" aria-controls="benchBody">Benchmarks<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></h2><span class="muted">air-load bands, air volume and outdoor plates</span></div>
-    <div id="benchBody"${benchOpen ? "" : " hidden"}>${benchOpen ? benchHTML(S) : ""}</div></section>`;
-  // specimens
-  if (specimens.length) {
-    h += `<section class="rcard"><div class="rhead"><h2>Specimens without a plate</h2><div class="xbtns"><button type="button" data-x="spec-csv">CSV</button></div></div>
-      <div class="tablewrap"><table><thead><tr><th>Specimen</th><th>Kind</th><th>Name</th><th>Health relevance</th><th>Saved</th><th></th></tr></thead><tbody>
+  if (S.length) views.push({ id: "adv", short: "Diversity", long: "Diversity and rarefaction", sub: "for comparing plates with different colony counts", body: `<div id="advBody">${pane === "adv" ? advHTML(S, SP, stack) : ""}</div>` });
+  if (specimens.length) views.push({ id: "spec", short: `Specimens <span class="cnt">${specimens.length}</span>`, long: `Specimens without a plate <span class="cnt">${specimens.length}</span>`, sub: "",
+    x: `<button type="button" data-x="spec-csv">CSV</button>`,
+    body: `<div class="tablewrap"><table><thead><tr><th>Specimen</th><th>Kind</th><th>Name</th><th>Health relevance</th><th>Saved</th><th></th></tr></thead><tbody>
       ${specimens.map((s) => { const t = TAXON[s.pick]; return `<tr><td>${esc(s.label)}</td><td>${esc((SPEC_KINDS.find((k) => k[0] === s.kind) || [, s.kind])[1])}</td><td>${t ? taxonName(t) : esc(s.name)}${s.score != null ? ` <span class="muted">${Math.round(s.score * 100)}%</span>` : ""}</td><td>${t && t.sev ? `<span class="sev ${t.sev}">${SEV[t.sev]}</span>` : ""}</td><td>${esc(new Date(s.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</td><td>${t ? `<button type="button" class="linkbtn2" data-entry="${t.id}">entry</button> · ` : ""}<button type="button" class="linkbtn2" data-delspec="${s.id}">remove</button></td></tr>`; }).join("")}
-      </tbody></table></div><div class="rbody"><p class="muted">Specimens are kept in this browser until you remove them.</p></div></section>`;
-  }
+      </tbody></table></div><div class="rbody"><p class="muted">Specimens are kept in this browser until you remove them.</p></div>` });
+  views.push({ id: "bench", short: `${GEAR}Settings`, long: `${GEAR}Settings`, cls: " vset", sub: "", body: `<div id="benchBody">${pane === "bench" ? benchHTML(S) : ""}</div>` });
+  if (!r.table) h += `<section class="rcard"><div class="rbody"><p class="muted">No plates read yet. Add plate photos on the Plate tab; their species, charts and air load appear here.</p></div></section>`;
+  // the chosen view, or the first that makes sense when it has nothing to show yet (the choice itself is kept)
+  const shown = views.some((x) => x.id === pane) ? pane : (views.find((x) => x.id === (S.length ? "air" : "spec")) || views[0]).id;
+  const v = views.find((x) => x.id === shown);
+  h += `<section class="rcard" id="rPane"><div class="vtabs" role="tablist" aria-label="Analytics views">${views.map((x) => `<button type="button" role="tab" class="vtab${x.cls || ""}" data-pane="${x.id}" aria-selected="${x.id === shown}" title="${esc(x.label || x.long.replace(/<[^>]+>/g, "").trim())}"${x.label ? ` aria-label="${esc(x.label)}"` : ""}>${x.id === shown ? x.long : x.short}</button>`).join("")}</div>
+    ${v.sub || v.x ? `<div class="vhead">${v.sub ? `<span class="muted">${v.sub}</span>` : "<span></span>"}${v.x ? `<div class="xbtns">${v.x}</div>` : ""}</div>` : ""}
+    <div class="vbody" role="tabpanel">${v.body}</div></section>`;
   RP.innerHTML = h;
 }
 
@@ -12694,36 +13121,35 @@ function advHTML(S, SP, stack) {
       <label class="chkl"><input type="checkbox" id="advNoUnk"${advNoUnk ? " checked" : ""}> Leave out Unknown</label><span class="muted">smallest plate: ${isFinite(minN) ? minN : 0} colonies</span></div>
     <div class="advgrid">
       <div class="advbox"><h3>Diversity per plate</h3><div class="tablewrap"><table class="divtbl"><thead><tr><th>Sample</th><th class="num">Colonies</th><th class="num">Taxa seen</th><th class="num">Taxa at ${n}</th><th class="num">Shannon</th><th class="num">Simpson</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="muted">Taxa at ${n}: the taxa expected in ${n} colonies (rarefied richness), computed exactly (Hurlbert 1971), so it does not change between views. Shannon and Simpson use the raw shares.</p></div>
+        <p class="muted">Taxa at ${n}: the taxa expected in ${n} colonies (rarefied richness), computed exactly (<a href="#sources-hurlbert1971">Hurlbert 1971</a>), so it does not change between views. Shannon and Simpson use the raw shares.</p></div>
       <div class="advbox"><h3>Rarefaction curves</h3><svg class="curves" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Rarefaction curves: expected taxa against colonies sampled, one line per plate">${g}</svg>
         <p class="muted">Expected taxa as colonies are added. A curve still rising at its end means that plate would show more taxa with more colonies. The dashed line is the rarefaction depth.</p></div>
       <div class="advbox"><h3>Relative abundance, rarefied <button type="button" class="mini-btn" data-redraw>New random draw</button></h3><div class="ochart">${rch}</div>
-        <p class="muted">One random subsample of ${n} colonies per plate. Averaged over many draws these bars equal the raw shares; a single draw shows how much they can wobble at this depth (Schloss 2024, <a href="https://doi.org/10.1128/msphere.00355-23" target="_blank" rel="noopener">doi:10.1128/msphere.00355-23</a>).</p></div>
+        <p class="muted">One random subsample of ${n} colonies per plate. Averaged over many draws these bars equal the raw shares; a single draw shows how much they can wobble at this depth (<a href="#sources-schloss2024b">Schloss 2024</a>).</p></div>
       <div class="advbox"><h3>How alike are the plates (Bray–Curtis)</h3><div class="tablewrap">${bcm}</div>
         <p class="muted">0 = same make-up, 1 = nothing in common, on relative abundance. Darker = more alike.</p></div>
     </div>`;
 }
 
 /* the Benchmarks card: bands, words, air volume, outdoor plates */
+let setTab = "bands"; // Settings: Benchmarks · Outdoor plates · Sources
 function benchHTML(S) {
   const e = [0, ...bench.lim, Infinity], col = (v) => Math.ceil(v * bench.vol / 1000);
   const allN = S.map((d) => ({ sample: d.sample, n: d.n })), outs = S.filter((d) => isOutdoor(d.sample));
-  return `<div class="rbody"><div class="bset"><label class="bf">Benchmark set<select id="bSet"><option value="reboux"${isDefaultBench() ? " selected" : ""}>Reboux et al. 2009 · French homes, impactor</option><option value="custom"${isDefaultBench() ? "" : " selected"}>Custom</option></select></label>
+  const tabs = [["bands", "Benchmarks"], ...(S.length ? [["outdoor", "Outdoor plates"]] : [])];
+  if (!tabs.some(([k]) => k === setTab)) setTab = "bands";
+  let body;
+  if (setTab === "bands") body = `<div class="bset"><label class="bf">Benchmark set<select id="bSet"><option value="reboux"${isDefaultBench() ? " selected" : ""}>Reboux et al. 2009 · French homes, impactor</option><option value="custom"${isDefaultBench() ? "" : " selected"}>Custom</option></select></label>
       <label class="bf">Air sampled per plate (L)<input type="number" id="bVol" min="10" step="10" value="${bench.vol}"></label></div>
     <div class="tablewrap"><table class="btbl"><thead><tr><th>Band</th><th class="num">From</th><th class="num">To (CFU/m³)</th><th class="num">Colonies at ${bench.vol} L</th><th>What the app says</th></tr></thead><tbody>
     ${bench.names.map((nm, i) => `<tr><td><span class="bchip b${i}">${esc(nm)}</span></td><td class="num">${i ? `<input type="number" data-blim="${i - 1}" value="${bench.lim[i - 1]}" min="1">` : "0"}</td><td class="num">${i < 3 ? bench.lim[i] : "–"}</td><td class="num">${i < 3 ? `${col(e[i])}–${col(e[i + 1]) - 1}` : `${col(e[i])}+`}</td><td><input type="text" data-btxt="${i}" value="${esc(bench.texts[i])}"></td></tr>`).join("")}
     </tbody></table></div>
-    <p class="muted">The limits are from the source; change a limit or a sentence and the set becomes Custom. No health-based limit exists for airborne mould (Hurraß et al. 2024), so these bands describe the amount, not the risk. Summer samples vary the most (Reboux et al. 2009).</p>
-    ${S.length ? `<h3 class="bh3">Outdoor plates</h3><div class="tablewrap"><table class="btbl"><thead><tr><th>Sample</th><th>Outdoor plate</th><th>Compared with</th></tr></thead><tbody>
+    <p class="muted">The limits are from the source; change a limit or a sentence and the set becomes Custom. No health-based limit exists for airborne mould (Hurraß et al. 2024), so these bands describe the amount, not the risk. Summer samples vary the most (Reboux et al. 2009). All references are on the <a href="#sources-reboux2009">Sources</a> page.</p>`;
+  else body = `<div class="tablewrap"><table class="btbl"><thead><tr><th>Sample</th><th>Outdoor plate</th><th>Compared with</th></tr></thead><tbody>
       ${S.map((d) => { const o = isOutdoor(d.sample), ref = refOf(d.sample, allN);
         return `<tr><td>${esc(d.sample)}</td><td><label class="chkl"><input type="checkbox" data-bout="${esc(d.sample)}"${o ? " checked" : ""}> outdoor</label></td><td>${o ? `<span class="muted">–</span>` : `<select data-bref="${esc(d.sample)}"><option value="">none</option>${outs.map((x) => `<option value="${esc(x.sample)}"${ref && ref.sample === x.sample ? " selected" : ""}>${esc(x.sample)}</option>`).join("")}</select>`}</td></tr>`; }).join("")}
-      </tbody></table></div><p class="muted">Plates named with REF, UDE or outdoor count as outdoor plates. Each indoor plate is compared with the outdoor plate of the same building code and visit; pick another one here if that guess is wrong. In homes without an indoor source the indoor/outdoor ratio is usually below 1 (Myers et al. 2021).</p>` : ""}
-    <h3 class="bh3">Sources</h3><ul class="bsrc">
-      <li>Reboux G et al. 2009. Indoor mold concentration in Eastern France. <i>Indoor Air</i> 19:446–453. <a href="https://doi.org/10.1111/j.1600-0668.2009.00598.x" target="_blank" rel="noopener">doi:10.1111/j.1600-0668.2009.00598.x</a></li>
-      <li>Reboux G et al. 2019. Survey of 1012 moldy dwellings by culture fungal analysis. <i>Indoor Air</i> 29:5–16. <a href="https://doi.org/10.1111/ina.12516" target="_blank" rel="noopener">doi:10.1111/ina.12516</a></li>
-      <li>Hurraß J et al. 2024. AWMF mold guideline, update 2023. <i>Allergologie Select</i> 8:90–198. <a href="https://doi.org/10.5414/ALX02444E" target="_blank" rel="noopener">doi:10.5414/ALX02444E</a></li>
-      <li>Myers NT et al. 2021. Culturable bioaerosols in three multi-family apartment buildings. <i>Indoor Air</i> 31:502–523. <a href="https://doi.org/10.1111/ina.12743" target="_blank" rel="noopener">doi:10.1111/ina.12743</a></li>
-    </ul></div>`;
+      </tbody></table></div><p class="muted">Plates named with REF, UDE or outdoor count as outdoor plates. Each indoor plate is compared with the outdoor plate of the same building code and visit; pick another one here if that guess is wrong. In homes without an indoor source the indoor/outdoor ratio is usually below 1 (Myers et al. 2021).</p>`;
+  return `<div class="ptabs stabs" role="tablist" aria-label="Settings">${tabs.map(([k, t]) => `<button type="button" role="tab" class="ptab" data-settab="${k}" aria-selected="${k === setTab}">${t}</button>`).join("")}</div><div class="rbody">${body}</div>`;
 }
 function benchChanged() { saveBench(); renderReport(); if (P() && P().refreshSummary) P().refreshSummary(); }
 RP.addEventListener("change", (e) => {
@@ -12742,14 +13168,12 @@ RP.addEventListener("click", (e) => {
   if (b.dataset.x === "spec-csv") {
     const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const rows = [["Specimen", "Kind", "Name", "Score", "Saved", "Answers"], ...specimens.map((s) => [s.label, s.kind, s.name, s.score ?? "", s.date, JSON.stringify(s.answers)])];
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv" }));
-    a.download = `specimens-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); return;
+    saveAny(`specimens-${new Date().toISOString().slice(0, 10)}.csv`, new Blob([rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv" })).catch((err) => console.error(err)); return;
   }
   if (b.dataset.pclose) { pTabs = pTabs.filter((x) => x !== b.dataset.pclose); if (pTab === b.dataset.pclose) pTab = ""; renderReport(); return; }
   if (b.dataset.ptab != null) { const id = b.dataset.ptab; if (id && !pTabs.includes(id)) pTabs.push(id); pTab = id; renderReport(); const t = RP.querySelector(`.ptab[data-ptab="${id}"]`); if (t) t.focus(); return; }
-  if (b.hasAttribute("data-ovtog")) { ovOpen = !ovOpen; renderReport(); return; }
-  if (b.hasAttribute("data-advtog")) { advOpen = !advOpen; renderReport(); return; }
-  if (b.hasAttribute("data-benchtog")) { benchOpen = !benchOpen; renderReport(); return; }
+  if (b.dataset.settab) { setTab = b.dataset.settab; renderReport(); return; }
+  if (b.dataset.pane) { pane = b.dataset.pane; try { localStorage.setItem("mouldbuster-pane", pane); } catch (e) {} renderReport(); const t = RP.querySelector(`.vtab[data-pane="${pane}"]`); if (t) t.focus(); return; }
   if (b.hasAttribute("data-tbl")) { tblOpen = !tblOpen; renderReport(); return; }
   if (b.hasAttribute("data-redraw")) { seed = (seed * 48271) % 2147483647 || 7; renderReport(); return; }
   if (b.dataset.scale) { scale = b.dataset.scale; renderReport(); return; }
@@ -12776,21 +13200,24 @@ RP.addEventListener("click", (e) => {
 RP.addEventListener("mouseover", (e) => { const sv = e.target.closest(".curves"); if (!sv) return; const l = e.target.closest(".ln"); sv.querySelectorAll(".ln").forEach((x) => x.classList.toggle("dim", !!l && x !== l)); });
 
 // the air-load block on the Plate tab links to the Benchmarks card
-document.addEventListener("click", (e) => { const t = e.target.closest(".airload [data-tabgo]"); if (t) { benchOpen = true; showTab("report"); const c = $("rBenchSet"); if (c) c.scrollIntoView({ block: "start" }); } });
+document.addEventListener("click", (e) => { const t = e.target.closest(".airload [data-tabgo]"); if (t) { pane = "bench"; setTab = "bands"; showTab("report"); const c = $("rPane"); if (c) c.scrollIntoView({ block: "start" }); } });
 
 /* ---------- tabs ---------- */
-const VIEWS = { plate: $("tabPlate"), micro: root, report: RP };
+const VIEWS = { plate: $("tabPlate"), micro: root, report: RP, sources: $("sources") };
 let tab = "plate";
 function showTab(name) {
   if (!VIEWS[name]) return;
   if (tab === "micro" && name !== "micro") keepCtx();
   if (name !== tab) { const tt = $("mbToast"); if (tt) tt.hidden = true; }
+  if (name === "sources" && tab !== "sources") srcBack = tab;
+  if (name !== "sources" && /^#sources/.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   tab = name;
   Object.entries(VIEWS).forEach(([k, v]) => { v.hidden = k !== name; });
   document.querySelectorAll(".apptabs [data-tab]").forEach((b) => b.setAttribute("aria-current", b.dataset.tab === name ? "page" : "false"));
-  try { localStorage.setItem("mouldbuster-tab", name); } catch (e) {}
+  if (name !== "sources") { try { localStorage.setItem("mouldbuster-tab", name); } catch (e) {} }
   if (name === "micro") render();
   if (name === "report") renderReport();
+  if (name === "sources") renderSources();
   if (name === "plate") window.dispatchEvent(new Event("resize")); // the photo fits itself to the frame again
 }
 function updateTabCounts() {
@@ -12814,12 +13241,380 @@ window.MBK = {
 /* ---------- start ---------- */
 const nSp = D.taxa.filter((t) => t.rank === "species").length, nG = D.taxa.length - nSp;
 $("mbCoverage").textContent = `Covers ${nSp} species and ${nG} genera or genus groups so far. More indoor genera are being added.`;
-$("mbRefs").innerHTML = Object.values(D.sources).map((s) => `<li>${esc(s.cite)}${s.doi ? ` <a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">doi:${esc(s.doi)}</a>` : ""}</li>`).join("");
+// Analytics' own references, listed with the key's on the Sources page
+const ANALYTICS_SRC = [
+  { id: "reboux2009", cite: "Reboux et al. 2009, Indoor mold concentration in Eastern France. Indoor Air 19:446–453", doi: "10.1111/j.1600-0668.2009.00598.x", use: [["Air load bands", "bench"], ["CFU/m³ scale", "air"]] },
+  { id: "reboux2019", cite: "Reboux et al. 2019, Survey of 1012 moldy dwellings by culture fungal analysis: threshold proposal for asthmatic patient management. Indoor Air 29:5–16", doi: "10.1111/ina.12516", use: [["Air load bands", "bench"]] },
+  { id: "hurrass2024", cite: "Hurraß et al. 2024, AWMF mold guideline \"Medical clinical diagnostics for indoor mold exposure\", update 2023. Allergologie Select 8:90–198", doi: "10.5414/ALX02444E", use: [["Air load bands", "bench"], ["Indoor vs. outdoor", "air"]] },
+  { id: "myers2021", cite: "Myers et al. 2021, Presence and variability of culturable bioaerosols in three multi-family apartment buildings with different ventilation systems in the Northeastern US. Indoor Air 31:502–523", doi: "10.1111/ina.12743", use: [["Indoor vs. outdoor", "air"]] },
+  { id: "hurlbert1971", cite: "Hurlbert 1971, The nonconcept of species diversity: a critique and alternative parameters. Ecology 52:577–586", doi: "10.2307/1934145", use: [["Expected taxa (rarefaction)", "adv"]] },
+  { id: "schloss2024a", cite: "Schloss 2024, Rarefaction is currently the best approach to control for uneven sequencing effort in amplicon sequence analyses. mSphere 9:e00354-23", doi: "10.1128/msphere.00354-23", use: [["Rarefaction curves", "adv"]] },
+  { id: "schloss2024b", cite: "Schloss 2024, Waste not, want not: revisiting the analysis that called into question the practice of rarefaction. mSphere 9:e00355-23", doi: "10.1128/msphere.00355-23", use: [["Rarefaction curves", "adv"], ["Random rarefied draw", "adv"]] },
+];
+
+/* ---------- Mould microscopy basics: a three-level guide on the Microscopy tab ---------- */
+const GUIDE_SRC = [
+  { id: "woo2010", cite: "Woo et al. 2010, Agar block smear preparation: a novel method of slide preparation for preservation of native fungal structures for microscopic examination and long-term storage. J Clin Microbiol 48:3053–3061", doi: "10.1128/JCM.00917-10" },
+  { id: "motteu2022", cite: "Motteu et al. 2022, Implementation of MALDI-TOF mass spectrometry to identify fungi from the indoor environment as an added value to the classical morphology-based identification tool. Front Allergy 3:826148", doi: "10.3389/falgy.2022.826148" },
+  { id: "shinohara2021", cite: "Shinohara et al. 2021, Comparison of DNA sequencing and morphological identification techniques to characterize environmental fungal communities. Sci Rep 11:2633", doi: "10.1038/s41598-021-81996-w" },
+];
+const GSVG = {
+  hyphae: `<figure><svg viewBox="0 0 300 150" role="img" aria-label="Septate hypha with cross walls above, a hypha without cross walls below">
+    <text x="8" y="18" class="gt">Septate: cross walls</text>
+    <rect x="10" y="28" width="280" height="22" rx="11" class="g2"/>
+    ${[60, 115, 170, 225].map((x) => `<line x1="${x}" y1="29" x2="${x}" y2="49" class="gl" stroke-width="2.5"/>`).join("")}
+    <text x="8" y="92" class="gt">Few or no septa: one long tube</text>
+    <path d="M24 112 h226 q26 0 26 -14" fill="none" class="gl" stroke-width="24" stroke-linecap="round"/>
+    <path d="M24 112 h226 q26 0 26 -14" fill="none" class="gf" stroke-width="20" stroke-linecap="round"/>
+    <text x="150" y="146" class="gt" text-anchor="middle">wider, irregular, as in Mucor and Rhizopus</text>
+  </svg><figcaption>Septa show as thin lines across the thread. Mucorales hyphae are broad and mostly lack them.</figcaption></figure>`,
+  conidiophores: `<figure><svg viewBox="0 0 310 210" role="img" aria-label="Aspergillus conidiophore with a swollen vesicle, and a Penicillium conidiophore shaped like a brush">
+    <text x="70" y="204" class="gt" text-anchor="middle">Aspergillus</text><text x="225" y="204" class="gt" text-anchor="middle">Penicillium</text>
+    <line x1="70" y1="190" x2="70" y2="95" class="gl" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="70" cy="80" r="20" class="g2"/>
+    ${Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (1.05 + i * 0.1125), c = Math.cos(a), s = Math.sin(a);
+      return `<line x1="${(70 + 20 * c).toFixed(1)}" y1="${(80 + 20 * s).toFixed(1)}" x2="${(70 + 31 * c).toFixed(1)}" y2="${(80 + 31 * s).toFixed(1)}" class="gl" stroke-width="4" stroke-linecap="round"/>`
+        + [0, 1, 2].map((k) => `<circle cx="${(70 + (36 + k * 7) * c).toFixed(1)}" cy="${(80 + (36 + k * 7) * s).toFixed(1)}" r="3" class="gd"/>`).join(""); }).join("")}
+    <line x1="225" y1="190" x2="225" y2="120" class="gl" stroke-width="5" stroke-linecap="round"/>
+    ${[-22, 0, 22].map((dx) => `<line x1="225" y1="120" x2="${225 + dx}" y2="100" class="gl" stroke-width="4" stroke-linecap="round"/>`
+      + [-6, 0, 6].map((d2) => `<line x1="${225 + dx}" y1="100" x2="${225 + dx + d2}" y2="86" class="gl" stroke-width="3" stroke-linecap="round"/>`
+        + [0, 1, 2, 3].map((k) => `<circle cx="${225 + dx + d2 * 1.2}" cy="${80 - k * 7}" r="2.6" class="gd"/>`).join("")).join("")).join("")}
+    <g class="gk"><text x="104" y="84">vesicle</text><line x1="102" y1="81" x2="91" y2="81"/>
+      <text x="104" y="160">stipe</text><line x1="102" y1="157" x2="74" y2="157"/>
+      <text x="160" y="104">metula</text><line x1="188" y1="102" x2="203" y2="101"/>
+      <text x="262" y="62">conidia</text><line x1="252" y1="59" x2="260" y2="59"/>
+      <text x="262" y="94">phialide</text><line x1="252" y1="91" x2="260" y2="91"/></g>
+  </svg><figcaption>Aspergillus: phialides sit on a swollen vesicle. Penicillium: phialides sit on branches, like a brush.</figcaption></figure>`,
+  micrometer: `<figure><svg viewBox="0 0 300 110" role="img" aria-label="Eyepiece scale lined up with a stage micrometer">
+    <text x="10" y="16" class="gt gm">eyepiece scale</text><text x="10" y="104" class="gt gm">stage micrometer, 10 µm per division</text>
+    ${Array.from({ length: 26 }, (_, i) => `<line x1="${20 + i * 10.4}" y1="24" x2="${20 + i * 10.4}" y2="${i % 5 ? 40 : 46}" class="gl" stroke-width="1.4"/>`).join("")}
+    ${Array.from({ length: 14 }, (_, i) => `<line x1="${20 + i * 20}" y1="${i % 5 ? 70 : 62}" x2="${20 + i * 20}" y2="86" class="gi" stroke-width="1.4"/>`).join("")}
+    <line x1="20" y1="20" x2="20" y2="90" class="ga" stroke-dasharray="3 3"/><line x1="280" y1="20" x2="280" y2="90" class="ga" stroke-dasharray="3 3"/>
+  </svg><figcaption>Line up both zero marks, find where they meet again, and work out µm per eyepiece division. Repeat for each objective.</figcaption></figure>`,
+};
+// key: where "Try it in the key" goes ("start" = the sort questions, otherwise a feature tab)
+const GUIDE = [
+  { name: "Beginner", intro: "Make a good slide and answer the four start questions.", lessons: [
+    { t: "What you need", s: "Microscope, slides, tape, stain", refs: ["samson2014", "visagie2014"], body: `<p>A light microscope with 10× and 40× objectives is enough for most indoor moulds. You also need slides, coverslips, clear adhesive tape and a mounting stain such as lactophenol cotton blue.</p>
+      <ul><li>Wear gloves and follow the stain's safety sheet.</li><li>Open plates as little as possible, and never sniff a plate.</li><li>Use plates that are about a week old: young colonies may not have made spores yet.</li></ul>` },
+    { t: "Make a tape mount", s: "The 2-minute slide", refs: ["woo2010"], body: `<ol><li>Put one drop of stain on a clean slide.</li><li>Press a short piece of clear tape, sticky side down, on the colony halfway between centre and edge.</li><li>Lay the tape on the drop, sticky side down, and press out air bubbles.</li><li>Look at it straight away.</li></ol>
+      <p class="gtip"><b>Why halfway?</b> The centre is old and messy, the edge is still growing. The ring between them has the most intact spore-bearing structures.</p>` },
+    { t: "Four first questions", s: "Form, septa, colour, spores", refs: [], key: "start", body: `<p>The key starts with four questions you can answer at 10× to 40×.</p>${GSVG.hyphae}
+      <ul><li><b>Growth form.</b> Threads (filamentous) or single round cells that bud (yeast-like)?</li><li><b>Hyphae.</b> Cross walls at regular intervals, or long open tubes?</li><li><b>Colour.</b> Are threads and spores pale, or brown to black on their own, before any stain?</li><li><b>Spores.</b> Do you see spores at all? If not, the colony may be too young, or sterile.</li></ul>` },
+    { t: "Focus and move around", s: "10× to find, 40× to read", refs: [], body: `<p>Find the structures at 10×, centre one, then switch to 40×. Use the fine focus all the time: spores and phialides sit at different depths. Look at several places on the slide before you decide.</p>` },
+    { t: "When to stop", s: "Genus is a good answer", refs: ["motteu2022"], body: `<p>At this level, a confident genus is a good result. Even in a specialist laboratory, microscopy alone named most indoor isolates to genus at best. If the key gives several close matches, save the specimen and ask someone more experienced.</p>` },
+  ] },
+  { name: "Intermediate", intro: "Read the structures that separate genera and sections.", lessons: [
+    { t: "Reading a conidiophore", s: "Stipe, vesicle, metulae, phialides", refs: ["samson2014", "visagie2014"], key: "conidiophore", body: `${GSVG.conidiophores}<p>A conidiophore is the stalk that carries the spore-making cells. In Aspergillus the phialides sit on a swollen vesicle, either directly (uniseriate) or on a layer of metulae (biseriate). In Penicillium they sit on branches; the number of branch levels gives mono-, bi- or terverticillate.</p>` },
+    { t: "How the spores form", s: "Phialides, chains, pores", refs: ["bensch2012"], key: "sporeform", body: `<p>Phialides push out spores from a fixed opening, often in long dry chains. Cladosporium forms branched chains of spores with dark scars where they joined. Alternaria-like moulds make dark, walled spores through pores.</p>` },
+    { t: "Measuring spores", s: "Calibrate first", refs: ["visagie2014"], key: "conidia", body: `${GSVG.micrometer}<ol><li>Calibrate the eyepiece scale against a stage micrometer for each objective.</li><li>Measure spores at the highest magnification you have.</li><li>Measure several spores and note the range, not one value.</li></ol>` },
+    { t: "Better slides", s: "When tape is not enough", refs: ["woo2010"], key: "fruiting", body: `<p>Tape can break up delicate conidiophores. An agar block smear keeps structures intact, including fruiting bodies embedded in the agar, and the slides keep for a long time.</p>` },
+    { t: "Colonies on standard media", s: "Same media, same days", refs: ["samson2014", "visagie2014"], key: "colony", body: `<p>Colony colour, reverse and growth rate are only comparable on standard media under standard conditions. The reference works use media such as CYA, MEA and DG18, read after 7 days at 25 °C.</p>` },
+  ] },
+  { name: "Professional", intro: "Report with the right confidence, and know when to confirm.", lessons: [
+    { t: "What microscopy can resolve", s: "Usually genus, rarely species", refs: ["motteu2022"], body: `<p>In 149 indoor isolates from Brussels homes, microscopy reached genus for 53 % and species complex for 24 %, and none to species. MALDI-TOF MS reached species for 87 %.</p><p class="gtip"><b>In practice:</b> report "Penicillium sp." or "Aspergillus section Nigri" unless you have confirmed further.</p>` },
+    { t: "Confirming an identification", s: "Sequencing and MALDI-TOF", refs: ["samson2014", "visagie2014", "motteu2022"], body: `<p>For species in Aspergillus and Penicillium, ITS alone is often not enough. The reference works recommend calmodulin (CaM) for Aspergillus and β-tubulin (BenA) for Penicillium as secondary markers. MALDI-TOF MS with a good reference library is a faster route.</p>` },
+    { t: "Culture bias", s: "What plates over- and under-count", refs: ["shinohara2021"], body: `<p>Culture and DNA methods see different communities. In house dust, Penicillium was on average 26 times more abundant by culture than by ITS2 sequencing, while slow or fastidious genera were missed on the culture medium.</p>` },
+    { t: "Reporting at the right rank", s: "Species, section, genus, '-like'", refs: [], body: `<p>The key reports at species, section or genus, and uses labels such as "Acremonium-like" or "Phoma-like" where the genus has been split. Keep that rank in your report, and say which features it rests on.</p>` },
+    { t: "Documenting and checking", s: "Photos, records, a second reader", refs: [], body: `<p>Photograph the structures you based the identification on, with a scale bar. Keep the record with the plate ID. Have a second person check the uncertain ones.</p><p class="muted">Practice recommendation, not from a cited study.</p>` },
+  ] },
+];
+// which lesson a question or a feature tab opens: [level, lesson]
+const GUIDE_FOR = { start: [0, 2], conidiophore: [1, 0], sporeform: [1, 1], conidia: [1, 2], fruiting: [1, 3], colony: [1, 4], growth: [1, 4] };
+const GUIDE_USE = {};
+GUIDE.forEach((L, li) => L.lessons.forEach((x, i) => x.refs.forEach((r) => (GUIDE_USE[r] ||= []).push([`${L.name}: ${x.t}`, li, i]))));
+let gLvl = 0, gIdx = 0, gOpen = false, gView = "lessons", xGrp = "start", xq = "", xMsg = "";
+try { const g = JSON.parse(localStorage.getItem("mouldbuster-guide") || "{}"); if (g.lvl >= 0 && g.lvl < 3) gLvl = g.lvl; if (g.idx >= 0) gIdx = Math.min(g.idx, GUIDE[gLvl].lessons.length - 1); } catch (e) {}
+const gSave = () => { try { localStorage.setItem("mouldbuster-guide", JSON.stringify({ lvl: gLvl, idx: gIdx })); } catch (e) {} };
+const lvMark = (k, name) => `<span class="glv l${k + 1}"><span class="bars">${[0, 1, 2].map((j) => `<i class="${j <= k ? "on" : ""}"></i>`).join("")}</span>${name}</span>`;
+const GKEYNAME = { start: "Start: sort it", ...Object.fromEntries(D.tabs) };
+function renderGuide() {
+  const G = $("mbGuide"), L = GUIDE[gLvl], x = L.lessons[gIdx];
+  $("mbGuideBtn").setAttribute("aria-expanded", gOpen);
+  G.hidden = !gOpen; if (!gOpen) return;
+  const refs = x.refs.map((r) => { const s = D.sources[r] || GUIDE_SRC.find((g) => g.id === r); return s ? `<a href="#sources-${r}">${esc(s.cite.split(",")[0])}</a>` : ""; }).filter(Boolean).join(" · ");
+  const last = gIdx === L.lessons.length - 1;
+  const views = `<div class="gviews" role="group" aria-label="View"><button type="button" data-gview="lessons" aria-pressed="${gView === "lessons"}">Lessons<span class="c">${GUIDE.reduce((n, l) => n + l.lessons.length, 0)}</span></button><button type="button" data-gview="expl" aria-pressed="${gView === "expl"}">Explainers<span class="c">${XN}</span></button></div>`;
+  if (gView === "expl") {
+    G.innerHTML = `<div class="ghead"><h2>Mould microscopy basics</h2>${views}<span class="sp"></span><button type="button" class="gclose" data-gclose>Close</button></div>
+    <div class="gbody xbody"><nav class="grail xrail" aria-label="Explainer groups"><p class="gintro">A drawing and a short explanation for every answer in the key that you can choose by picture.</p>${XGROUPS.map(([g, name, qs]) => `<button type="button" data-xgrp="${g}" aria-current="${g === xGrp && !xq}"><span class="t">${esc(name)}</span><span class="c">${qs.reduce((n, q) => n + FEAT[q].opts.filter((o) => XTEXT[`${q}:${o[0]}`]).length, 0)}</span></button>`).join("")}</nav>
+      <div class="xmain"><div class="xtools"><label class="xsearch"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><input id="mbXq" type="search" placeholder="Search a term, e.g. annellide" aria-label="Search the explainers" value="${esc(xq)}"></label><span class="xshown" id="mbXshown"></span></div>
+      <p class="xmsg" id="mbXmsg" ${xMsg ? "" : "hidden"}>${esc(xMsg)}</p><div id="mbXlist"></div></div></div>`;
+    drawExpl(); return;
+  }
+  G.innerHTML = `<div class="ghead"><h2>Mould microscopy basics</h2>${views}<span class="sp"></span>
+      <div class="glevels" role="group" aria-label="Level">${GUIDE.map((l, k) => `<button type="button" data-glvl="${k}" aria-pressed="${k === gLvl}">${lvMark(k, l.name)}</button>`).join("")}</div>
+      <button type="button" class="gclose" data-gclose>Close</button></div>
+    <div class="gbody">
+      <nav class="grail" aria-label="Lessons"><p class="gintro">${L.intro}</p>${L.lessons.map((y, i) => `<button type="button" data-gi="${i}" aria-current="${i === gIdx}"><span class="n">${i + 1}</span><span class="t">${esc(y.t)}<small>${esc(y.s)}</small></span></button>`).join("")}</nav>
+      <article class="glesson"><div class="gmeta">${lvMark(gLvl, L.name)}<span>Lesson ${gIdx + 1} of ${L.lessons.length}</span></div><h3>${esc(x.t)}</h3>${x.body}
+        ${x.key ? `<p class="gkey">In the key: <b>${esc(GKEYNAME[x.key] || x.key)}</b> <button type="button" class="linkish" data-gtry="${x.key}">Try it in the key →</button></p>` : ""}
+        ${refs ? `<p class="gcites">Sources: ${refs}</p>` : ""}
+        <div class="gnav"><button type="button" data-gstep="-1" ${gIdx === 0 && gLvl === 0 ? "disabled" : ""}>← Previous</button><button type="button" class="pri" data-gstep="1" ${last && gLvl === 2 ? "disabled" : ""}>${last && gLvl < 2 ? `On to ${GUIDE[gLvl + 1].name} →` : "Next →"}</button></div>
+      </article></div>`;
+}
+function openGuide(lvl, idx) { if (lvl != null) { gLvl = lvl; gIdx = idx || 0; gSave(); } gView = "lessons"; gOpen = true; renderGuide(); }
+function xCard(fid, v, label) {
+  const k = `${fid}:${v}`, T = XTEXT[k], used = xUse(fid, v);
+  const ex = used.length ? `In the key: ${used.length} ${used.length === 1 ? "entry" : "entries"}, e.g. ${used.slice(0, 3).map((t) => `<a href="#t=${t.id}">${esc(taxonPlain(t))}</a>`).join(", ")}` : "In the key: no entries";
+  const src = T[2].map((r) => D.sources[r] ? `<a href="#sources-${r}">${r === "books" ? "Food and Indoor Fungi" : esc(D.sources[r].cite.split(",")[0])}</a>` : "").filter(Boolean).join(" · ");
+  return `<article class="xcard" id="mbx-${fid}-${v}"><div class="pic">${XDRAW[k]}</div><h4>${esc(label)}</h4><p>${esc(T[0])}</p><p class="look"><b>Look for:</b> ${esc(T[1])}</p><p class="ex">${ex}</p>
+    <p class="src">Source: ${src} · <button type="button" class="linkish" data-xgo="${fid}">Go to the question in the key</button></p></article>`;
+}
+function drawExpl() {
+  const list = $("mbXlist"); if (!list) return;
+  const q = xq.toLowerCase(); let html = "", shown = 0;
+  for (const [g, name, qs] of XGROUPS) {
+    if (!q && g !== xGrp) continue;
+    for (const fid of qs) {
+      const f = FEAT[fid];
+      const opts = f.opts.filter((o) => { const T = XTEXT[`${fid}:${o[0]}`]; return T && (!q || `${o[1]} ${T[0]} ${T[1]} ${f.label}`.toLowerCase().includes(q)); });
+      if (!opts.length) continue; shown += opts.length;
+      html += `<section class="xq"><h3>${q ? esc(name) + " › " : ""}${esc(f.label)}</h3><div class="xgrid">${opts.map((o) => xCard(fid, o[0], o[1])).join("")}</div></section>`;
+    }
+  }
+  list.innerHTML = html || `<p class="xnone">Nothing matches “${esc(xq)}”.</p>`;
+  $("mbXshown").textContent = `${shown} shown`;
+}
+function openExpl(k) {
+  const [fid, v] = k.split(":"); xq = ""; xMsg = "";
+  const g = XGROUPS.find((x) => x[2].includes(fid)); if (g) xGrp = g[0];
+  gView = "expl"; gOpen = true; renderGuide();
+  const c = $(`mbx-${fid}-${v}`);
+  if (c) { c.scrollIntoView({ block: "center" }); c.classList.add("hl"); setTimeout(() => c.classList.remove("hl"), 2400); }
+}
+function xGo(fid) {
+  const f = FEAT[fid];
+  if (f.tab !== "start" && !visibleTabs().includes(f.tab)) { xMsg = `“${f.label}” is on the ${TABNAME[f.tab]} tab, which is hidden by your start answers. Change them to see it.`; const m = $("mbXmsg"); if (m) { m.textContent = xMsg; m.hidden = false; } return; }
+  if (f.tab !== "start") { activeTab = f.tab; render(); }
+  setPics(fid, true);
+  const el = $("mbfld-" + fid); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 2400); }
+}
+$("mbGuideBtn").addEventListener("click", () => { gOpen = !gOpen; renderGuide(); if (gOpen) $("mbGuide").scrollIntoView({ block: "nearest" }); });
+$("mbGuide").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-gclose")) { gOpen = false; renderGuide(); $("mbGuideBtn").focus(); return; }
+  if (b.dataset.gview) { gView = b.dataset.gview; xMsg = ""; renderGuide(); return; }
+  if (b.dataset.xgrp) { xGrp = b.dataset.xgrp; xq = ""; xMsg = ""; renderGuide(); $("mbGuide").scrollIntoView({ block: "nearest" }); return; }
+  if (b.dataset.xgo) { xGo(b.dataset.xgo); return; }
+  if (b.dataset.glvl != null) { gLvl = +b.dataset.glvl; gIdx = 0; }
+  else if (b.dataset.gi != null) gIdx = +b.dataset.gi;
+  else if (b.dataset.gstep) {
+    const n = GUIDE[gLvl].lessons.length; gIdx += +b.dataset.gstep;
+    if (gIdx >= n && gLvl < 2) { gLvl++; gIdx = 0; } else if (gIdx < 0 && gLvl > 0) { gLvl--; gIdx = GUIDE[gLvl].lessons.length - 1; }
+    gIdx = Math.max(0, Math.min(gIdx, GUIDE[gLvl].lessons.length - 1));
+  } else if (b.dataset.gtry) {
+    const k = b.dataset.gtry;
+    if (k === "start") $("mbSortQs").scrollIntoView({ block: "center" });
+    else { const t = $("mbt-" + k); if (t) { t.click(); t.scrollIntoView({ block: "center" }); } }
+    return;
+  } else return;
+  gSave(); renderGuide(); const top = $("mbGuide"); if (top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: "start" });
+});
+$("mbGuide").addEventListener("input", (e) => { if (e.target.id !== "mbXq") return; xq = e.target.value.trim(); xMsg = ""; drawExpl(); $("mbGuide").querySelectorAll("[data-xgrp]").forEach((b) => b.setAttribute("aria-current", String(b.dataset.xgrp === xGrp && !xq))); });
+// "?" next to the start questions and a guide line under each feature tab
+root.addEventListener("click", (e) => { const b = e.target.closest("[data-guide]"); if (!b) return; const [l, i] = GUIDE_FOR[b.dataset.guide]; openGuide(l, i); $("mbGuide").scrollIntoView({ block: "start" }); });
+
+/* ---------- Sources page (#sources) ---------- */
+const SRCV = $("sources");
+const REFS = [...Object.entries(D.sources).map(([id, x]) => ({ id, grp: "key", ...x })), ...ANALYTICS_SRC.map((x) => ({ grp: "an", ...x })), ...GUIDE_SRC.map((x) => ({ grp: "guide", ...x }))];
+const USED = {};
+for (const t of D.taxa) for (const k of t.sources || []) (USED[k] ||= []).push(t);
+for (const k in USED) USED[k].sort((a, b) => taxonPlain(a).localeCompare(taxonPlain(b)));
+// "Visagie et al. 2014, Title. Journal 78:343–371" -> parts; anything else stays whole
+function citeParts(c) {
+  const m = c.match(/^(.+?)\s(\d{4}[a-z]?),\s(.+)$/);
+  if (!m) return { whole: c };
+  const rest = m[3], k = rest.lastIndexOf(". ");
+  const title = k > 0 ? rest.slice(0, k) : rest, jr = k > 0 ? rest.slice(k + 2) : "";
+  const jm = jr.match(/^(.*?)\s+(\d+):\s*(\S+?)(?:–(\S+))?$/);
+  return { au: m[1], year: m[2], title, journal: jm ? jm[1] : jr, vol: jm ? jm[2] : "", sp: jm ? jm[3] : "", ep: jm && jm[4] ? jm[4] : "" };
+}
+const firstAuthor = (au) => au.replace(/\s+et al\.?$/, "").split(/\s*(?:&|,| and )\s*/)[0];
+function refHTML(r, open) {
+  const c = citeParts(r.cite);
+  const cite = c.whole ? `<span class="ti">${esc(c.whole)}</span>`
+    : `<span class="au">${esc(c.au)} ${c.year}</span>. ${esc(c.title)}. <span class="jo">${esc(c.journal)}${c.vol ? ` ${c.vol}:${esc(c.sp)}${c.ep ? "–" + esc(c.ep) : ""}` : ""}</span>`;
+  let used;
+  if (r.grp === "key") {
+    const tx = USED[r.id] || [], show = open ? tx : tx.slice(0, 6);
+    used = `Used for ${tx.length} ${tx.length === 1 ? "entry" : "entries"}: ` + show.map((t) => `<a class="tx${t.rank === "species" ? "" : " g"}" href="#t=${esc(t.id)}">${esc(taxonPlain(t))}</a>`).join("")
+      + (tx.length > 6 ? `<button type="button" class="more" data-srcmore="${esc(r.id)}">${open ? "fewer" : `+${tx.length - 6} more`}</button>` : "");
+  } else if (r.grp === "an") used = "Used for: " + r.use.map(([u, pn]) => `<button type="button" class="tx g" data-srcpane="${pn}">${esc(u)}</button>`).join("");
+  else used = "";
+  const gu = GUIDE_USE[r.id] || [];
+  if (gu.length) used += `${used ? `<span class="gsep"></span>` : ""}Guide: ` + gu.map(([u, l, i]) => `<button type="button" class="tx g" data-srcguide="${l}:${i}">${esc(u.replace(/^[^:]+: /, ""))}</button>`).join("");
+  return `<li id="src-${esc(r.id)}"><div class="cite">${cite}</div>${r.doi ? `<a class="doi" href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">doi:${esc(r.doi)}</a>` : `<span class="nodoi">book, no DOI</span>`}<div class="used">${used}</div></li>`;
+}
+const PHOTOS = D.taxa.flatMap((t) => ["macro", "micro"].flatMap((side) => ((t.images || {})[side] || []).map((i) => ({ ...i, side, t }))));
+const PART = { front: "Colony, front", reverse: "Colony, reverse", media: "Colonies on media", close: "Colony close-up", conidiophore: "Conidiophores", spores: "Spores", special: "Special structures" };
+const host = (u) => /inaturalist/.test(u) ? "iNaturalist" : /wikimedia/.test(u) ? "Wikimedia Commons" : /cdc\.gov/.test(u) ? "CDC PHIL" : /gbif/.test(u) ? "GBIF" : /mushroomobserver/.test(u) ? "Mushroom Observer" : /landcare/.test(u) ? "Landcare Research" : "Source";
+const licGroup = (l) => /^Public domain/i.test(l) ? "Public domain" : l === "CC0" ? "CC0" : l.replace(/\s+us$/i, "").replace(/ \d\.\d$/, "");
+const isNC = (l) => /\bNC\b/.test(l);
+let srcGrp = "all", srcQ = "", srcOpen = new Set(), licF = "", phAll = false, srcBack = "plate";
+function matchRef(r) {
+  if (srcGrp !== "all" && r.grp !== srcGrp) return false;
+  if (!srcQ) return true;
+  const hay = [r.cite, r.doi || "", ...(USED[r.id] || []).map(taxonPlain), ...(r.use || []).map((u) => u[0]), ...(GUIDE_USE[r.id] || []).map((u) => u[0])].join(" ").toLowerCase();
+  return srcQ.split(/\s+/).every((w) => hay.includes(w));
+}
+function litHTML() {
+  let h = "", n = 0;
+  for (const [g, name] of [["key", "Identification key"], ["an", "Analytics and benchmarks"], ["guide", "Microscopy guide"]]) {
+    const list = REFS.filter((r) => r.grp === g && matchRef(r)).sort((a, b) => a.cite.localeCompare(b.cite));
+    if (!list.length) continue; n += list.length;
+    h += `<h3 class="grp">${name} · ${list.length}</h3><ol class="refs">${list.map((r) => refHTML(r, srcOpen.has(r.id))).join("")}</ol>`;
+  }
+  return { h: h || `<p class="muted">No reference matches "${esc(srcQ)}".</p>`, n };
+}
+function photoRows() {
+  const list = PHOTOS.filter((p) => !licF || licGroup(p.license || "") === licF), show = phAll ? list : list.slice(0, 12);
+  return { n: list.length, h: show.map((p) => `<tr><td class="tx"><a href="#t=${esc(p.t.id)}">${nameCell(taxonPlain(p.t))}</a></td><td class="part">${esc(PART[p.part] || (p.side === "micro" ? "Microscopy" : "Colony"))}</td><td>${esc(p.credit || "")}</td><td class="l">${esc(p.license || "")}${isNC(p.license || "") ? " · NC" : ""}</td><td>${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(host(p.page))}</a>` : "–"}</td></tr>`).join("") };
+}
+function drawLit() { const L = litHTML(); $("srcLit").innerHTML = L.h; $("srcLitSub").textContent = `${L.n} of ${REFS.length} references`; }
+function drawPhotos() {
+  const lc = {}; PHOTOS.forEach((p) => { const g = licGroup(p.license || ""); lc[g] = (lc[g] || 0) + 1; });
+  $("srcLic").innerHTML = `<button type="button" data-lic="" aria-pressed="${licF === ""}">All<span class="c">${PHOTOS.length}</span></button>` + Object.entries(lc).sort((a, b) => b[1] - a[1]).map(([l, n]) => `<button type="button" class="${isNC(l) ? "nc" : ""}" data-lic="${esc(l)}" aria-pressed="${licF === l}">${esc(l)}<span class="c">${n}</span></button>`).join("");
+  const R = photoRows(); $("srcPhRows").innerHTML = R.h;
+  const m = $("srcPhMore"); m.hidden = R.n <= 12; m.textContent = phAll ? "Show fewer" : `Show all ${R.n}`;
+}
+function renderSources() {
+  if (SRCV.dataset.built) { drawLit(); drawPhotos(); return; }
+  SRCV.dataset.built = "1";
+  const hc = {}; PHOTOS.forEach((p) => { const h = host(p.page || ""); hc[h] = (hc[h] || 0) + 1; });
+  const nTx = new Set(PHOTOS.map((p) => p.t.id)).size, nNC = PHOTOS.filter((p) => isNC(p.license || "")).length;
+  SRCV.innerHTML = `<div class="shead"><h2>Sources</h2><button type="button" class="sback" data-srcback>← Back</button></div>
+  <div class="spage">
+    <nav class="stoc" aria-label="Sections">
+      <a href="#sources-lit" data-srcgo="s-lit">Literature <span class="n">${REFS.length}</span></a>
+      <a href="#sources-photos" data-srcgo="s-photo">Photo credits <span class="n">${PHOTOS.length}</span></a>
+      <a href="#sources-software" data-srcgo="s-sw">Software and data</a>
+      <a href="#sources-cite" data-srcgo="s-cite">How to cite</a>
+      <hr>
+      <div class="sdl">
+        <button type="button" class="pri" data-srcdl="ris">Download for Zotero (.ris)</button>
+        <button type="button" data-srcdl="bib">BibTeX (.bib)</button>
+        <button type="button" data-srcdl="doi">Copy all DOIs</button>
+        <p class="muted">Zotero fills in full author lists from DOIs: paste them under Add Item by Identifier.</p>
+        <span class="stoast" id="srcToast" role="status"></span>
+      </div>
+    </nav>
+    <div class="smain">
+      <section class="scard" id="s-lit">
+        <div class="chead"><h2>Literature</h2><span class="sub" id="srcLitSub"></span></div>
+        <div class="cbody">
+          <p class="muted">Features and sizes in the key come from these references and from Mycology Online (Adelaide) and DoctorFungus, cross-checked for the species entries. Each reference lists what it supports.</p>
+          <div class="stools">
+            <label class="ssearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" id="srcQ" placeholder="Search author, title or taxon" aria-label="Search references" autocomplete="off"></label>
+            <div class="sseg" role="group" aria-label="Show">
+              <button type="button" data-srcgrp="all" aria-pressed="true">All</button><button type="button" data-srcgrp="key" aria-pressed="false">Identification key</button><button type="button" data-srcgrp="an" aria-pressed="false">Analytics</button><button type="button" data-srcgrp="guide" aria-pressed="false">Guide</button>
+            </div>
+          </div>
+          <div id="srcLit"></div>
+        </div>
+      </section>
+      <section class="scard" id="s-photo">
+        <div class="chead"><h2>Photo credits</h2><span class="sub">Every photo in the key's slideshows, with its licence</span></div>
+        <div class="cbody">
+          <div class="sfacts"><div><b>${PHOTOS.length}</b><span>photos</span></div><div><b>${nTx}</b><span>entries with photos</span></div>${Object.entries(hc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([h, n]) => `<div><b>${n}</b><span>from ${esc(h)}</span></div>`).join("")}</div>
+          <p class="muted">Photos are hotlinked from openly licensed collections and credited on each photo, with the licence and a link to the original. Where the growth medium is known, the caption says so. Where an iNaturalist identification has not yet been confirmed by the community, the caption says that too.</p>
+          <p class="snc"><b>Non-commercial:</b> ${nNC} photos are licensed NC and may not be used commercially. They are shown with a dashed outline below.</p>
+          <div class="slic" id="srcLic" role="group" aria-label="Filter by licence"></div>
+          <div class="tablewrap"><table class="stbl"><thead><tr><th>Entry</th><th>Shows</th><th>Credit</th><th>Licence</th><th>Original</th></tr></thead><tbody id="srcPhRows"></tbody></table></div>
+          <button type="button" class="sbtn" id="srcPhMore"></button>
+        </div>
+      </section>
+      <section class="scard" id="s-sw">
+        <div class="chead"><h2>Software and data</h2></div>
+        <div class="cbody"><dl class="ssw">
+          <dt>Colony detection</dt><dd>Detection models trained for this project on agar plate photos. <span class="muted">The model weights and training photos are not public.</span></dd>
+          <dt>In-browser inference</dt><dd>ONNX Runtime Web 1.20.1, MIT licence. <a href="https://onnxruntime.ai/" target="_blank" rel="noopener">onnxruntime.ai</a></dd>
+          <dt>Names</dt><dd>Vernacular names come from the GBIF vernacular-name API (retrieved 14 Aug 2026) and are shown only where GBIF records them. None are translated or invented. <a href="https://www.gbif.org/" target="_blank" rel="noopener">gbif.org</a></dd>
+          <dt>Photos</dt><dd>${Object.keys(hc).map(esc).join(", ")}, under the licences listed above.</dd>
+          <dt>Fonts</dt><dd>IBM Plex Sans, IBM Plex Mono and Space Grotesk, SIL Open Font License, served by Google Fonts.</dd>
+        </dl></div>
+      </section>
+      <section class="scard" id="s-cite">
+        <div class="chead"><h2>How to cite</h2></div>
+        <div class="cbody scite"><pre id="srcCite">Shiffler Carpentier, P. (2026). Mouldbuster (version 0.1) [web app]. https://me.alkemisten.dk/mouldbuster/</pre><button type="button" class="sbtn" data-srccopy>Copy</button></div>
+      </section>
+    </div>
+  </div>`;
+  $("srcQ").addEventListener("input", (e) => { srcQ = e.target.value.trim().toLowerCase(); drawLit(); });
+  drawLit(); drawPhotos();
+}
+function risOf(r) {
+  const c = citeParts(r.cite), L = [];
+  if (c.whole) { L.push("TY  - BOOK", "TI  - " + c.whole); }
+  else {
+    L.push("TY  - JOUR", "AU  - " + firstAuthor(c.au), "PY  - " + c.year.slice(0, 4), "TI  - " + c.title, "JO  - " + c.journal);
+    if (c.vol) L.push("VL  - " + c.vol); if (c.sp) L.push("SP  - " + c.sp); if (c.ep) L.push("EP  - " + c.ep);
+    if (/et al\.?$/.test(c.au)) L.push("N1  - Author list shortened; Zotero can complete it from the DOI.");
+  }
+  if (r.doi) L.push("DO  - " + r.doi, "UR  - https://doi.org/" + r.doi);
+  L.push("KW  - Mouldbuster: " + ({ key: "identification key", an: "analytics", guide: "microscopy guide" })[r.grp], "ER  - ");
+  return L.join("\r\n");
+}
+function bibOf(r) {
+  const c = citeParts(r.cite), f = [];
+  const br = (v) => `{${String(v).replace(/[{}]/g, "")}}`;
+  if (c.whole) return `@book{${r.id},\n  title = {${br(c.whole)}},\n  keywords = {Mouldbuster}\n}`;
+  f.push(`author = ${br(firstAuthor(c.au) + (/et al\.?$/.test(c.au) ? " and others" : ""))}`, `title = {${br(c.title)}}`, `journal = ${br(c.journal)}`, `year = ${c.year.slice(0, 4)}`);
+  if (c.vol) f.push(`volume = ${c.vol}`); if (c.sp) f.push(`pages = ${br(c.sp + (c.ep ? "--" + c.ep : ""))}`);
+  if (r.doi) f.push(`doi = ${br(r.doi)}`);
+  return `@article{${r.id},\n  ${f.join(",\n  ")}\n}`;
+}
+// Inside claude.ai files are saved through the viewer's downloads permission; elsewhere a normal download.
+async function saveAny(name, blob) {
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dl) { await dl.save({ filename: name, data: blob }); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const srcToast = (t) => { const x = $("srcToast"); if (x) x.textContent = t; };
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; }
+}
+SRCV.addEventListener("click", async (e) => {
+  const b = e.target.closest("button, a"); if (!b) return;
+  if (b.hasAttribute("data-srcback")) { showTab(srcBack); return; }
+  if (b.dataset.srcgo) { e.preventDefault(); const el = $(b.dataset.srcgo); if (el) el.scrollIntoView({ block: "start" }); return; }
+  if (b.dataset.srcgrp) { srcGrp = b.dataset.srcgrp; SRCV.querySelectorAll("[data-srcgrp]").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawLit(); return; }
+  if (b.dataset.srcmore) { const k = b.dataset.srcmore; srcOpen.has(k) ? srcOpen.delete(k) : srcOpen.add(k); drawLit(); return; }
+  if (b.dataset.srcpane) { pane = b.dataset.srcpane; if (pane === "bench") setTab = "bands"; showTab("report"); const c = $("rPane"); if (c) c.scrollIntoView({ block: "start" }); return; }
+  if (b.dataset.srcguide) { const [l, i] = b.dataset.srcguide.split(":").map(Number); showTab("micro"); openGuide(l, i); $("mbGuide").scrollIntoView({ block: "start" }); return; }
+  if (b.dataset.lic != null) { licF = b.dataset.lic; phAll = false; drawPhotos(); return; }
+  if (b.id === "srcPhMore") { phAll = !phAll; drawPhotos(); return; }
+  if (b.hasAttribute("data-srccopy")) { b.textContent = (await copyText($("srcCite").textContent)) ? "Copied" : "Select the text to copy"; return; }
+  if (b.dataset.srcdl) {
+    const list = REFS.filter(matchRef), day = new Date().toISOString().slice(0, 10);
+    try {
+      if (b.dataset.srcdl === "doi") { const t = list.filter((r) => r.doi).map((r) => r.doi).join("\n"); srcToast((await copyText(t)) ? `Copied ${list.filter((r) => r.doi).length} DOIs.` : "Could not copy here; use the .ris file instead."); return; }
+      const ris = b.dataset.srcdl === "ris";
+      await saveAny(`mouldbuster-sources-${day}.${ris ? "ris" : "bib"}`, new Blob([list.map(ris ? risOf : bibOf).join(ris ? "\r\n\r\n" : "\n\n") + "\n"], { type: ris ? "application/x-research-info-systems" : "application/x-bibtex" }));
+      srcToast(`Saved ${list.length} ${list.length === 1 ? "reference" : "references"}.`);
+    } catch (err) { srcToast("Could not save: " + (err && err.code === "declined" ? "the save was cancelled" : (err && err.message) || err) + "."); }
+  }
+});
+function openSources(ref) {
+  showTab("sources");
+  if (!ref) { window.scrollTo({ top: SRCV.offsetTop - 8 }); return; }
+  const sec = { lit: "s-lit", photos: "s-photo", software: "s-sw", cite: "s-cite" }[ref];
+  if (sec) { $(sec).scrollIntoView({ block: "start" }); return; }
+  if (srcGrp !== "all" || srcQ) { srcGrp = "all"; srcQ = ""; $("srcQ").value = ""; SRCV.querySelectorAll("[data-srcgrp]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.srcgrp === "all")); drawLit(); }
+  const li = $("src-" + ref);
+  if (li) { li.classList.add("hl"); li.scrollIntoView({ block: "center" }); setTimeout(() => li.classList.remove("hl"), 2600); }
+}
 buildInputs();
 let first = null;
 try { first = localStorage.getItem("mouldbuster-tab"); } catch (e) {}
 // links into an entry or with answers (#t=<taxon id>, #a=<answers as JSON>), as Mouldbuster had them
 function fromLink() {
+  if (location.hash === "#guide") { showTab("micro"); openGuide(); $("mbGuide").scrollIntoView({ block: "start" }); return true; }
+  if (location.hash === "#explainers") { showTab("micro"); gView = "expl"; gOpen = true; renderGuide(); $("mbGuide").scrollIntoView({ block: "start" }); return true; }
+  const sm = location.hash.match(/^#sources(?:-([A-Za-z0-9]+))?$/);
+  if (sm) { openSources(sm[1]); return true; }
+  if (!location.hash && tab === "sources") { showTab(srcBack); return true; }
   const h = new URLSearchParams(location.hash.slice(1)), t = h.get("t"), a = h.get("a");
   if (!t && !a) return false;
   if (a) { try { const v = JSON.parse(a); state = {}; for (const [k, x] of Object.entries(v)) if (FEAT[k]) state[k] = x; keepCtx(); } catch (e) { /* a broken link */ } }

@@ -725,6 +725,7 @@ header .modelbox { grid-column: 3; justify-self: end; }
 /* advanced analytics */
 :is(#report, #mbSettings) .advctl { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: .88rem; }
 :is(#report, #mbSettings) .advctl input[type=number] { width: 70px; margin: 0 4px; }
+:is(#report, #mbSettings) .advnote { margin: 12px 14px 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border-radius: 6px; font-size: .88rem; color: var(--fg); }
 :is(#report, #mbSettings) .chkl { display: inline-flex; gap: 6px; align-items: center; }
 :is(#report, #mbSettings) .advgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
 :is(#report, #mbSettings) .advbox { padding: 12px 14px 14px; border-bottom: 1px solid var(--line); min-width: 0; }
@@ -13369,9 +13370,9 @@ function renderReport() {
       </tbody></table></div><div class="rbody"><p class="muted">Specimens are kept in this browser until you remove them.</p></div>` });
   if (!r.table) h += `<section class="rcard"><div class="rbody"><p class="muted">No plates read yet. Add plate photos on the Plate tab; their species, charts and air load appear here.</p></div></section>`;
   // the chosen view, or the first that makes sense when it has nothing to show yet (the choice itself is kept)
-  const shown = views.some((x) => x.id === pane) ? pane : (views.find((x) => x.id === (S.length ? "air" : "spec")) || views[0]).id;
+  const shown = views.some((x) => x.id === pane) ? pane : (views.find((x) => x.id === (S.length ? "air" : "spec")) || views[0] || {}).id;
   const v = views.find((x) => x.id === shown);
-  h += `<section class="rcard" id="rPane"><div class="vtabs" role="tablist" aria-label="Analytics views">${views.map((x) => `<button type="button" role="tab" class="vtab${x.cls || ""}" data-pane="${x.id}" aria-selected="${x.id === shown}" title="${esc(x.label || x.long.replace(/<[^>]+>/g, "").trim())}"${x.label ? ` aria-label="${esc(x.label)}"` : ""}>${x.id === shown ? x.long : x.short}</button>`).join("")}</div>
+  if (v) h += `<section class="rcard" id="rPane"><div class="vtabs" role="tablist" aria-label="Analytics views">${views.map((x) => `<button type="button" role="tab" class="vtab${x.cls || ""}" data-pane="${x.id}" aria-selected="${x.id === shown}" title="${esc(x.label || x.long.replace(/<[^>]+>/g, "").trim())}"${x.label ? ` aria-label="${esc(x.label)}"` : ""}>${x.id === shown ? x.long : x.short}</button>`).join("")}</div>
     ${v.sub || v.x ? `<div class="vhead">${v.sub ? `<span class="muted">${v.sub}</span>` : "<span></span>"}${v.x ? `<div class="xbtns">${v.x}</div>` : ""}</div>` : ""}
     <div class="vbody" role="tabpanel">${v.body}</div></section>`;
   const oldRow = RP.querySelector("#rPlates .ptabs"), sl = oldRow ? oldRow.scrollLeft : 0;
@@ -13417,7 +13418,8 @@ function advHTML(S, SP, stack) {
   const bcm = `<div class="bcm" style="grid-template-columns:max-content repeat(${S.length},minmax(44px,1fr))"><span></span>${S.map((d) => `<span class="h">${esc(d.sample)}</span>`).join("")}` +
     S.map((d, i) => `<span class="h rl">${esc(d.sample)}</span>` + S.map((q, j) => { const v = bc(Pp[i], Pp[j]), a = 1 - v;
       return `<span style="background:color-mix(in srgb, var(--accent) ${Math.round(a * 85)}%, var(--panel));color:${a > .55 ? "var(--accent-fg)" : "var(--fg)"}" title="${esc(d.sample)} vs ${esc(q.sample)}: ${v.toFixed(2)}">${i === j ? "–" : v.toFixed(2)}</span>`; }).join("")).join("") + `</div>`;
-  return `<div class="advctl"><label>Rarefy to <input type="number" id="advDepth" min="1" step="1" value="${n}"> colonies</label>
+  const unkOnly = advNoUnk && !Ns.some((x) => x > 0) && S.some((d) => d.counts.length);
+  return `${unkOnly ? `<p class="advnote">Every colony on these plates is Unknown, so there is nothing to compare with Unknown left out. Untick "Leave out Unknown", or name or confirm colonies on the Plate tab.</p>` : ""}<div class="advctl"><label>Rarefy to <input type="number" id="advDepth" min="1" step="1" value="${n}"> colonies</label>
       <label class="chkl"><input type="checkbox" id="advNoUnk"${advNoUnk ? " checked" : ""}> Leave out Unknown</label><span class="muted">smallest plate: ${isFinite(minN) ? minN : 0} colonies</span></div>
     <div class="advgrid">
       <div class="advbox"><h3>Diversity per plate</h3><div class="tablewrap"><table class="divtbl"><thead><tr><th>Sample</th><th class="num">Colonies</th><th class="num">Taxa seen</th><th class="num">Taxa at ${n}</th><th class="num">Shannon</th><th class="num">Simpson</th></tr></thead><tbody>${rows}</tbody></table></div>

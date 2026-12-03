@@ -2,7 +2,7 @@
 
 Microscopy-assisted identification of indoor moulds. Sort the culture with four quick questions, fill in what you see under the microscope in the tabs, and Mouldbuster ranks the matching species and genera.
 
-Planned address: https://me.alkemisten.dk/mouldbuster/
+Address: https://me.alkemisten.dk/mouldbuster/ (the old ColonyCatcher page forwards here).
 
 ## How it works
 
@@ -17,8 +17,9 @@ Not a diagnostic tool: it narrows candidates and never rules out a health-releva
 
 ## Files
 
-- `index.html`: the page.
-- `data/mouldbuster-data.js`: the questions (`features`), the taxa with their feature values (`taxa`) and the references (`sources`). ColonyCatcher's "Go deeper" step embeds the same file.
+- `index.html`: the whole app, with three tabs. **Plate** counts colonies on agar plate photos and suggests a genus for each (the ColonyCatcher models, picked from your own files). **Microscopy** is the key. **Analytics** gathers plates and specimens, with charts, air load (CFU/m³) against published benchmark bands, and diversity and rarefaction. The page is generated: it merges ColonyCatcher's page with `data/mouldbuster-data.js`, which it inlines. Change the data file, then rebuild the page.
+- `ort-wasm-simd-threaded.wasm`: ONNX Runtime Web, used by the Plate tab to run the models in the browser. No model weights or plate photos are stored here.
+- `data/mouldbuster-data.js`: the questions (`features`), the taxa with their feature values (`taxa`) and the references (`sources`).
 
 ## Adding a taxon
 

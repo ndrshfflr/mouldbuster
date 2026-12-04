@@ -608,7 +608,8 @@ header .modelbox { grid-column: 3; justify-self: end; }
 .colcard .ccgo { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; background: var(--accent); color: var(--accent-fg); border: 1px solid var(--accent); border-radius: 8px; padding: 7px 14px; font-weight: 600; }
 .colcard .ccgo svg { width: 16px; height: 16px; }
 /* Report: plate tabs */
-#report #rPlates .ptabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; overscroll-behavior-x: contain; position: relative; }
+#report #rPlates .ptabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; position: relative; flex: 1; border-bottom: 0; }
+#report #rPlates .ptabs::-webkit-scrollbar { display: none; }
 #report #rPlates .ptabs > * { flex: none; white-space: nowrap; }
 #report #rPlates .ptabs > .ptab[data-ptab=""] { position: sticky; left: -14px; z-index: 1; background: var(--panel); padding-left: 14px; margin-left: -14px; box-shadow: 8px 0 8px -8px rgba(0,0,0,.18); }
 :is(#report, #mbSettings) .ptabs { display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 8px 14px 0; border-bottom: 1px solid var(--line); }
@@ -1173,6 +1174,18 @@ header .modelchip { border-radius: 10px; height: var(--hdr-h); box-sizing: borde
 #report .ptbl .grow td { background: color-mix(in srgb, var(--bg) 70%, var(--panel)); font-weight: 600; font-size: .85rem; }
 #report .ptbl .fnone { padding: 18px 14px; }
 @media (prefers-reduced-motion: reduce) { #report .fbtn .fni { transition: none; } }
+/* plate tabs: arrow buttons instead of a scrollbar, thin shaded dividers between sample tabs */
+#report #rPlates .ptabbar { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+#report #rPlates .parrs { display: flex; align-items: center; gap: 4px; padding: 6px 10px 4px 8px; flex: none; box-shadow: -8px 0 8px -8px rgba(0,0,0,.18); background: var(--panel); }
+#report #rPlates .parrs[hidden] { display: none; }
+#report #rPlates .parr { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); cursor: pointer; transition: background .15s, transform .1s; }
+#report #rPlates .parr svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#report #rPlates .parr:hover:not(:disabled) { background: var(--bg); }
+#report #rPlates .parr:active:not(:disabled) { transform: scale(.92); }
+#report #rPlates .parr:disabled { opacity: .35; cursor: default; }
+#report #rPlates .ptabw { position: relative; padding-left: 6px; }
+#report #rPlates .ptabw::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--line); box-shadow: 1px 0 2px rgba(0,0,0,.12); }
+@media (prefers-reduced-motion: reduce) { #report #rPlates .parr { transition: none; } }
 
 </style>
 
@@ -13349,6 +13362,12 @@ const ZIP_ICON = `<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" fill="n
 const DL_ICON = `<svg class="dli" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`;
 document.addEventListener("click", (e) => { document.querySelectorAll("details.dlmenu[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll("details.dlmenu[open]").forEach((d) => { d.open = false; d.querySelector("summary").focus(); }); });
+/* plate tabs: one line, moved with ‹ › arrows instead of a scrollbar; arrows show only when the tabs overflow */
+function tabArrows() {
+  const row = RP.querySelector("#rPlates .ptabs"), box = RP.querySelector("#rPlates .parrs"); if (!row || !box) return;
+  const max = row.scrollWidth - row.clientWidth; box.hidden = max <= 2;
+  const [l, r] = box.querySelectorAll(".parr"); l.disabled = row.scrollLeft <= 1; r.disabled = row.scrollLeft >= max - 1;
+}
 /* Analytics filter and sort: hidden behind the Filter button, kept for this visit only (a reload clears them) */
 const FLT0 = () => ({ q: "", lo: null, hi: null, place: "all", bands: new Set(), bld: new Set(), vis: new Set(), sp: new Set(), ind: new Set() });
 let flt = FLT0(), fOpen = false, fMore = false, sortK = null, sortDir = 1, grpB = false, shownIds = null;
@@ -13404,7 +13423,7 @@ function renderReport() {
     pTabs = [...byId.keys()].filter((id) => !closedTabs.has(id) || id === pTab); // every read plate gets a tab until closed; the sample name reopens it
     if (pTab && !pTabs.includes(pTab)) pTab = "";
     const statusOf = (p) => p.status !== "ready" ? esc(p.status === "error" ? "Could not read" : "Counting…") : p.checked ? "Checked by hand" : "Not checked yet";
-    const tabs = `<div class="ptabs" role="tablist" aria-label="Plates"><button type="button" role="tab" class="ptab" data-ptab="" aria-selected="${!pTab}">All plates<span class="cnt">${r.plates.length}</span></button>${pTabs.map((id) => `<span class="ptabw${pTab === id ? " on" : ""}"><button type="button" role="tab" class="ptab" data-ptab="${id}" aria-selected="${pTab === id}">${esc(byId.get(id).sample)}</button><button type="button" class="pclose" data-pclose="${id}" aria-label="Close ${esc(byId.get(id).sample)}" title="Close tab">×</button></span>`).join("")}</div>`;
+    const tabs = `<div class="ptabbar"><div class="ptabs" role="tablist" aria-label="Plates"><button type="button" role="tab" class="ptab" data-ptab="" aria-selected="${!pTab}">All plates<span class="cnt">${r.plates.length}</span></button>${pTabs.map((id) => `<span class="ptabw${pTab === id ? " on" : ""}"><button type="button" role="tab" class="ptab" data-ptab="${id}" aria-selected="${pTab === id}">${esc(byId.get(id).sample)}</button><button type="button" class="pclose" data-pclose="${id}" aria-label="Close ${esc(byId.get(id).sample)}" title="Close tab">×</button></span>`).join("")}</div>${pTabs.length ? `<span class="parrs" hidden><button type="button" class="parr" data-parr="-1" aria-label="Show earlier plate tabs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="parr" data-parr="1" aria-label="Show later plate tabs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></span>` : ""}</div>`;
     let body;
     if (!pTab) {
       const sth = (k, label, cls, title) => `<th${cls ? ` class="${cls}"` : ""}${title ? ` title="${title}"` : ""}${sortK === k ? ` aria-sort="${sortDir > 0 ? "ascending" : "descending"}"` : ""}><button type="button" class="sortb" data-sort="${k}">${label}<span class="ar" aria-hidden="true">${sortK === k ? (sortDir > 0 ? "▲" : "▼") : "↕"}</span></button></th>`;
@@ -13503,6 +13522,7 @@ function renderReport() {
   RP.innerHTML = h;
   const row = RP.querySelector("#rPlates .ptabs");
   if (row) { row.scrollLeft = sl; const on = row.querySelector(".ptabw.on"); if (on && (on.offsetLeft < row.scrollLeft || on.offsetLeft + on.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollLeft = on.offsetLeft - 8; }
+  tabArrows();
 }
 
 /* advanced analytics: Hurlbert rarefied richness, Shannon, Simpson, rarefaction curves, one random rarefied draw, Bray–Curtis */
@@ -13645,7 +13665,9 @@ const benchChange = (e) => {
   if (t.dataset.bref != null) { bench.ref[t.dataset.bref] = t.value; if (!t.value) bench.ref[t.dataset.bref] = "__none__"; benchChanged(); return; }
 };
 RP.addEventListener("change", benchChange);
-let fqTimer = 0;
+let fqTimer = 0, arrRaf = 0;
+RP.addEventListener("scroll", (e) => { if (e.target.matches && e.target.matches("#rPlates .ptabs")) { cancelAnimationFrame(arrRaf); arrRaf = requestAnimationFrame(tabArrows); } }, true);
+window.addEventListener("resize", () => { cancelAnimationFrame(arrRaf); arrRaf = requestAnimationFrame(tabArrows); });
 RP.addEventListener("input", (e) => { if (e.target.id !== "fQ") return; const v = e.target.value; clearTimeout(fqTimer);
   fqTimer = setTimeout(() => { flt.q = v; divDepth = null; renderReport(); const x = RP.querySelector("#fQ"); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 180); });
 SETP.addEventListener("change", benchChange);
@@ -13660,6 +13682,8 @@ RP.addEventListener("click", (e) => {
   if (b.dataset.ptab != null) { const id = b.dataset.ptab; closedTabs.delete(id); if (id && !pTabs.includes(id)) pTabs.push(id); pTab = id; renderReport(); const t = RP.querySelector(`.ptab[data-ptab="${id}"]`); if (t) { t.focus({ preventScroll: true }); (t.closest(".ptabw") || t).scrollIntoView({ block: "nearest", inline: "nearest" }); } return; }
   if (b.dataset.settab) { setTab = b.dataset.settab; renderReport(); return; }
   if (b.dataset.pane) { pane = b.dataset.pane; try { localStorage.setItem("mouldbuster-pane", pane); } catch (e) {} renderReport(); const t = RP.querySelector(`.vtab[data-pane="${pane}"]`); if (t) t.focus(); return; }
+  if (b.dataset.parr) { const row = RP.querySelector("#rPlates .ptabs"), all = row && row.querySelector('.ptab[data-ptab=""]');
+    if (row) row.scrollBy({ left: +b.dataset.parr * Math.max(120, (row.clientWidth - (all ? all.offsetWidth : 0)) * .8), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
   if (b.hasAttribute("data-fopen")) { fOpen = !fOpen; if (!fOpen) fMore = false; renderReport(); const x = RP.querySelector(fOpen ? "#fQ" : "[data-fopen]"); if (x) x.focus(); return; }
   if (b.hasAttribute("data-fmore")) { fMore = !fMore; renderReport(); const x = RP.querySelector("[data-fmore]"); if (x) x.focus(); return; }
   if (b.hasAttribute("data-fgrp")) { grpB = !grpB; renderReport(); const x = RP.querySelector("[data-fgrp]"); if (x) x.focus(); return; }

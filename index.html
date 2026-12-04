@@ -1186,6 +1186,19 @@ header .modelchip { border-radius: 10px; height: var(--hdr-h); box-sizing: borde
 #report #rPlates .ptabw { position: relative; padding-left: 6px; }
 #report #rPlates .ptabw::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--line); box-shadow: 1px 0 2px rgba(0,0,0,.12); }
 @media (prefers-reduced-motion: reduce) { #report #rPlates .parr { transition: none; } }
+/* Whole plate tab bar slightly darker; "All plates" keeps the panel colour (rule above) */
+#report #rPlates { --ptab-shade: #000; --ptab-a: 5%; --ptab-h: 8%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #report #rPlates { --ptab-a: 32%; --ptab-h: 20%; } }
+:root[data-theme="dark"] #report #rPlates { --ptab-a: 32%; --ptab-h: 20%; }
+#report #rPlates .ptabbar, #report #rPlates .parrs { background: color-mix(in srgb, var(--ptab-shade) var(--ptab-a), var(--panel)); }
+#report #rPlates .ptabw:hover { background: color-mix(in srgb, var(--ptab-shade) var(--ptab-h), var(--panel)); }
+/* KPI tiles: compact, every tile in one row on screens wider than a phone */
+@media (min-width: 761px) {
+  #report .kpis { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  #report .kpi { padding: 7px 10px 8px; border-radius: 9px; }
+  #report .kpi b { font-size: 1.22rem; line-height: 1.25; }
+  #report .kpi span { display: block; font-size: .72rem; line-height: 1.25; }
+}
 
 </style>
 

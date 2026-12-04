@@ -1119,6 +1119,60 @@ header .modelchip { border-radius: 10px; height: var(--hdr-h); box-sizing: borde
 :is(#report, #mbSettings) .ochart .thlab { position: absolute; bottom: calc(100% + 2px); left: 0; transform: translateX(-50%); font-family: var(--font-data); font-size: .66rem; white-space: nowrap; color: var(--muted); }
 :is(#report, #mbSettings) .ochart .thlab.r { transform: translateX(calc(-100% + 4px)); }
 :is(#report, #mbSettings) .ochart .thlab.l { transform: translateX(-4px); }
+/* Overview: one Download menu instead of a row of export buttons */
+#report .dlmenu { position: relative; }
+#report .dlmenu > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); cursor: pointer; user-select: none; }
+#report .dlmenu > summary::-webkit-details-marker { display: none; }
+#report .dlmenu > summary:hover { background: var(--bg); }
+#report .dlmenu .dli { width: 15px; height: 15px; }
+#report .dlmenu .chev { font-size: .7rem; color: var(--muted); transition: transform .15s; }
+#report .dlmenu[open] .chev { transform: rotate(180deg); }
+#report .dlpop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(320px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 2px; }
+#report .dlpop button { display: flex; align-items: flex-start; gap: 10px; text-align: left; border: 0; background: none; padding: 8px 10px; border-radius: 7px; font-weight: 400; width: 100%; }
+#report .dlpop button:hover:not(:disabled), #report .dlpop button:focus-visible { background: var(--bg); }
+#report .dlpop button:disabled { opacity: .5; cursor: default; }
+#report .dlpop .xi { width: 22px; height: 22px; flex: none; margin-top: 1px; color: var(--muted); }
+#report .dlpop b { display: block; font-family: var(--font-display); font-weight: 500; font-size: .9rem; color: var(--fg); }
+#report .dlpop small { display: block; font-size: .78rem; color: var(--muted); line-height: 1.35; }
+/* Overview: Filter button, filter bar, chips, sortable headings, building groups */
+#report .rtools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+#report .fbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); cursor: pointer; transition: background .15s, border-color .15s; }
+#report .fbtn:hover { background: var(--bg); }
+#report .fbtn .fni { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: transform .2s; }
+#report .fbtn:hover .fni { transform: translateY(1px); }
+#report .fbtn:active .fni { transform: translateY(2px) scale(.92); }
+#report .fbtn[aria-expanded="true"], #report .fbtn.on { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); border-color: var(--accent); }
+#report .fcnt { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: .72rem; font-weight: 700; }
+#report #rPlates .fbar2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, var(--panel)); font-size: .85rem; }
+#report #rPlates .fbar2 input[type=search] { width: 240px; max-width: 100%; padding: 5px 9px; font-size: .85rem; margin: 0; }
+#report #rPlates .fbar2 input[type=number] { width: 70px; padding: 4px 8px; font-size: .85rem; margin: 0; }
+#report #rPlates .fgrp2 { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#report #rPlates .fl2 { color: var(--muted); }
+#report #rPlates .fchip2 { padding: 3px 10px; font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--fg); }
+#report #rPlates .fchip2[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); border-color: var(--accent); }
+#report #rPlates .fmore { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; font-size: .85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); }
+#report #rPlates .fmore[aria-expanded="true"], #report #rPlates .fmore[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); border-color: var(--accent); }
+#report #rPlates .fmore .chev { font-size: .7rem; color: var(--muted); }
+#report #rPlates .fpop { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 18px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+#report #rPlates .fpop h3 { margin: 0 0 6px; font-size: .85rem; }
+#report #rPlates .fpop .chkl { display: flex; margin: 3px 0; font-size: .85rem; }
+#report #rPlates .fpop .fsp { max-height: 220px; overflow-y: auto; }
+#report #rPlates .fpop .sdot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 2px; }
+#report #rPlates .fact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+#report #rPlates .fact b { color: var(--fg); }
+#report #rPlates .fx { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); color: var(--fg); font-size: .8rem; cursor: pointer; }
+#report #rPlates .fx::after { content: "×"; font-size: .95rem; color: var(--muted); }
+#report #rPlates .fx:hover::after { color: var(--fg); }
+#report #rPlates .fact .linkish { border: 0; background: none; padding: 2px 0; min-height: 0; font-size: .85rem; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+#report .ptbl .sortb { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; }
+#report .ptbl .sortb:hover { color: var(--fg); }
+#report .ptbl .sortb .ar { opacity: .35; font-size: .8em; }
+#report .ptbl th[aria-sort] .sortb { color: var(--fg); }
+#report .ptbl th[aria-sort] .ar { opacity: 1; color: var(--accent); }
+#report .ptbl th.num .sortb { flex-direction: row-reverse; }
+#report .ptbl .grow td { background: color-mix(in srgb, var(--bg) 70%, var(--panel)); font-weight: 600; font-size: .85rem; }
+#report .ptbl .fnone { padding: 18px 14px; }
+@media (prefers-reduced-motion: reduce) { #report .fbtn .fni { transition: none; } }
 
 </style>
 
@@ -12209,7 +12263,7 @@ header .modelchip { border-radius: 10px; height: var(--hdr-h); box-sizing: borde
   }
   const today = () => { const d = new Date(), z = (v) => String(v).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
   const hhmm = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0"); };
-  async function exportAs(kind) {
+  async function exportAs(kind, only) {
     showExportMenu(false); syncCur();
     try {
       if (kind === "zip") {
@@ -12233,7 +12287,7 @@ header .modelchip { border-radius: 10px; height: var(--hdr-h); box-sizing: borde
         const d = dataFor(tp); name = `${d.stem}-result.${fmt}`;
         blob = fmt === "xlsx" ? buildXlsx(d) : fmt === "docx" ? buildDocx([d], [await markedUp(tp, 1600)]) : buildPdf([d], [await markedUp(tp, 1600)]);
       } else if (scope === "s") { // every plate: its species, most colonies first
-        const list = plates.filter((p) => p.status === "ready" && p.edit);
+        const list = only ? only.map((id) => plates.find((p) => p.id === id)).filter((p) => p && p.status === "ready" && p.edit) : plates.filter((p) => p.status === "ready" && p.edit);
         if (!list.length) return;
         const ds = list.map(dataFor); name = `plates-${today()}-by-sample.${fmt}`;
         if (fmt === "xlsx") blob = buildXlsxBySample(ds);
@@ -12243,7 +12297,7 @@ header .modelchip { border-radius: 10px; height: var(--hdr-h); box-sizing: borde
           blob = fmt === "docx" ? buildDocx(ds, pics) : buildPdf(ds, pics);
         }
       } else { // all plates: the species list
-        const list = plates.filter((p) => p.status === "ready" && p.edit);
+        const list = only ? only.map((id) => plates.find((p) => p.id === id)).filter((p) => p && p.status === "ready" && p.edit) : plates.filter((p) => p.status === "ready" && p.edit);
         if (!list.length) return;
         const t = speciesTable(list); name = `plates-${today()}-species.${fmt}`;
         blob = fmt === "xlsx" ? buildXlsxList(t) : fmt === "docx" ? buildDocx([], [], t) : buildPdf([], [], t);
@@ -13290,22 +13344,51 @@ function plateCard(d, pl, allN, bySample) {
       <span class="pc-gap"></span><div class="xbtns"><span>Download</span><button type="button" data-x="p-xlsx@${d.id}">Excel</button><button type="button" data-x="p-docx@${d.id}" title="Includes the marked-up photo and every colony">Word</button><button type="button" data-x="p-pdf@${d.id}" title="Includes the marked-up photo and every colony">PDF</button></div></div>
   </div>`;
 }
+const XLSX_ICON = `<svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#1d6f42"/><path d="M8 7l8 10M16 7L8 17" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const ZIP_ICON = `<svg class="xi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z"/><path d="M14 2.5V7h4.5"/><path d="M10 4.5h1.5M10 7.5h1.5M10 10.5h1.5M10 13.5h1.5" stroke-linecap="round"/></svg>`;
+const DL_ICON = `<svg class="dli" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`;
+document.addEventListener("click", (e) => { document.querySelectorAll("details.dlmenu[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll("details.dlmenu[open]").forEach((d) => { d.open = false; d.querySelector("summary").focus(); }); });
+/* Analytics filter and sort: hidden behind the Filter button, kept for this visit only (a reload clears them) */
+const FLT0 = () => ({ q: "", lo: null, hi: null, place: "all", bands: new Set(), bld: new Set(), vis: new Set(), sp: new Set(), ind: new Set() });
+let flt = FLT0(), fOpen = false, fMore = false, sortK = null, sortDir = 1, grpB = false, shownIds = null;
+const fCount = () => (flt.q.trim() ? 1 : 0) + (flt.lo != null || flt.hi != null ? 1 : 0) + (flt.place !== "all" ? 1 : 0) + flt.bands.size + flt.bld.size + flt.vis.size + flt.sp.size + flt.ind.size;
+const FUNNEL = `<svg class="fni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>`;
+const IND_NAMES = { health: "Health-flagged taxa", moist: "Moisture indicators", above: "Indicator above its outdoor plate", unchecked: "Not checked by hand yet" };
+const bldName = (s) => bcode(s).toUpperCase(), visName = (s) => visit(s) || "no visit";
 function renderReport() {
   const r = P() ? P().report() : { plates: [], table: null, bySample: [] };
-  const ready = r.plates.filter((p) => p.status === "ready"), checked = r.plates.filter((p) => p.checked).length;
-  const S = (r.bySample || []).map((d) => ({ ...d, c: Object.fromEntries(d.counts) }));
-  const byId = new Map(S.map((d) => [d.id, d]));
+  const checked = r.plates.filter((p) => p.checked).length;
+  const Sall = (r.bySample || []).map((d) => ({ ...d, c: Object.fromEntries(d.counts) }));
+  const byId = new Map(Sall.map((d) => [d.id, d])), pOf = new Map(r.plates.map((p) => [p.id, p]));
   // species in a fixed order (colour group, then most colonies overall): colour never follows a filter
-  const tot = {}; S.forEach((d) => d.counts.forEach(([k, n]) => { tot[k] = (tot[k] || 0) + n; }));
+  const tot = {}; Sall.forEach((d) => d.counts.forEach(([k, n]) => { tot[k] = (tot[k] || 0) + n; }));
   const SP = Object.keys(tot).sort((a, b) => groupOf(a) - groupOf(b) || tot[b] - tot[a]);
   const flagN = (d) => d.counts.reduce((a, [k, n]) => a + (isFlag(k) ? n : 0), 0);
   const moistN = (d) => d.counts.reduce((a, [k, n]) => a + (isMoist(k) ? n : 0), 0);
-  const cols = ready.reduce((a, p) => a + (p.n || 0), 0), mic = ready.reduce((a, p) => a + p.mic, 0), fl = S.reduce((a, d) => a + flagN(d), 0), wn = S.reduce((a, d) => a + moistN(d), 0);
-  const bySample = new Map(S.map((d) => [d.sample, d]));
+  const bySample = new Map(Sall.map((d) => [d.sample, d]));
   // UBA 2024: an indicator species on an indoor plate, absent or fewer on its outdoor plate, points to an indoor source
   const above = (d, ref) => { const o = ref && bySample.get(ref.sample); if (!o) return null;
     return d.counts.filter(([k, n]) => isMoist(k) && n > (o.c[k] || 0)).map(([k, n]) => `${k}: ${n} vs. ${o.c[k] || 0}`); };
-  let h = `<div class="kpis"><div class="kpi"><b>${ready.length}</b><span>plates read</span></div><div class="kpi"><b>${checked}</b><span>plates checked by hand</span></div>
+  const allN = Sall.map((d) => ({ sample: d.sample, n: d.n })), refFor = (d) => refOf(d.sample, allN);
+  // the filter: every view below obeys it; outdoor plates that are hidden still count for the indoor/outdoor ratio
+  const fq = flt.q.trim().toLowerCase(), nF = fCount();
+  const keep = (d) => (!fq || d.sample.toLowerCase().includes(fq)) && (flt.lo == null || d.n >= flt.lo) && (flt.hi == null || d.n <= flt.hi)
+    && (flt.place === "all" || (flt.place === "out") === isOutdoor(d.sample)) && (!flt.bands.size || flt.bands.has(bandOf(perM3(d.n))))
+    && (!flt.bld.size || flt.bld.has(bldName(d.sample))) && (!flt.vis.size || flt.vis.has(visName(d.sample))) && (!flt.sp.size || [...flt.sp].some((k) => d.c[k]))
+    && (!flt.ind.has("health") || flagN(d) > 0) && (!flt.ind.has("moist") || moistN(d) > 0) && (!flt.ind.has("unchecked") || !d.checked)
+    && (!flt.ind.has("above") || (above(d, refFor(d)) || []).length > 0);
+  const ioOf = (d) => { const ref = refFor(d); return ref && ref.n ? d.n / ref.n : -1; };
+  const SV = { sample: (d) => d.sample, n: (d) => d.n, io: ioOf, ind: (d) => flagN(d) + moistN(d), chk: (d) => (d.checked ? 1e6 : 0) + ((pOf.get(d.id) || {}).mic || 0) };
+  SV.m3 = SV.band = SV.n;
+  const order = Sall.map((d, i) => i).filter((i) => keep(Sall[i]));
+  if (sortK && SV[sortK]) order.sort((a, b) => { const x = SV[sortK](Sall[a]), y = SV[sortK](Sall[b]); return (typeof x === "string" ? x.localeCompare(y, undefined, { numeric: true }) : x - y) * sortDir || a - b; });
+  const S = order.map((i) => Sall[i]);
+  shownIds = nF ? S.map((d) => d.id) : null;
+  // KPIs count the plates shown
+  const cols = S.reduce((a, d) => a + d.n, 0), mic = S.reduce((a, d) => a + ((pOf.get(d.id) || {}).mic || 0), 0), fl = S.reduce((a, d) => a + flagN(d), 0), wn = S.reduce((a, d) => a + moistN(d), 0);
+  const chkS = S.filter((d) => d.checked).length, readyN = nF ? S.length : r.plates.filter((p) => p.status === "ready").length;
+  let h = `<div class="kpis"><div class="kpi"><b>${readyN}</b><span>${nF ? `plates shown, of ${Sall.length} read` : "plates read"}</span></div><div class="kpi"><b>${nF ? chkS : checked}</b><span>plates checked by hand</span></div>
     <div class="kpi"><b>${cols}</b><span>colonies (CFU)</span></div><div class="kpi"><b>${mic}</b><span>colonies confirmed by microscopy</span></div>
     <div class="kpi"><b>${specimens.length}</b><span>specimens without a plate</span></div>${flags.health ? `<div class="kpi"><b${fl ? ' class="flagk"' : ""}>${fl}</b><span>colonies of health-flagged taxa</span></div>` : ""}${moistOn() ? `<div class="kpi"><b${wn ? ' class="wetk"' : ""}>${wn}</b><span>colonies of moisture indicators</span></div>` : ""}</div>`;
   const MAX = Math.max(10, Math.ceil(Math.max(0, ...S.map((d) => d.n)) / 10) * 10);
@@ -13316,7 +13399,6 @@ function renderReport() {
   };
   const trust = (p, n) => `<span class="trust" title="${p.checked ? "Checked by hand" : "Not checked by hand yet"} · ${p.mic} of ${n} colonies confirmed by microscopy"><span class="chk${p.checked ? " ok" : ""}">${p.checked ? "✓" : ""}</span><span class="meter"><span style="width:${n ? p.mic / n * 100 : 0}%"></span></span>${p.mic}/${n}</span>`;
   const seg2 = `<div class="seg2" role="group" aria-label="Bars show"><button type="button" data-scale="cfu" aria-pressed="${scale === "cfu"}">Absolute abundance</button><button type="button" data-scale="pct" aria-pressed="${scale === "pct"}">Relative abundance</button></div>`;
-  const allN = S.map((d) => ({ sample: d.sample, n: d.n }));
   // plates: "All plates" lists them, each sample opens its own tab
   if (r.plates.length) {
     pTabs = [...byId.keys()].filter((id) => !closedTabs.has(id) || id === pTab); // every read plate gets a tab until closed; the sample name reopens it
@@ -13325,18 +13407,57 @@ function renderReport() {
     const tabs = `<div class="ptabs" role="tablist" aria-label="Plates"><button type="button" role="tab" class="ptab" data-ptab="" aria-selected="${!pTab}">All plates<span class="cnt">${r.plates.length}</span></button>${pTabs.map((id) => `<span class="ptabw${pTab === id ? " on" : ""}"><button type="button" role="tab" class="ptab" data-ptab="${id}" aria-selected="${pTab === id}">${esc(byId.get(id).sample)}</button><button type="button" class="pclose" data-pclose="${id}" aria-label="Close ${esc(byId.get(id).sample)}" title="Close tab">×</button></span>`).join("")}</div>`;
     let body;
     if (!pTab) {
-      body = `<div class="tablewrap"><table class="ptbl"><thead><tr><th>Sample</th><th class="compo">Composition</th><th class="num">CFU</th><th class="num">CFU/m³</th><th>Air load</th><th class="num" title="Indoor plate against its outdoor plate">Vs. outdoors</th>${indOn() ? `<th title="Health flag, moisture indicators and baseline fungi, as switched on in Settings. Hover an icon for the species.">Indicators</th>` : ""}<th>Checked · microscopy</th></tr></thead><tbody>
-      ${r.plates.map((p) => { const d = byId.get(p.id);
+      const sth = (k, label, cls, title) => `<th${cls ? ` class="${cls}"` : ""}${title ? ` title="${title}"` : ""}${sortK === k ? ` aria-sort="${sortDir > 0 ? "ascending" : "descending"}"` : ""}><button type="button" class="sortb" data-sort="${k}">${label}<span class="ar" aria-hidden="true">${sortK === k ? (sortDir > 0 ? "▲" : "▼") : "↕"}</span></button></th>`;
+      const NC = 7 + (indOn() ? 1 : 0), unread = nF ? [] : r.plates.filter((p) => !byId.has(p.id));
+      const rowOf = (p) => { const d = byId.get(p.id);
         if (!d) return `<tr><td>${esc(p.sample)}</td><td colspan="${6 + (indOn() ? 1 : 0)}" class="muted">${statusOf(p)}</td></tr>`;
         const ref = refOf(d.sample, allN);
         return `<tr><td><button type="button" class="linkbtn2 samp" data-ptab="${p.id}">${esc(d.sample)}</button>${isOutdoor(d.sample) ? ` <span class="altag">outdoor</span>` : ""}</td><td class="compo"><div class="mini">${stack(d, scale)}</div></td><td class="num">${d.n}</td><td class="num">${fmtM3(perM3(d.n))}</td><td>${bandChip(d.n)}</td>
-          <td class="num">${ref && ref.n ? (ioLim() && d.n / ref.n > ioLim() ? `<span class="abv io" title="against ${esc(ref.sample)}: above the indoor/outdoor limit of ${ioLim()}">${(d.n / ref.n).toFixed(1)}×</span>` : `<span title="against ${esc(ref.sample)}">${(d.n / ref.n).toFixed(1)}×</span>`) : `<span class="muted">–</span>`}</td>${indOn() ? `<td>${indIcons(d, ref, bySample)}</td>` : ""}<td>${trust(p, d.n)}</td></tr>`; }).join("")}
-      </tbody></table></div><div class="rbody"><p class="muted">${scale === "pct" ? "Relative abundance: every bar is 100 % of its plate." : "Absolute abundance: all bars share one CFU scale."} Hover a segment for its count; click a sample for its species list.</p></div>`;
+          <td class="num">${ref && ref.n ? (ioLim() && d.n / ref.n > ioLim() ? `<span class="abv io" title="against ${esc(ref.sample)}: above the indoor/outdoor limit of ${ioLim()}">${(d.n / ref.n).toFixed(1)}×</span>` : `<span title="against ${esc(ref.sample)}">${(d.n / ref.n).toFixed(1)}×</span>`) : `<span class="muted">–</span>`}</td>${indOn() ? `<td>${indIcons(d, ref, bySample)}</td>` : ""}<td>${trust(p, d.n)}</td></tr>`; };
+      let rows;
+      if (!S.length && nF) rows = `<tr><td colspan="${NC}" class="muted fnone">No plates match the filters. Remove one above.</td></tr>`;
+      else if (grpB) { const g = new Map(); S.forEach((d) => { const k = bldName(d.sample); if (!g.has(k)) g.set(k, []); g.get(k).push(d); });
+        rows = [...g].map(([k, ds]) => { const t = ds.reduce((a, d) => a + d.n, 0);
+          return `<tr class="grow"><td colspan="2">${esc(k)} <span class="muted">· ${ds.length} plate${ds.length === 1 ? "" : "s"}</span></td><td class="num">${t}</td><td class="num" title="Mean CFU/m³ of these plates">${fmtM3(perM3(t / ds.length))} <span class="muted">mean</span></td><td colspan="${NC - 4}"></td></tr>` + ds.map((d) => rowOf(pOf.get(d.id))).join(""); }).join("") + unread.map(rowOf).join(""); }
+      else rows = (sortK || nF ? [...S.map((d) => pOf.get(d.id)), ...unread] : r.plates).map(rowOf).join("");
+      body = `<div class="tablewrap"><table class="ptbl"><thead><tr>${sth("sample", "Sample")}<th class="compo">Composition</th>${sth("n", "CFU", "num")}${sth("m3", "CFU/m³", "num")}${sth("band", "Air load")}${sth("io", "Vs. outdoors", "num", "Indoor plate against its outdoor plate")}${indOn() ? sth("ind", "Indicators", "", "Health flag, moisture indicators and baseline fungi, as switched on in Settings. Hover an icon for the species.") : ""}${sth("chk", "Checked · microscopy")}</tr></thead><tbody>${rows}</tbody></table></div><div class="rbody"><p class="muted">${scale === "pct" ? "Relative abundance: every bar is 100 % of its plate." : "Absolute abundance: all bars share one CFU scale."} Hover a segment for its count; click a sample for its species list; click a column heading to sort.</p></div>`;
     } else {
       body = plateCard(byId.get(pTab), r.plates.find((p) => p.id === pTab) || {}, allN, bySample);
     }
-    h += `<section class="rcard" id="rPlates"><div class="rhead"><h2>Overview</h2>${S.length ? seg2 : ""}<div class="xbtns"><span>All samples</span><button type="button" data-x="s-xlsx" title="Every sample's species, most colonies first, in one sheet">Species by sample (Excel)</button><button type="button" data-x="zip"${checked ? "" : " disabled"}>Corrections (.zip, ${checked} checked)</button></div></div>
-      ${tabs}${body}</section>`;
+    let fbar = "";
+    if (Sall.length && !pTab) {
+      const chips = [];
+      if (fq) chips.push(["q", "", `Search "${flt.q.trim()}"`]);
+      if (flt.lo != null || flt.hi != null) chips.push(["cfu", "", `CFU ${flt.lo ?? 0}–${flt.hi ?? "any"}`]);
+      if (flt.place !== "all") chips.push(["place", "", flt.place === "out" ? "Outdoor plates" : "Indoor plates"]);
+      flt.bands.forEach((b) => chips.push(["bands", b, bench.names[b] || "Band " + (b + 1)]));
+      flt.bld.forEach((v) => chips.push(["bld", v, "Building " + v])); flt.vis.forEach((v) => chips.push(["vis", v, "Visit " + v]));
+      flt.sp.forEach((v) => chips.push(["sp", v, v.replace(/\s*\(formerly [^)]*\)/, "")])); flt.ind.forEach((v) => chips.push(["ind", v, IND_NAMES[v]]));
+      if (fOpen) {
+        const blds = [...new Set(Sall.map((d) => bldName(d.sample)))].sort(), viss = [...new Set(Sall.map((d) => visName(d.sample)))].sort();
+        const box = (attr, v, on, label) => `<label class="chkl"><input type="checkbox" data-${attr}="${esc(v)}"${on ? " checked" : ""}> ${label}</label>`;
+        const inds = [...(flags.health ? ["health"] : []), ...(moistOn() ? ["moist", "above"] : []), "unchecked"];
+        fbar += `<div class="fbar2" role="group" aria-label="Filter plates">
+          <input type="search" id="fQ" placeholder="Search sample, building, room, visit" aria-label="Search samples" value="${esc(flt.q)}">
+          <span class="fgrp2"><span class="fl2">CFU</span><input type="number" id="cfuMin" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="CFU from" value="${flt.lo ?? ""}"><span class="fl2">to</span><input type="number" id="cfuMax" min="0" step="1" inputmode="numeric" placeholder="any" aria-label="CFU to" value="${flt.hi ?? ""}"></span>
+          <span class="seg2 fseg" role="group" aria-label="Indoor or outdoor">${[["all", "All"], ["in", "Indoor"], ["out", "Outdoor"]].map(([k, t]) => `<button type="button" data-fplace="${k}" aria-pressed="${flt.place === k}">${t}</button>`).join("")}</span>
+          <span class="fgrp2" role="group" aria-label="Air load"><span class="fl2">Air load</span>${bench.names.map((nm, i) => `<button type="button" class="fchip2" data-fband="${i}" aria-pressed="${flt.bands.has(i)}">${esc(nm)}</button>`).join("")}</span>
+          <button type="button" class="fmore" data-fmore aria-expanded="${fMore}">More filters<span class="chev" aria-hidden="true">▾</span></button>
+          <button type="button" class="fmore" data-fgrp aria-pressed="${grpB}">Group by building</button></div>`;
+        if (fMore) fbar += `<div class="fpop">
+          <div><h3>Building</h3>${blds.map((v) => box("fbld", v, flt.bld.has(v), esc(v))).join("")}</div>
+          <div><h3>Visit</h3>${viss.map((v) => box("fvis", v, flt.vis.has(v), esc(v))).join("")}</div>
+          <div><h3>Species on the plate</h3><div class="fsp">${SP.map((k) => box("fsp", k, flt.sp.has(k), `<span class="sdot" style="background:${colOf(k)}"></span>${esc(k.replace(/\s*\(formerly [^)]*\)/, ""))}`)).join("")}</div></div>
+          <div><h3>Indicators and checks</h3>${inds.map((k) => box("find", k, flt.ind.has(k), IND_NAMES[k])).join("")}</div></div>`;
+      }
+      if (chips.length || fOpen) fbar += `<div class="fact"><span>Showing <b>${S.length}</b> of ${Sall.length} plates${chips.length ? " here and in the views below" : ""}</span>${chips.map(([k, v, t]) => `<button type="button" class="fx" data-fchip="${k}|${esc(String(v))}" aria-label="Remove filter: ${esc(t)}">${esc(t)}</button>`).join("")}${chips.length ? `<button type="button" class="linkish" data-fclear>Clear all</button>` : ""}</div>`;
+    }
+    const fbtn = Sall.length ? `<button type="button" class="fbtn${nF ? " on" : ""}" data-fopen aria-expanded="${fOpen}" aria-label="${nF ? `Filter, ${nF} active` : "Filter"}">${FUNNEL}Filter${nF ? `<span class="fcnt">${nF}</span>` : ""}</button>` : "";
+    const xl = (only, title, sub) => `<button type="button" role="menuitem" data-x="s-xlsx"${only ? " data-only" : ""}>${XLSX_ICON}<span><b>${title}</b><small>${sub}</small></span></button>`;
+    h += `<section class="rcard" id="rPlates"><div class="rhead"><h2>Overview</h2>${Sall.length ? seg2 : ""}<div class="rtools">${fbtn}<details class="dlmenu"><summary>${DL_ICON}Download<span class="chev" aria-hidden="true">▾</span></summary><div class="dlpop" role="menu" aria-label="Download">
+      ${nF ? xl(true, `Download as .xlsx · ${S.length} shown plate${S.length === 1 ? "" : "s"}`, "The plates the filter shows, in this order") + xl(false, `Download as .xlsx · all ${Sall.length} plates`, "Every sample's species, most colonies first") : xl(false, "Download as .xlsx", "Every sample's species, most colonies first, in one sheet")}
+      <button type="button" role="menuitem" data-x="zip"${checked ? "" : " disabled"}>${ZIP_ICON}<span><b>Corrections (.zip)</b><small>${checked ? `${checked} plate${checked === 1 ? "" : "s"} checked by hand, for retraining` : "Check a plate by hand first"}</small></span></button></div></details></div></div>
+      ${tabs}${fbar}${body}</section>`;
   }
   // one pane for everything else: a tab per view, short title when hidden, full title when open
   const views = [];
@@ -13346,15 +13467,17 @@ function renderReport() {
         return `<div class="lab">${esc(d.sample)}${isOutdoor(d.sample) ? "<small>outdoor</small>" : ""}</div><div class="lane" data-air="${esc(d.sample)}|${d.n}|${ref ? esc(ref.sample) + "|" + ref.n : ""}"><div class="lbg">${bandsHTML(false)}</div>${bmark(d.n, ref ? ref.n : null)}</div>`; }).join("")}<div></div>${bticks()}</div>
       <div class="bkey"><span><i class="k-pt"></i>plate</span><span><i class="k-ci"></i>95 % range from the count</span><span><i class="k-out"></i>its outdoor plate</span></div>
       <p class="muted">Logarithmic scale: each step to the right is ten times more mould in the air. With ${bench.vol} L of air one colony is ${fmtM3(perM3(1))} CFU/m³, so "${esc(bench.names[0])}" ends at ${Math.ceil(bench.lim[0] * bench.vol / 1000)} colonies and "${esc(bench.names[NB() - 1])}" starts at ${Math.ceil(bench.lim[NB() - 2] * bench.vol / 1000)}. Counts are not corrected for colonies landing on top of each other, so dense plates read low. These bands describe the amount of mould in the air; they are not health limits.</p></div>` });
-  if (r.table) {
-    const t = r.table;
+  if (r.table && S.length) {
+    const t0 = r.table, t = !nF && !sortK ? t0 : (() => { const cols = (row) => order.map((i) => row[1 + i]);
+      const rows = t0.rows.map((row) => { const v = cols(row); return [row[0], ...v, v.reduce((a, x) => a + x, 0)]; }).filter((row) => row[row.length - 1] > 0);
+      const tv = cols(t0.total); return { ...t0, plates: order.map((i) => t0.plates[i]), rows, total: [t0.total[0], ...tv, tv.reduce((a, x) => a + x, 0)] }; })();
     // benchmark thresholds as dashed lines, only those a plate has reached (absolute scale only)
     const maxN = Math.max(0, ...S.map((d) => d.n));
     const thr = scale === "pct" ? [] : bench.lim.map((l, i) => ({ l, i, c: l * bench.vol / 1000 })).filter((x) => x.c <= maxN && x.c <= MAX);
     const ticks = scale === "pct" ? ["0%", "25%", "50%", "75%", "100%"] : Array.from({ length: Math.min(11, MAX / 10 + 1) }, (_, i) => Math.round(i * MAX / Math.min(10, MAX / 10)));
     views.push({ id: "species", short: "Species", long: "Species across all plates", sub: "",
-      x: `<span>Download</span><button type="button" data-x="a-xlsx">Excel</button><button type="button" data-x="a-docx">Word</button><button type="button" data-x="a-pdf">PDF</button>`,
-      body: `<div class="ovbody" id="rOverview"><div class="chartbar">${seg2}<div class="legend">${SP.map((k) => `<span><i class="sw${isFlag(k) ? " flag" : ""}${isMoist(k) ? " moist" : ""}" style="background-color:${colOf(k)}"></i>${nameCell(k)}</span>`).join("")}</div></div>
+      x: `<span>Download</span>${nF ? `<span>${S.length} shown</span>` : ""}<button type="button" data-x="a-xlsx"${nF ? " data-only" : ""}>Excel</button><button type="button" data-x="a-docx"${nF ? " data-only" : ""}>Word</button><button type="button" data-x="a-pdf"${nF ? " data-only" : ""}>PDF</button>`,
+      body: `<div class="ovbody" id="rOverview"><div class="chartbar">${seg2}<div class="legend">${SP.filter((k) => S.some((d) => d.c[k])).map((k) => `<span><i class="sw${isFlag(k) ? " flag" : ""}${isMoist(k) ? " moist" : ""}" style="background-color:${colOf(k)}"></i>${nameCell(k)}</span>`).join("")}</div></div>
       <div class="ochart${thr.length ? " hasthr" : ""}" role="img" aria-label="Stacked bars: colonies per species on each plate${thr.length ? "; dashed lines: benchmark thresholds" : ""}">${S.map((d, i) => `<span class="lab">${esc(d.sample)}</span><div class="trk">${stack(d, scale)}${thr.map((x) => `<span class="thl" style="left:${x.c / MAX * 100}%">${i ? "" : `<span class="thlab${x.c / MAX > .55 ? " r" : x.c / MAX < .2 ? " l" : ""}">${fmtM3(x.l)} CFU/m³ · ${esc(bench.names[x.i + 1])}</span>`}</span>`).join("")}</div><span class="tot">${d.n} CFU</span>`).join("")}<div class="axis">${ticks.map((x) => `<span>${x}</span>`).join("")}</div></div>
       <div class="rbody"><button type="button" class="disclose" data-tbl aria-expanded="${tblOpen}">${tblOpen ? "▾ Hide" : "▸ Show"} the table</button></div>
       <div${tblOpen ? "" : " hidden"}><div class="tablewrap"><table><thead><tr><th>Species</th>${t.plates.map((p) => `<th class="num">${esc(p)}</th>`).join("")}<th class="num">Total</th><th>Health relevance · flags</th></tr></thead><tbody>
@@ -13368,6 +13491,7 @@ function renderReport() {
     body: `<div class="tablewrap"><table><thead><tr><th>Specimen</th><th>Kind</th><th>Name</th><th>Health relevance</th><th>Saved</th><th></th></tr></thead><tbody>
       ${specimens.map((s) => { const t = TAXON[s.pick]; return `<tr><td>${esc(s.label)}</td><td>${esc((SPEC_KINDS.find((k) => k[0] === s.kind) || [, s.kind])[1])}</td><td>${t ? taxonName(t) : esc(s.name)}${s.score != null ? ` <span class="muted">${Math.round(s.score * 100)}%</span>` : ""}</td><td>${t && t.sev ? `<span class="sev ${t.sev}">${SEV[t.sev]}</span>` : ""}</td><td>${esc(new Date(s.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</td><td>${t ? `<button type="button" class="linkbtn2" data-entry="${t.id}">entry</button> · ` : ""}<button type="button" class="linkbtn2" data-delspec="${s.id}">remove</button></td></tr>`; }).join("")}
       </tbody></table></div><div class="rbody"><p class="muted">Specimens are kept in this browser until you remove them.</p></div>` });
+  if (r.table && !S.length) h += `<section class="rcard"><div class="rbody"><p class="muted">No plates match the filters. Change or clear them with the Filter button in the Overview.</p></div></section>`;
   if (!r.table) h += `<section class="rcard"><div class="rbody"><p class="muted">No plates read yet. Add plate photos on the Plate tab; their species, charts and air load appear here.</p></div></section>`;
   // the chosen view, or the first that makes sense when it has nothing to show yet (the choice itself is kept)
   const shown = views.some((x) => x.id === pane) ? pane : (views.find((x) => x.id === (S.length ? "air" : "spec")) || views[0] || {}).id;
@@ -13507,6 +13631,9 @@ SETP.addEventListener("click", (e) => {
 });
 const benchChange = (e) => {
   const t = e.target;
+  if (t.id === "cfuMin" || t.id === "cfuMax") { const v = t.value === "" ? null : Math.max(0, Math.floor(+t.value)); if (t.id === "cfuMin") flt.lo = v; else flt.hi = v; divDepth = null; renderReport(); return; }
+  { const fs = [["fbld", "bld"], ["fvis", "vis"], ["fsp", "sp"], ["find", "ind"]].find(([a]) => t.dataset[a] != null);
+    if (fs) { const v = t.dataset[fs[0]]; if (t.checked) flt[fs[1]].add(v); else flt[fs[1]].delete(v); divDepth = null; renderReport(); const x = RP.querySelector(`[data-${fs[0]}="${CSS.escape(v)}"]`); if (x) x.focus(); return; } }
   if (t.id === "divDepth") { divDepth = Math.max(1, +t.value || 1); renderReport(); return; }
   if (t.id === "divNoUnk") { divNoUnk = t.checked; divDepth = null; renderReport(); return; }
   if (t.id === "bVol") { bench.vol = Math.max(10, +t.value || 200); benchChanged(); return; }
@@ -13518,6 +13645,9 @@ const benchChange = (e) => {
   if (t.dataset.bref != null) { bench.ref[t.dataset.bref] = t.value; if (!t.value) bench.ref[t.dataset.bref] = "__none__"; benchChanged(); return; }
 };
 RP.addEventListener("change", benchChange);
+let fqTimer = 0;
+RP.addEventListener("input", (e) => { if (e.target.id !== "fQ") return; const v = e.target.value; clearTimeout(fqTimer);
+  fqTimer = setTimeout(() => { flt.q = v; divDepth = null; renderReport(); const x = RP.querySelector("#fQ"); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 180); });
 SETP.addEventListener("change", benchChange);
 RP.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -13530,10 +13660,20 @@ RP.addEventListener("click", (e) => {
   if (b.dataset.ptab != null) { const id = b.dataset.ptab; closedTabs.delete(id); if (id && !pTabs.includes(id)) pTabs.push(id); pTab = id; renderReport(); const t = RP.querySelector(`.ptab[data-ptab="${id}"]`); if (t) { t.focus({ preventScroll: true }); (t.closest(".ptabw") || t).scrollIntoView({ block: "nearest", inline: "nearest" }); } return; }
   if (b.dataset.settab) { setTab = b.dataset.settab; renderReport(); return; }
   if (b.dataset.pane) { pane = b.dataset.pane; try { localStorage.setItem("mouldbuster-pane", pane); } catch (e) {} renderReport(); const t = RP.querySelector(`.vtab[data-pane="${pane}"]`); if (t) t.focus(); return; }
+  if (b.hasAttribute("data-fopen")) { fOpen = !fOpen; if (!fOpen) fMore = false; renderReport(); const x = RP.querySelector(fOpen ? "#fQ" : "[data-fopen]"); if (x) x.focus(); return; }
+  if (b.hasAttribute("data-fmore")) { fMore = !fMore; renderReport(); const x = RP.querySelector("[data-fmore]"); if (x) x.focus(); return; }
+  if (b.hasAttribute("data-fgrp")) { grpB = !grpB; renderReport(); const x = RP.querySelector("[data-fgrp]"); if (x) x.focus(); return; }
+  if (b.dataset.fplace) { flt.place = b.dataset.fplace; divDepth = null; renderReport(); const x = RP.querySelector(`[data-fplace="${b.dataset.fplace}"]`); if (x) x.focus(); return; }
+  if (b.dataset.fband != null) { const i = +b.dataset.fband; if (flt.bands.has(i)) flt.bands.delete(i); else flt.bands.add(i); divDepth = null; renderReport(); const x = RP.querySelector(`[data-fband="${i}"]`); if (x) x.focus(); return; }
+  if (b.dataset.fchip) { const [k, ...rest] = b.dataset.fchip.split("|"), v = rest.join("|");
+    if (k === "q") flt.q = ""; else if (k === "cfu") flt.lo = flt.hi = null; else if (k === "place") flt.place = "all"; else if (k === "bands") flt.bands.delete(+v); else flt[k].delete(v);
+    divDepth = null; renderReport(); const x = RP.querySelector(".fx") || RP.querySelector("[data-fopen]"); if (x) x.focus(); return; }
+  if (b.hasAttribute("data-fclear")) { flt = FLT0(); divDepth = null; renderReport(); const x = RP.querySelector("[data-fopen]"); if (x) x.focus(); return; }
+  if (b.dataset.sort) { const k = b.dataset.sort; if (sortK !== k) { sortK = k; sortDir = 1; } else if (sortDir > 0) sortDir = -1; else sortK = null; renderReport(); const x = RP.querySelector(`[data-sort="${k}"]`); if (x) x.focus(); return; }
   if (b.hasAttribute("data-tbl")) { tblOpen = !tblOpen; renderReport(); return; }
   if (b.hasAttribute("data-redraw")) { seed = (seed * 48271) % 2147483647 || 7; renderReport(); return; }
   if (b.dataset.scale) { scale = b.dataset.scale; renderReport(); return; }
-  if (b.dataset.x) { P() && P().exportAs(b.dataset.x); return; }
+  if (b.dataset.x) { const dm = b.closest("details.dlmenu"); if (dm) dm.open = false; P() && P().exportAs(b.dataset.x, b.hasAttribute("data-only") && shownIds ? shownIds : undefined); return; }
   if (b.dataset.open) { showTab("plate"); P() && P().openPlateById(b.dataset.open); return; }
   if (b.dataset.confirm) { showTab("plate"); Promise.resolve(P() && P().openPlateById(b.dataset.confirm)).then(() => { const c = P() && P().colonies().find((x) => !x.mic); if (c) window.MBK.openColony(c.n); }); return; }
   if (b.dataset.setopen) { openSettings(b.dataset.setopen); return; }

@@ -667,7 +667,7 @@ header .modelbox { grid-column: 3; justify-self: end; }
 :is(#report, #mbSettings) .legend span { display: inline-flex; align-items: center; gap: 6px; }
 :is(#report, #mbSettings) .legend .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 :is(#report, #mbSettings) .ochart { padding: 12px 14px 4px; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px 12px; align-items: center; }
-:is(#report, #mbSettings) .advbox .ochart { padding: 4px 0; }
+:is(#report, #mbSettings) .divbox .ochart { padding: 4px 0; }
 :is(#report, #mbSettings) .ochart .lab { font-size: .85rem; font-weight: 500; white-space: nowrap; }
 :is(#report, #mbSettings) .ochart .tot { font-family: var(--font-data); font-size: .8rem; color: var(--muted); text-align: right; min-width: 3.5em; }
 :is(#report, #mbSettings) .ochart .stack { height: 18px; }
@@ -723,17 +723,17 @@ header .modelbox { grid-column: 3; justify-self: end; }
 :is(#report, #mbSettings) .k-ci { width: 18px; height: 2px; background: var(--fg); display: inline-block; }
 :is(#report, #mbSettings) .k-out { width: 9px; height: 9px; transform: rotate(45deg); border: 2px solid var(--fg); display: inline-block; }
 /* advanced analytics */
-:is(#report, #mbSettings) .advctl { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: .88rem; }
-:is(#report, #mbSettings) .advctl input[type=number] { width: 70px; margin: 0 4px; }
-:is(#report, #mbSettings) .advnote { margin: 12px 14px 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border-radius: 6px; font-size: .88rem; color: var(--fg); }
+:is(#report, #mbSettings) .divctl { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: .88rem; }
+:is(#report, #mbSettings) .divctl input[type=number] { width: 70px; margin: 0 4px; }
+:is(#report, #mbSettings) .divnote { margin: 12px 14px 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border-radius: 6px; font-size: .88rem; color: var(--fg); }
 :is(#report, #mbSettings) .chkl { display: inline-flex; gap: 6px; align-items: center; }
-:is(#report, #mbSettings) .advgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
-:is(#report, #mbSettings) .advbox { padding: 12px 14px 14px; border-bottom: 1px solid var(--line); min-width: 0; }
-:is(#report, #mbSettings) .advgrid .advbox:nth-child(odd) { border-right: 1px solid var(--line); }
-@media (max-width: 1000px) { :is(#report, #mbSettings) .advgrid .advbox:nth-child(odd) { border-right: 0; } }
-:is(#report, #mbSettings) .advbox h3, :is(#report, #mbSettings) .bh3 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 500; font-size: .95rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+:is(#report, #mbSettings) .divgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
+:is(#report, #mbSettings) .divbox { padding: 12px 14px 14px; border-bottom: 1px solid var(--line); min-width: 0; }
+:is(#report, #mbSettings) .divgrid .divbox:nth-child(odd) { border-right: 1px solid var(--line); }
+@media (max-width: 1000px) { :is(#report, #mbSettings) .divgrid .divbox:nth-child(odd) { border-right: 0; } }
+:is(#report, #mbSettings) .divbox h3, :is(#report, #mbSettings) .bh3 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 500; font-size: .95rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 :is(#report, #mbSettings) .bh3 { margin-top: 16px; }
-:is(#report, #mbSettings) .advbox p.muted { margin-top: 8px; font-size: .78rem; }
+:is(#report, #mbSettings) .divbox p.muted { margin-top: 8px; font-size: .78rem; }
 :is(#report, #mbSettings) .divtbl td:first-child, :is(#report, #mbSettings) .divtbl th { white-space: nowrap; }
 :is(#report, #mbSettings) .mini-btn { font-size: .75rem; padding: 2px 8px; border-radius: 6px; font-weight: 400; }
 :is(#report, #mbSettings) .curves { width: 100%; height: auto; display: block; }
@@ -758,8 +758,8 @@ header .modelbox { grid-column: 3; justify-self: end; }
 :is(#report, #mbSettings) .bsrc li { margin: 3px 0; }
 :is(#report, #mbSettings) .bsrc a { color: var(--accent); }
 @media (max-width: 640px) { :is(#report, #mbSettings) th.compo, :is(#report, #mbSettings) td.compo { display: none; } :is(#report, #mbSettings) .ochart { grid-template-columns: max-content minmax(0,1fr); } :is(#report, #mbSettings) .ochart .tot { display: none; } }
-:is(#report, #mbSettings) .advctl label, :is(#report, #mbSettings) .chkl { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; font-size: .88rem; color: var(--fg); }
-:is(#report, #mbSettings) .advctl input[type=checkbox], :is(#report, #mbSettings) .chkl input[type=checkbox] { width: auto; margin: 0; }
+:is(#report, #mbSettings) .divctl label, :is(#report, #mbSettings) .chkl { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; font-size: .88rem; color: var(--fg); }
+:is(#report, #mbSettings) .divctl input[type=checkbox], :is(#report, #mbSettings) .chkl input[type=checkbox] { width: auto; margin: 0; }
 /* Analytics: one pane with switchable views */
 :is(#report, #mbSettings) .vtabs { display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 8px 14px 0; border-bottom: 1px solid var(--line); }
 :is(#report, #mbSettings) .vtab { border: 0; background: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 12px; font-size: .9rem; color: var(--muted); font-weight: 500; margin-bottom: -1px; white-space: nowrap; }
@@ -771,7 +771,7 @@ header .modelbox { grid-column: 3; justify-self: end; }
 :is(#report, #mbSettings) .vbody .ovbody .chartbar { padding-top: 10px; }
 :is(#report, #mbSettings) .vtab.vset { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
 :is(#report, #mbSettings) .vtab .gear { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-:is(#report, #mbSettings) .advbox a { color: var(--accent); }
+:is(#report, #mbSettings) .divbox a { color: var(--accent); }
 :is(#report, #mbSettings) .stabs { padding-top: 4px; }
 :is(#report, #mbSettings) .bh3.first { margin-top: 0; }
 :is(#report, #mbSettings) .vtab.vset[aria-selected="true"] { font-size: .9rem; font-family: inherit; }
@@ -13362,7 +13362,7 @@ function renderReport() {
       <tr class="total">${t.total.map((v, i) => `<td${i ? ' class="num"' : ""}>${esc(v)}</td>`).join("")}<td></td></tr></tbody></table></div></div>
       <div class="rbody"><p class="muted">Colours match the boxes on the plate photo.${flags.health ? " Outlined, striped segments are taxa whose Mouldbuster entry notes a moderate health concern or more." : ""}${moistOn() ? " A blue line under a segment marks a moisture indicator." : ""} Change the flags in Settings (gearwheel at the top). ${t.notes.map(esc).join(" ")}</p></div></div>` });
   }
-  if (S.length) views.push({ id: "adv", short: "Diversity", long: "Diversity and rarefaction", sub: "for comparing plates with different colony counts", body: `<div id="advBody">${pane === "adv" ? advHTML(S, SP, stack) : ""}</div>` });
+  if (S.length) views.push({ id: "adv", short: "Diversity", long: "Diversity and rarefaction", sub: "for comparing plates with different colony counts", body: `<div id="divBody">${pane === "adv" ? advHTML(S, SP, stack) : ""}</div>` });
   if (specimens.length) views.push({ id: "spec", short: `Specimens <span class="cnt">${specimens.length}</span>`, long: `Specimens without a plate <span class="cnt">${specimens.length}</span>`, sub: "",
     x: `<button type="button" data-x="spec-csv">CSV</button>`,
     body: `<div class="tablewrap"><table><thead><tr><th>Specimen</th><th>Kind</th><th>Name</th><th>Health relevance</th><th>Saved</th><th></th></tr></thead><tbody>
@@ -13382,14 +13382,14 @@ function renderReport() {
 }
 
 /* advanced analytics: Hurlbert rarefied richness, Shannon, Simpson, rarefaction curves, one random rarefied draw, Bray–Curtis */
-let advDepth = null, advNoUnk = true;
+let divDepth = null, divNoUnk = true;
 const lnC = (n, k) => { let r = 0; for (let i = 0; i < k; i++) r += Math.log(n - i) - Math.log(i + 1); return r; };
 function expTaxa(cs, n) { const N = cs.reduce((a, c) => a + c[1], 0); if (n > N) return null;
   return cs.reduce((a, [, Ni]) => a + (N - Ni < n ? 1 : 1 - Math.exp(lnC(N - Ni, n) - lnC(N, n))), 0); }
 function advHTML(S, SP, stack) {
-  const cnt = (d) => d.counts.filter(([k]) => !(advNoUnk && isUnk(k)));
+  const cnt = (d) => d.counts.filter(([k]) => !(divNoUnk && isUnk(k)));
   const Ns = S.map((d) => cnt(d).reduce((a, c) => a + c[1], 0)), minN = Math.max(1, Math.min(...Ns.filter((x) => x > 0), Infinity));
-  const n = Math.max(1, advDepth || (isFinite(minN) ? minN : 1));
+  const n = Math.max(1, divDepth || (isFinite(minN) ? minN : 1));
   const rows = S.map((d, i) => { const cs = cnt(d), N = Ns[i], e = expTaxa(cs, n), ps = N ? cs.map((c) => c[1] / N) : [];
     const H = -ps.reduce((a, q) => a + q * Math.log(q), 0), Dv = 1 - ps.reduce((a, q) => a + q * q, 0);
     return `<tr><td>${esc(d.sample)}</td><td class="num">${N}</td><td class="num">${cs.length}</td><td class="num">${e == null ? `<span class="too">too few</span>` : e.toFixed(1)}</td><td class="num">${N ? H.toFixed(2) : "–"}</td><td class="num">${N ? Dv.toFixed(2) : "–"}</td></tr>`; }).join("");
@@ -13418,17 +13418,17 @@ function advHTML(S, SP, stack) {
   const bcm = `<div class="bcm" style="grid-template-columns:max-content repeat(${S.length},minmax(44px,1fr))"><span></span>${S.map((d) => `<span class="h">${esc(d.sample)}</span>`).join("")}` +
     S.map((d, i) => `<span class="h rl">${esc(d.sample)}</span>` + S.map((q, j) => { const v = bc(Pp[i], Pp[j]), a = 1 - v;
       return `<span style="background:color-mix(in srgb, var(--accent) ${Math.round(a * 85)}%, var(--panel));color:${a > .55 ? "var(--accent-fg)" : "var(--fg)"}" title="${esc(d.sample)} vs ${esc(q.sample)}: ${v.toFixed(2)}">${i === j ? "–" : v.toFixed(2)}</span>`; }).join("")).join("") + `</div>`;
-  const unkOnly = advNoUnk && !Ns.some((x) => x > 0) && S.some((d) => d.counts.length);
-  return `${unkOnly ? `<p class="advnote">Every colony on these plates is Unknown, so there is nothing to compare with Unknown left out. Untick "Leave out Unknown", or name or confirm colonies on the Plate tab.</p>` : ""}<div class="advctl"><label>Rarefy to <input type="number" id="advDepth" min="1" step="1" value="${n}"> colonies</label>
-      <label class="chkl"><input type="checkbox" id="advNoUnk"${advNoUnk ? " checked" : ""}> Leave out Unknown</label><span class="muted">smallest plate: ${isFinite(minN) ? minN : 0} colonies</span></div>
-    <div class="advgrid">
-      <div class="advbox"><h3>Diversity per plate</h3><div class="tablewrap"><table class="divtbl"><thead><tr><th>Sample</th><th class="num">Colonies</th><th class="num">Taxa seen</th><th class="num">Taxa at ${n}</th><th class="num">Shannon</th><th class="num">Simpson</th></tr></thead><tbody>${rows}</tbody></table></div>
+  const unkOnly = divNoUnk && !Ns.some((x) => x > 0) && S.some((d) => d.counts.length);
+  return `${unkOnly ? `<p class="divnote">Every colony on these plates is Unknown, so there is nothing to compare with Unknown left out. Untick "Leave out Unknown", or name or confirm colonies on the Plate tab.</p>` : ""}<div class="divctl"><label>Rarefy to <input type="number" id="divDepth" min="1" step="1" value="${n}"> colonies</label>
+      <label class="chkl"><input type="checkbox" id="divNoUnk"${divNoUnk ? " checked" : ""}> Leave out Unknown</label><span class="muted">smallest plate: ${isFinite(minN) ? minN : 0} colonies</span></div>
+    <div class="divgrid">
+      <div class="divbox"><h3>Diversity per plate</h3><div class="tablewrap"><table class="divtbl"><thead><tr><th>Sample</th><th class="num">Colonies</th><th class="num">Taxa seen</th><th class="num">Taxa at ${n}</th><th class="num">Shannon</th><th class="num">Simpson</th></tr></thead><tbody>${rows}</tbody></table></div>
         <p class="muted">Taxa at ${n}: the taxa expected in ${n} colonies (rarefied richness), computed exactly (<a href="#sources-hurlbert1971">Hurlbert 1971</a>), so it does not change between views. Shannon and Simpson use the raw shares.</p></div>
-      <div class="advbox"><h3>Rarefaction curves</h3><svg class="curves" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Rarefaction curves: expected taxa against colonies sampled, one line per plate">${g}</svg>
+      <div class="divbox"><h3>Rarefaction curves</h3><svg class="curves" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Rarefaction curves: expected taxa against colonies sampled, one line per plate">${g}</svg>
         <p class="muted">Expected taxa as colonies are added. A curve still rising at its end means that plate would show more taxa with more colonies. The dashed line is the rarefaction depth.</p></div>
-      <div class="advbox"><h3>Relative abundance, rarefied <button type="button" class="mini-btn" data-redraw>New random draw</button></h3><div class="ochart">${rch}</div>
+      <div class="divbox"><h3>Relative abundance, rarefied <button type="button" class="mini-btn" data-redraw>New random draw</button></h3><div class="ochart">${rch}</div>
         <p class="muted">One random subsample of ${n} colonies per plate. Averaged over many draws these bars equal the raw shares; a single draw shows how much they can wobble at this depth (<a href="#sources-schloss2024b">Schloss 2024</a>).</p></div>
-      <div class="advbox"><h3>How alike are the plates (Bray–Curtis)</h3><div class="tablewrap">${bcm}</div>
+      <div class="divbox"><h3>How alike are the plates (Bray–Curtis)</h3><div class="tablewrap">${bcm}</div>
         <p class="muted">0 = same make-up, 1 = nothing in common, on relative abundance. Darker = more alike.</p></div>
     </div>`;
 }
@@ -13507,8 +13507,8 @@ SETP.addEventListener("click", (e) => {
 });
 const benchChange = (e) => {
   const t = e.target;
-  if (t.id === "advDepth") { advDepth = Math.max(1, +t.value || 1); renderReport(); return; }
-  if (t.id === "advNoUnk") { advNoUnk = t.checked; advDepth = null; renderReport(); return; }
+  if (t.id === "divDepth") { divDepth = Math.max(1, +t.value || 1); renderReport(); return; }
+  if (t.id === "divNoUnk") { divNoUnk = t.checked; divDepth = null; renderReport(); return; }
   if (t.id === "bVol") { bench.vol = Math.max(10, +t.value || 200); benchChanged(); return; }
   if (t.id === "bSet") { const b = BENCH_SETS[t.value]; if (b) { bench.lim = [...b.lim]; bench.names = [...b.names]; bench.texts = [...b.texts]; } else { if (t.value === "custom") setTimeout(() => { const x = SETP.querySelector("[data-blim]"); if (x) x.focus(); }, 0); } benchChanged(); return; }
   if (t.dataset.flag) { flags[t.dataset.flag] = t.checked; saveFlags(); benchChanged(); if (typeof render === "function") render(); return; }
